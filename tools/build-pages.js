@@ -17,7 +17,7 @@ for (const [slug, nav, title, desc, cls] of pages) {
     .replace(/(<meta name="description" content=")[^"]*/, `$1${desc}`)
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${title}`)
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${desc}`)
-    .replace(/https:\/\/ngma-website\.onrender\.com\/"/g, `https://ngma-website.onrender.com/${slug}.html"`)
+    .replace(/https:\/\/ngma-website-vtrx\.onrender\.com\/"/g, `https://ngma-website-vtrx.onrender.com/${slug}.html"`)
     .replace(/\n<link rel="preload"[^\n]*/, "")
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n\n/, "")
     .replace('<body class="home">', `<body class="inner-page ${cls}">`);

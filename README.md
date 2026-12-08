@@ -15,7 +15,7 @@ Contact details are placeholders. Search for `PLACEHOLDER` and replace on every 
 - Office hours on `contact.html`
 
 Also update `canonical`, `og:url`, `sitemap.xml` and `robots.txt` if the site moves from
-`ngma-website.onrender.com` to its own domain.
+`ngma-website-vtrx.onrender.com` to its own domain.
 
 ## Pages
 
