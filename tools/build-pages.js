@@ -5,6 +5,9 @@ const tpl = fs.readFileSync("index.html", "utf8");
 const head = tpl.slice(0, tpl.indexOf("<main id=\"content\">"));
 const foot = tpl.slice(tpl.indexOf("</main>"));
 const pages = [
+  ["platform", "Platform", "The NGMA Platform | NGMA LTD", "A modular platform of proven building blocks for login, mobile money, SMS, cases, documents and reports. Faster delivery, fixed price, and you own the solution.", "price-page"],
+  ["solutions", "Solutions", "Solutions | NGMA LTD", "Digital solutions for government, finance, health, education, logistics, NGOs, real estate and business in Somalia, plus our feature library.", "price-page"],
+  ["coming-up", "Coming up", "Coming up | NGMA LTD", "What NGMA LTD is building next: the eService Kit, a mobile money connector, system leasing, our 2027 roadmap and upcoming insights.", "price-page"],
   ["work", "Work", "Work | NGMA LTD", "Case studies from NGMA LTD: digital platforms, e-services, booking, quoting and SMS systems, each with an honest status.", "work-page"],
   ["services", "Services", "Services | NGMA LTD", "Tailored systems, e-services, development resources and hosting and support for businesses, organizations and government agencies in Somalia.", "price-page"],
   ["about", "About", "About | NGMA LTD", "NGMA LTD is a digitalization partner in Somalia building secure, user-friendly and scalable digital platforms and e-services.", "about-page"],
