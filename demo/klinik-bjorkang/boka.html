@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boka tid eller akut tid, Klinik Björkäng i Örebro</title>
+<meta name="description" content="Boka undersökning, tandhygienist eller akut tid hos Klinik Björkäng i Örebro. Tre steg och en simulerad förfrågan. Exempelsida: ingenting skickas och ingenting sparas.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&amp;family=Manrope:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-head">
+<div class="wrap site-head__in">
+<a class="brand" href="index.html"><span class="brand__name">Klinik Björkäng</span><span class="brand__sub">Tandvård · Örebro</span></a>
+<button class="nav-toggle" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="huvudmeny"><span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<nav class="nav" id="huvudmeny" aria-label="Huvudmeny">
+<ul>
+<li><a href="index.html">Start</a></li>
+<li><a href="behandlingar.html">Behandlingar</a></li>
+<li><a href="forsta-besoket.html">Första besöket</a></li>
+<li><a href="boka.html" aria-current="page">Boka tid</a></li></ul></nav>
+<div class="head-actions">
+<a class="textlink" href="boka.html#akut">Akut tandvärk?</a>
+<a class="btn" href="boka.html">Boka tid</a></div></div></header>
+<main id="main">
+  <section class="page-intro page-intro--booking wrap">
+<div>
+<p class="eyebrow">Boka ditt besök</p>
+<h1>Lite närmare <br>ett tryggt <em>besök.</em></h1>
+<p class="lead">Berätta vad du behöver hjälp med. Vi guidar dig genom tre enkla steg.</p>
+<p class="small">Det här är ett bokningsexempel. Ingen tid bokas och inga uppgifter skickas eller sparas.</p>
+<a class="btn" href="#valj">Välj ditt besök</a></div>
+<figure><img src="img/hero-rum.webp" width="2000" height="1335" alt="Ett ljust behandlingsrum med trädetaljer och stora fönster." decoding="async" fetchpriority="high"></figure></section>
+
+  <section class="band band--akut" id="akut" aria-labelledby="akut-title">
+    <div class="wrap">
+      <span class="marker" aria-hidden="true"></span>
+      <h2 id="akut-title">Akut tandvärk?</h2>
+      <p class="col">Välj akutspåret för att se hur en förfrågan vid tandvärk fungerar. I en riktig klinik hjälper information om var och hur länge det har gjort ont inför besöket.</p>
+      <p class="col">Detta är en påhittad klinik. Ingen akut hjälp eller bokning ges här.</p>
+      <a class="btn btn--on-dark" href="#valj" data-preset="akut">Välj akut tid i flödet</a>
+    </div>
+  </section>
+
+
+
+  <section class="section section--sage" id="valj" aria-labelledby="valj-title">
+    <div class="wrap">
+      <h2 id="valj-title">Tre steg till en förfrågan</h2>
+      <p class="col">Välj ärende, typ av tid och önskemål. Du kan gå tillbaka och ändra dina val.</p>
+
+      <div data-chooser>
+        <ol class="step-nav">
+          <li data-step-link="1"><span class="step-nav__n" aria-hidden="true">1</span>Vad gäller det?</li>
+          <li data-step-link="2"><span class="step-nav__n" aria-hidden="true">2</span>Typ av tid</li>
+          <li data-step-link="3"><span class="step-nav__n" aria-hidden="true">3</span>Din förfrågan</li>
+        </ol>
+
+        <section class="step" data-step="1" tabindex="-1" aria-labelledby="steg1-title">
+          <fieldset>
+            <legend id="steg1-title">Vad gäller det?</legend>
+            <p class="step__hint">Välj det som stämmer bäst. Du kan ändra dig i nästa steg.</p>
+            <div class="choices">
+              <label class="choice">
+                <input type="radio" name="arende" value="kontroll" data-label="Undersökning eller kontroll">
+                <span><span class="choice__title">Undersökning eller kontroll</span><span class="choice__meta">Kontroll av tänder och tandkött, eller en andra åsikt.</span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="arende" value="hygien" data-label="Tandhygienist">
+                <span><span class="choice__title">Tandhygienist</span><span class="choice__meta">Tandsten, beläggningar och genomgång av hur du kommer åt hemma.</span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="arende" value="akut" data-label="Akut tandvärk">
+                <span><span class="choice__title">Akut tandvärk</span><span class="choice__meta">Ont i en tand, en skadad tand eller en lagning som har lossnat.</span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="arende" value="annat" data-label="Något annat">
+                <span><span class="choice__title">Något annat</span><span class="choice__meta">Vet du inte vilken tid du behöver? Välj den här, så föreslår vi en tid.</span></span>
+              </label>
+            </div>
+            <p class="field__error" id="steg-1-err" role="alert"></p>
+            <div class="step-ctl">
+              <button type="button" class="btn btn--solid" data-next="2">Nästa: typ av tid</button>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="step" data-step="2" tabindex="-1" aria-labelledby="steg2-title">
+          <fieldset>
+            <legend id="steg2-title">Vilken typ av tid passar?</legend>
+            <p class="step__hint">Här visas de tider som hör ihop med ditt val. Tiderna är ungefärliga och priserna är exempelpriser för exempelsidan.</p>
+            <div class="choices">
+              <label class="choice" data-concern="kontroll">
+                <input type="radio" name="tidstyp" value="undersokning" data-label="Undersökning och kontroll, 30 till 45 minuter, exempelpris 950 kr">
+                <span><span class="choice__title">Undersökning och kontroll</span><span class="choice__meta">30 till 45 minuter. Exempelpris 950 kr.</span></span>
+              </label>
+              <label class="choice" data-concern="kontroll">
+                <input type="radio" name="tidstyp" value="undersokning-rontgen" data-label="Undersökning med röntgen, 45 till 60 minuter, exempelpris 1 250 kr">
+                <span><span class="choice__title">Undersökning med röntgen</span><span class="choice__meta">45 till 60 minuter. Exempelpris 1 250 kr.</span></span>
+              </label>
+              <label class="choice" data-concern="kontroll">
+                <input type="radio" name="tidstyp" value="forsta-besok" data-label="Första besöket, cirka 60 minuter, exempelpris 1 250 kr">
+                <span><span class="choice__title">Första besöket, lite längre tid</span><span class="choice__meta">Cirka 60 minuter. Exempelpris 1 250 kr.</span></span>
+              </label>
+              <label class="choice" data-concern="hygien">
+                <input type="radio" name="tidstyp" value="hygien" data-label="Tandhygienist, 45 till 60 minuter, exempelpris 1 150 kr">
+                <span><span class="choice__title">Tandhygienist</span><span class="choice__meta">45 till 60 minuter. Exempelpris 1 150 kr.</span></span>
+              </label>
+              <label class="choice" data-concern="hygien">
+                <input type="radio" name="tidstyp" value="hygien-lang" data-label="Tandhygienist, längre besök, 75 minuter, exempelpris 1 450 kr">
+                <span><span class="choice__title">Tandhygienist, längre besök</span><span class="choice__meta">75 minuter. Exempelpris 1 450 kr.</span></span>
+              </label>
+              <label class="choice" data-concern="akut">
+                <input type="radio" name="tidstyp" value="akut" data-label="Akut tid, 20 till 40 minuter, exempelpris 750 kr">
+                <span><span class="choice__title">Akut tid</span><span class="choice__meta">20 till 40 minuter. Exempelpris 750 kr.</span></span>
+              </label>
+              <label class="choice" data-concern="akut">
+                <input type="radio" name="tidstyp" value="akut-rontgen" data-label="Akut tid med röntgen, 40 till 60 minuter, exempelpris 1 200 kr">
+                <span><span class="choice__title">Akut tid med röntgen</span><span class="choice__meta">40 till 60 minuter. Exempelpris 1 200 kr.</span></span>
+              </label>
+              <label class="choice" data-concern="annat">
+                <input type="radio" name="tidstyp" value="samtal" data-label="Samtal innan bokning, 15 till 30 minuter, exempelpris 350 kr">
+                <span><span class="choice__title">Samtal innan bokning</span><span class="choice__meta">15 till 30 minuter. Exempelpris 350 kr. Passar dig som är osäker eller tycker att tandvård är obehagligt.</span></span>
+              </label>
+              <label class="choice" data-concern="annat">
+                <input type="radio" name="tidstyp" value="vet-inte" data-label="Vet inte, föreslå en tid, exempelpris enligt den tid som föreslås">
+                <span><span class="choice__title">Vet inte, föreslå en tid</span><span class="choice__meta">Vi återkommer med ett förslag. Exempelpris enligt den tid som föreslås.</span></span>
+              </label>
+            </div>
+            <div class="choice-summary">
+              <p><span class="choice-summary__label">Ärende</span><span id="valt-arende">Inte valt än</span></p>
+              <p><span class="choice-summary__label">Typ av tid</span><span id="vald-typ">Inte valt än</span></p>
+            </div>
+            <p class="field__error" id="steg-2-err" role="alert"></p>
+            <div class="step-ctl">
+              <button type="button" class="btn btn--quiet" data-back="1">Tillbaka</button>
+              <button type="button" class="btn btn--solid" data-next="3">Nästa: din förfrågan</button>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="step" data-step="3" tabindex="-1" aria-labelledby="steg3-title">
+          <form class="form" data-request-form novalidate><noscript>
+<p>Aktivera JavaScript för att prova flödet. Formuläret är inaktiverat utan JavaScript.</p></noscript>
+            <fieldset>
+              <legend id="steg3-title">Din förfrågan</legend>
+              <p class="step__hint">I en riktig klinik hade de här uppgifterna gått till receptionen. Här går de ingenstans: skriv därför helst inte riktiga personuppgifter.</p>
+
+              <div class="error-summary" id="error-summary" tabindex="-1" hidden>
+                <h3>Kontrollera fälten</h3>
+                <ul></ul>
+              </div>
+
+              <div class="field">
+                <label for="f-namn">Namn eller vad vi ska kalla dig (obligatoriskt)</label>
+                <input type="text" id="f-namn" name="namn" required>
+                <p class="field__error" id="f-namn-err"></p>
+              </div>
+
+              <div class="field">
+                <label for="f-kontakt">Hur vill du bli kontaktad (obligatoriskt)</label>
+                <p class="field__hint">Skriv inte riktiga personuppgifter. Fältet sparas ingenstans, det är bara med för att visa hur flödet ser ut.</p>
+                <input type="text" id="f-kontakt" name="kontakt" required>
+                <p class="field__error" id="f-kontakt-err"></p>
+              </div>
+
+              <div class="field">
+                <label for="f-dag">Önskad dag (obligatoriskt)</label>
+                <input type="date" id="f-dag" name="dag" required>
+                <p class="field__error" id="f-dag-err"></p>
+              </div>
+
+              <div class="field">
+                <label for="f-intervall">Önskat tidsintervall (obligatoriskt)</label>
+                <select id="f-intervall" name="intervall" required>
+                  <option value="">Välj tidsintervall</option>
+                  <option value="morgon">Morgon 8.00 till 11.00</option>
+                  <option value="middag">Mitt på dagen 11.00 till 14.00</option>
+                  <option value="eftermiddag">Eftermiddag 14.00 till 17.00</option>
+                  <option value="nar">Spelar ingen roll</option>
+                </select>
+                <p class="field__error" id="f-intervall-err"></p>
+              </div>
+
+              <div class="field">
+                <label for="f-meddelande">Meddelande (frivilligt)</label>
+                <p class="field__hint">Till exempel vad du vill prata om, om du tycker att tandvård är obehagligt eller om du behöver en viss tid på dagen.</p>
+                <textarea id="f-meddelande" name="meddelande" maxlength="500" rows="5"></textarea>
+                <p class="field__error" id="f-meddelande-err"></p>
+              </div>
+
+              <div class="check">
+                <input type="checkbox" id="f-demo" name="demo" required>
+                <label for="f-demo">Jag förstår att det här är en exempelsida och att ingen förfrågan skickas.</label>
+              </div>
+              <p class="field__error" id="f-demo-err"></p>
+
+              <div class="form__actions">
+                <button type="submit" class="btn btn--solid" disabled>Skicka förfrågan (exempel)</button>
+                <button type="button" class="btn btn--quiet" data-back="2">Tillbaka</button>
+              </div>
+
+              <div class="form-status" id="form-status" tabindex="-1" role="status" aria-live="polite" hidden></div>
+
+              <p class="form-note">Formuläret skickar ingenting och sparar ingenting. Det finns ingen mottagare, ingen server och ingen databas bakom exempelsidan.</p>
+            </fieldset>
+          </form>
+        </section>
+      </div>
+
+      <div class="external">
+        <h2>Vill du prova en bokning som faktiskt fungerar?</h2>
+        <p>Bokningsflödet på den här sidan är en simulering. I en extern testmiljö kan du prova ett riktigt bokningsflöde med påhittade tider.</p>
+        <a class="btn btn--solid" href="https://tidbok.onrender.com/boka/klinik-bjorkang" target="_blank" rel="noopener">Prova extern testbokning</a>
+<p class="small">Ange inga riktiga personuppgifter. Första laddningen kan ta upp till en minut.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<div class="site-foot__top">
+<div>
+<p class="site-foot__name">Klinik Björkäng</p>
+<p>Tandvård med tid för dig. <br>Centrala Örebro, nära resecentrum.</p></div>
+<nav aria-label="Sidfot">
+<ul>
+<li><a href="index.html">Start</a></li>
+<li><a href="behandlingar.html">Behandlingar</a></li>
+<li><a href="forsta-besoket.html">Första besöket</a></li>
+<li><a href="boka.html" aria-current="page">Boka tid</a></li>
+<li><a href="bildkallor.html">Bildkällor</a></li></ul></nav>
+<div>
+<p class="eyebrow">Här finns tid att landa</p>
+<p>Måndag till fredag <br>8.00 till 17.00</p>
+<p class="small">Öppettiderna är påhittade exempel.</p></div></div>
+<div class="site-foot__bottom">
+<p><a href="/websites.html">Exempelsida</a> · Klinik Björkäng är påhittad. Ingen förfrågan skickas eller sparas.</p>
+<p>Form &amp; webb av <a href="/websites.html">NGMA LTD</a></p></div></div></footer>
+<script src="script.js"></script>
+</body>
+</html>

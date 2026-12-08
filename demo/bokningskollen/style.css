@@ -1,0 +1,214 @@
+/* Bokningskollen — bokningsöversikt för tjänsteföretag. Demo-app. */
+
+:root {
+  --ink: #171923;
+  --muted: #6b7280;
+  --bg: #f5f6fb;
+  --panel: #ffffff;
+  --line: #e5e7eb;
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --ok: #059669;
+  --ok-soft: #ecfdf5;
+  --wait: #d97706;
+  --wait-soft: #fffbeb;
+  --bad: #dc2626;
+  --bad-soft: #fef2f2;
+  --radius: 14px;
+  --font: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+img { max-width: 100%; display: block; }
+
+
+
+
+
+
+
+/* ---------- layout ---------- */
+.shell { display: flex; min-height: 100vh; }
+
+.side {
+  width: 240px;
+  flex: none;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.side__brand { display: flex; align-items: center; gap: 10px; padding: 0 4px; }
+.side__brand svg { width: 30px; height: 30px; flex: none; }
+.side__brand b { font-size: 15.5px; display: block; }
+.side__brand span { font-size: 11.5px; color: var(--muted); display: block; }
+
+.side__nav { display: flex; flex-direction: column; gap: 2px; }
+.side__nav a {
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 12px; border-radius: 10px;
+  color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+}
+.side__nav a svg { width: 17px; height: 17px; flex: none; }
+.side__nav a:hover { background: var(--bg); color: var(--ink); }
+.side__nav a.is-active { background: var(--accent-soft); color: var(--accent); }
+
+.side__foot { margin-top: auto; font-size: 12px; color: var(--muted); padding: 0 4px; }
+
+.main { flex: 1; min-width: 0; padding: 30px 36px; }
+
+.topbar { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 26px; flex-wrap: wrap; gap: 10px; }
+.topbar h1 { font-size: 22px; margin: 0; }
+.topbar p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+.demo-note {
+  background: var(--accent-soft);
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  margin-bottom: 26px;
+}
+
+section.block { padding-top: 8px; margin-bottom: 48px; scroll-margin-top: 24px; }
+section.block h2 { font-size: 17px; margin: 0 0 16px; }
+
+/* ---------- statkort ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.stat span { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+.stat b { font-size: 24px; }
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- bokningstabell ---------- */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.panel__head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); gap: 12px; flex-wrap: wrap; }
+.search {
+  border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px;
+  font-size: 13.5px; min-width: 200px; background: var(--bg);
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #fff; border: none;
+  padding: 10px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: #4338ca; }
+.btn--ghost { background: transparent; color: var(--accent); border: 1px solid #c7d2fe; }
+.btn--ghost:hover { background: var(--accent-soft); }
+
+.table-wrap { overflow-x: auto; }
+@media (min-width: 641px) and (max-width: 1024px) {
+  .table-wrap {
+    -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, #000 92%, transparent);
+  }
+}
+table { width: 100%; min-width: 560px; border-collapse: collapse; }
+th, td { text-align: left; padding: 13px 20px; font-size: 14px; border-bottom: 1px solid var(--line); }
+th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--bg); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr.is-hidden { display: none; }
+
+.pill { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill--ok { background: var(--ok-soft); color: var(--ok); }
+.pill--wait { background: var(--wait-soft); color: var(--wait); }
+.pill--bad { background: var(--bad-soft); color: var(--bad); }
+
+.new-row { display: none; background: var(--bg); }
+.new-row.is-open { display: table-row; }
+.new-row td { padding: 14px 20px; }
+.new-row form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.new-row input, .new-row select {
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; font-size: 13.5px; background: #fff;
+}
+.new-row input.field--grow { flex: 1; min-width: 140px; }
+
+/* ---------- kunder ---------- */
+.customers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.customer { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: flex; gap: 14px; align-items: center; }
+.customer__avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; flex: none; }
+.customer__avatar--1 { background: #4f46e5; }
+.customer__avatar--2 { background: #059669; }
+.customer__avatar--3 { background: #d97706; }
+.customer h3 { font-size: 14.5px; margin: 0 0 3px; }
+.customer p { font-size: 12.5px; color: var(--muted); margin: 0; }
+@media (max-width: 900px) { .customers { grid-template-columns: 1fr; } }
+
+/* ---------- installningar ---------- */
+.settings { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.setting-row { background: var(--panel); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.setting-row b { font-size: 14.5px; display: block; }
+.setting-row span { font-size: 12.5px; color: var(--muted); }
+
+.switch { position: relative; width: 42px; height: 24px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.switch .track { position: absolute; inset: 0; background: #d1d5db; border-radius: 999px; transition: background .2s ease; }
+.switch .thumb { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: #fff; border-radius: 50%; transition: transform .2s ease; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.switch input:checked ~ .track { background: var(--accent); }
+.switch input:checked ~ .track .thumb,
+.switch input:checked ~ .thumb { transform: translateX(18px); }
+
+/* ---------- sidfot ---------- */
+.legal { font-size: 12.5px; color: var(--muted); }
+.legal a { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .shell { flex-direction: column; }
+  .side {
+    width: 100%; flex-direction: row; align-items: center;
+    padding: 14px 16px; overflow-x: auto;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+            mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .side__brand { flex: none; }
+  .side__nav { flex-direction: row; }
+  .side__nav a { white-space: nowrap; }
+  .side__foot { display: none; }
+  .main { padding: 24px 18px; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+
+  /* Storre klickytor for tumme i stallet for muspekare. */
+  .btn { padding: 12px 18px; font-size: 14.5px; }
+  .search, select, input { font-size: 16px; }
+  .panel__head { flex-direction: column; align-items: stretch; }
+  .panel__head .btn { width: 100%; justify-content: center; }
+}
+
+/* Tabellen blir kort i stallet for att skrollas i sidled: statusen
+   var annars dold utanfor skarmen utan nagon antydan om att den
+   fanns dar. Varje rad blir ett kort, varje cell far sin etikett
+   fran data-label. */
+@media (max-width: 640px) {
+  .table-wrap { overflow-x: visible; }
+  table { min-width: 0; }
+  thead { display: none; }
+  tbody, tr, td { display: block; width: 100%; }
+  tr { padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  tr:last-child { border-bottom: none; }
+  td {
+    border: none; padding: 5px 0; text-align: right;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  td::before {
+    content: attr(data-label);
+    font-family: var(--font); font-weight: 600; font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+    text-align: left; flex: none;
+  }
+  .new-row.is-open { display: block; }
+  .new-row td { display: block; padding: 0; text-align: left; }
+  .new-row td::before { content: none; }
+}

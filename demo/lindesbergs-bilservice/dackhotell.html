@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Däckhotell och däckavkodare, Lindesbergs Bilservice</title>
+<meta name="description" content="Däckhotell i Lindesberg: förvaring, säsongsskifte och tvätt. Läs din däckdimension med däckavkodaren och skicka en exempelbokning för däckbyte.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="head">
+  <div class="shell head__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v5.6M12 15.4V21M3 12h5.6M15.4 12H21"/></svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Lindesbergs Bilservice</span>
+        <span class="brand__sub">Verkstad, Lindesberg</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="huvudmeny"><span class="nav-toggle__bars" aria-hidden="true"><span></span></span><span class="visually-hidden">Meny</span></button>
+    <nav class="nav" id="huvudmeny" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="tjanster-priser.html">Tjänster och priser</a></li>
+        <li><a href="dackhotell.html" aria-current="page">Däckhotell</a></li>
+        <li><a href="boka.html">Boka</a></li>
+      </ul>
+    </nav>
+    <a class="head__cta" href="boka.html">Boka tid</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head"><img class="page-head__photo" src="img/lyft.webp" width="1400" height="933" fetchpriority="high" decoding="async" alt="Klassisk bil på en lyft i en ljus verkstad."><div class="shell page-head__content">
+    <p class="kicker">Däckhotell</p>
+    <h1>Slipp <br>däcken hemma</h1>
+    <p class="lead">Vi förvarar hjulen åt dig, tvättar dem och skiftar när säsongen vänder. Du behöver inte bära in fyra hjul i källaren två gånger om året.</p>
+  </div></div>
+
+  <section class="band band--tight" aria-labelledby="vad-titel">
+    <div class="shell two-col">
+      <div>
+        <p class="kicker">Det här ingår</p>
+        <h2 id="vad-titel">Ett hotell för hjulen</h2>
+        <p class="lead">Däckhotellet passar dig som bor i lägenhet, saknar förråd eller helt enkelt inte vill lyfta hjul själv två gånger om året.</p>
+        <ul class="facts mt-26">
+          <li><b>Förvaring</b>Hjulen står i vårt lager mellan säsongerna, märkta med din bil.</li>
+          <li><b>Tvätt</b>Hjulen tvättas innan de ställs in, så de inte står med vägsalt över sommaren.</li>
+          <li><b>Säsongsskifte</b>Du bokar en tid, vi skiftar och ställer in lufttrycket.</li>
+          <li><b>Mönstret skrivs upp</b>Du får mönsterdjupet på papper varje gång vi skiftar.</li>
+        </ul>
+      </div>
+      <div>
+        <img decoding="async" src="img/dack.webp" width="1100" height="733" loading="lazy" alt="Mekaniker hanterar ett däck vid en maskin.">
+        <p class="mt-18">Vi har plats för hjul från personbilar och mindre transportbilar. Har du fyra hjul med fälg tar vi dem, har du lösa däck utan fälg säger vi till innan.</p>
+        <p class="pkg__price"><b>1 400 kr</b><span>exempelpris per säsong</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="hazard" aria-hidden="true"></div>
+
+  <section class="band band--ink2" aria-labelledby="avkodare-titel">
+    <div class="shell two-col">
+      <div>
+        <p class="kicker">Läs din däckdimension</p>
+        <h2 id="avkodare-titel">Vad betyder siffrorna?</h2>
+        <p>Dimensionen står på däckets sida, ungefär som <b>205/55 R16</b>. Skriv in din egen text så delar vi upp den åt dig och visar vad varje siffra beskriver. Verktyget räknar bara på det du skriver in, det slår inte upp något register.</p>
+
+        <form class="form mt-26" id="dackform" novalidate>
+          <div class="form__row">
+            <label for="dim">Däckdimension</label>
+            <input type="text" id="dim" name="dim" inputmode="text" autocomplete="off" aria-describedby="dim-hint dim-err" placeholder="205/55 R16">
+            <span class="hint" id="dim-hint">Skriv till exempel 205/55 R16 eller 225/45R17. Mellanslag och stora eller små bokstäver spelar ingen roll.</span>
+            <span class="err" id="dim-err"></span>
+          </div>
+          <div class="form__foot">
+            <button class="btn btn--fill" type="submit">Läs dimensionen</button>
+          </div>
+        </form>
+
+        <div class="decode-out" id="dackut" tabindex="-1" hidden>
+          <p class="decode-out__bar">Avläst dimension, exempel</p>
+          <dl>
+            <div class="decode-out__row">
+              <dt>Första talet</dt>
+              <dd><b id="out-bredd">205 mm</b><span id="out-bredd-txt">Däckets bredd i millimeter, mätt över det bredaste stället.</span></dd>
+            </div>
+            <div class="decode-out__row">
+              <dt>Andra talet</dt>
+              <dd><b id="out-profil">55 procent</b><span id="out-profil-txt">Profilhöjd, alltså sidoväggens höjd i procent av bredden.</span></dd>
+            </div>
+            <div class="decode-out__row">
+              <dt>Efter R</dt>
+              <dd><b id="out-falg">16 tum</b><span id="out-falg-txt">Fälgens diameter i tum. R står för radialdäck.</span></dd>
+            </div>
+            <div class="decode-out__row">
+              <dt>Räknat ur det</dt>
+              <dd><b id="out-sida">113 mm</b><span id="out-sida-txt">Sidoväggens höjd i millimeter: bredden gånger profilen.</span></dd>
+            </div>
+          </dl>
+          <div class="decode-out__side">
+            <p id="out-ovrigt"><b>Övriga tecken:</b> hittade vi inga i din text.</p>
+            <p class="mt-18">Ett däck har ofta också ett belastningsindex och en hastighetssymbol, till exempel 91V. Belastningsindex är en kod för hur mycket däcket är byggt för att bära och hastighetssymbolen en kod för däckets högsta tillåtna hastighet. Vilka koder som gäller för din bil står i bilens instruktionsbok eller på bilens dörrstolpe, så vi upprepar dem inte här.</p>
+            <p class="mt-18"><b>Uppskattning, exempel.</b> Verktyget gör bara en uträkning på texten du skriver in.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <svg class="diagram" viewBox="0 0 320 260" role="img" aria-labelledby="diag-titel diag-desc">
+          <title id="diag-titel">Däckets mått</title>
+          <desc id="diag-desc">Enkel ritning av ett däck med bredden 205 mm, sidoväggens höjd 55 procent av bredden och fälgen 16 tum.</desc>
+          <rect width="320" height="260" fill="#121e29"/>
+          <circle cx="150" cy="130" r="96" fill="none" stroke="#d8d5cf" stroke-width="3"/>
+          <circle cx="150" cy="130" r="58" fill="none" stroke="#cfb08c" stroke-width="3"/>
+          <circle cx="150" cy="130" r="16" fill="none" stroke="#d8d5cf" stroke-width="3"/>
+          <path d="M150 34v192M54 130h192" stroke="#3a3a38" stroke-width="1"/>
+          <path d="M46 130 L46 44" stroke="#cfb08c" stroke-width="2"/>
+          <path d="M40 130h12M40 44h12" stroke="#cfb08c" stroke-width="2"/>
+          <text x="56" y="92" fill="#cfb08c" font-family="DM Sans, sans-serif" font-size="14" font-weight="700">55 %</text>
+          <path d="M54 210 H246" stroke="#d8d5cf" stroke-width="2"/>
+          <path d="M54 204v12M246 204v12" stroke="#d8d5cf" stroke-width="2"/>
+          <text x="118" y="232" fill="#d8d5cf" font-family="Barlow, sans-serif" font-size="14" font-weight="700">205 mm</text>
+          <text x="212" y="134" fill="#d8d5cf" font-family="Barlow, sans-serif" font-size="13">R16</text>
+        </svg>
+        <p class="mt-18">Ritningen är en förenkling för att visa vilka mått siffrorna beskriver. Den är inte ritad efter det däck du skriver in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="skifte-titel">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="kicker">Säsongsskifte</p>
+        <h2 id="skifte-titel">Så går ett skifte till</h2>
+      </div>
+
+      <figure class="shot">
+        <img decoding="async" src="img/hjulbyte.webp" width="1100" height="733" loading="lazy" alt="Händer med verktyg vid ett bilhjul.">
+        <figcaption>Skiftet tar oftast under en timme när tiden är bokad. Vi mäter mönstret medan hjulet är av.</figcaption>
+      </figure>
+
+      <div class="mt-34">
+        <ol class="steps">
+          <li>
+            <h3>Du bokar en tid</h3>
+            <p>Ett tidsfönster på förmiddagen eller eftermiddagen räcker. Har du hjulen hos oss behöver du inte ta med något.</p>
+          </li>
+          <li>
+            <h3>Vi skiftar och mäter</h3>
+            <p>Hjulen byts, bultarna efterdras och lufttrycket ställs in. Mönsterdjupet mäts på varje däck.</p>
+          </li>
+          <li>
+            <h3>De andra hjulen tvättas</h3>
+            <p>Hjulen som går av tvättas och ställs tillbaka i lagret märkta med din bil, klara för nästa säsong.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ink2 band--edge" id="boka-dackbyte" aria-labelledby="dackbokning-titel">
+    <div class="shell two-col">
+      <div>
+        <p class="kicker">Exempelbokning</p>
+        <h2 id="dackbokning-titel">Boka däckbyte</h2>
+        <p>Fyll i bilen och när du kan lämna den. Formuläret kontrollerar uppgifterna och visar vad som skulle ha skickats, men det skickar ingenting.</p>
+        <div class="form mt-26">
+          <form id="dackbokning" novalidate>
+            <div class="alert" id="dack-errors" hidden tabindex="-1">
+              <h3>Kontrollera fälten</h3>
+              <ul id="dack-errors-lista"></ul>
+            </div>
+
+            <div class="form__row">
+              <label for="d-reg">Registreringsnummer</label>
+              <input type="text" id="d-reg" name="reg" autocomplete="off" aria-describedby="d-reg-hint d-reg-err" placeholder="ABC123">
+              <span class="hint" id="d-reg-hint">Svenskt format med bokstäver och siffror, till exempel ABC123 eller ABC12D.</span>
+              <span class="err" id="d-reg-err"></span>
+            </div>
+
+            <div class="form__grid">
+              <div class="form__row">
+                <label for="d-datum">Önskat datum</label>
+                <input type="date" id="d-datum" name="datum" aria-describedby="d-datum-err">
+                <span class="err" id="d-datum-err"></span>
+              </div>
+              <div class="form__row">
+                <label for="d-tid">Tidsfönster</label>
+                <select id="d-tid" name="tid" aria-describedby="d-tid-err">
+                  <option value="">Välj tidsfönster</option>
+                  <option value="fm">Förmiddag, 07.00 till 12.00</option>
+                  <option value="em">Eftermiddag, 12.00 till 17.00</option>
+                </select>
+                <span class="err" id="d-tid-err"></span>
+              </div>
+            </div>
+
+            <div class="form__row">
+              <label for="d-namn">Namn</label>
+              <input type="text" id="d-namn" name="namn" autocomplete="name" aria-describedby="d-namn-err">
+              <span class="err" id="d-namn-err"></span>
+            </div>
+
+            <div class="form__row">
+              <label for="d-kontakt">Telefon eller e-post</label>
+              <input type="text" id="d-kontakt" name="kontakt" autocomplete="off" aria-describedby="d-kontakt-hint d-kontakt-err" placeholder="070-000 00 00 eller namn@example.com">
+              <span class="hint" id="d-kontakt-hint">Skriv ett telefonnummer eller en e-postadress. Inget skickas i exemplet.</span>
+              <span class="err" id="d-kontakt-err"></span>
+            </div>
+
+            <div class="form__row">
+              <label for="d-hjul">Var står hjulen idag?</label>
+              <select id="d-hjul" name="hjul">
+                <option value="hemma">Hemma, jag tar med dem</option>
+                <option value="hotell">Redan hos er i däckhotellet</option>
+                <option value="osaker">Vet inte</option>
+              </select>
+            </div>
+
+            <div class="form__foot">
+              <button class="btn btn--fill btn--block" type="submit">Skicka exempelbokning</button>
+            </div>
+            <p class="form__note">Det här är ett exempel. Ingen tid har bokats och inga uppgifter har sparats eller skickats. Ingen slagning i fordonsregistret görs i exemplet.</p>
+            <div class="status-ok mt-18" id="dack-status" role="status" hidden tabindex="-1"></div>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <h3>Vad som händer efteråt</h3>
+        <ul class="facts">
+          <li><b>Du får ett svar</b>I exemplet: ingenting skickas. På en riktig sida hade du fått en bekräftelse.</li>
+          <li><b>Hjulen märks upp</b>Så att just dina hjul kommer tillbaka till din bil.</li>
+          <li><b>Mönstret skrivs upp</b>På papper, varje gång vi skiftar.</li>
+          <li><b>Priset står kvar</b>750 kr är exempelpriset för ett skifte av fyra hjul.</li>
+        </ul>
+        <h3 class="mt-34">Frågor vi får ofta</h3>
+        <dl class="stack">
+          <dt><b>Kan jag lämna hjulen utan bil?</b></dt>
+          <dd>Ja. Vi skiftar hjulen när bilen kommer, hjulen står kvar hos oss mellan gångerna.</dd>
+          <dt><b>När bör jag boka skiftet?</b></dt>
+          <dd>Skiftesveckorna är de mest bokade i verkstaden, så det är klokt att höra av sig i god tid. Vilken säsong som gäller för dig bestäms av vad som står i din instruktionsbok.</dd>
+          <dt><b>Får jag plats med fyra hjul i bilen?</b></dt>
+          <dd>Oftast, med baksätet nedfällt. Har du hjulen hos oss slipper du frågan helt.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--grey" aria-labelledby="pris-titel">
+    <div class="shell two-col">
+      <div>
+        <p class="kicker">Exempelpriser</p>
+        <h2 id="pris-titel">Vad det kostar</h2>
+        <p class="lead">Däckhotellet debiteras per säsong. Skiftet kan ligga i hotellet eller bokas löst om du förvarar hjulen själv.</p>
+        <p>Torkarblad och andra smådelar lägger vi på om du vill, och du ser priset i paketväljaren innan.</p>
+      </div>
+      <div>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Exempelpriser för exempelsidan, för en vanlig personbil med fyra hjul.</caption>
+            <thead>
+              <tr><th scope="col">Tjänst</th><th scope="col">Exempelpris</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Däckhotell, per säsong</th><td>1 400 kr</td></tr>
+              <tr><th scope="row">Skifte av fyra hjul</th><td>750 kr</td></tr>
+              <tr><th scope="row">Skifte när hjulen ligger hos oss</th><td>550 kr</td></tr>
+              <tr><th scope="row">Tvätt av fyra hjul</th><td>300 kr</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-26"><a class="btn" href="tjanster-priser.html#valj">Till paketväljaren</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell foot__grid">
+    <div>
+      <p class="foot__name">Lindesbergs Bilservice</p>
+      <p class="foot__note">Fiktiv verkstad i Lindesberg med service, bromsar, däck och AC som fasta paket.</p>
+    </div>
+    <nav aria-label="Sidfot">
+      <h2>Sidor</h2>
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="tjanster-priser.html">Tjänster och priser</a></li>
+        <li><a href="dackhotell.html">Däckhotell</a></li>
+        <li><a href="boka.html">Boka</a></li>
+        <li><a href="bildkallor.html">Bildkällor</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Om exempelsidan</h2>
+      <p class="foot__note"><strong><a href="/websites.html">Exempelsida</a>. Företaget och uppgifterna är påhittade.</strong> Alla priser är exempelpriser. Fotona är stockbilder, personerna på dem är modeller och inte anställda hos oss. <a href="/websites.html">Fler exempel</a></p>
+      <p class="foot__note mt-18">Byggd av <a href="/websites.html">NGMA LTD</a> som exempel på en hemsida för en bilverkstad.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="bookbar" data-bookbar>
+  <div class="hazard"></div>
+  <div class="bookbar__in">
+    <p class="bookbar__txt"><b>Däckbyte 750 kr</b><span>Exempelpris, skifte av fyra hjul.</span></p>
+    <a class="bookbar__go" href="boka.html?paket=dackbyte">Boka</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

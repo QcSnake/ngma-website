@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boka tid, exempelbokning hos Lindesbergs Bilservice</title>
+<meta name="description" content="Exempelbokning hos den fiktiva verkstaden Lindesbergs Bilservice: registreringsnummer, paket, datum och tidsfönster. Inget skickas och ingen tid bokas.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="head">
+  <div class="shell head__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v5.6M12 15.4V21M3 12h5.6M15.4 12H21"/></svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Lindesbergs Bilservice</span>
+        <span class="brand__sub">Verkstad, Lindesberg</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="huvudmeny"><span class="nav-toggle__bars" aria-hidden="true"><span></span></span><span class="visually-hidden">Meny</span></button>
+    <nav class="nav" id="huvudmeny" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="tjanster-priser.html">Tjänster och priser</a></li>
+        <li><a href="dackhotell.html">Däckhotell</a></li>
+        <li><a href="boka.html" aria-current="page">Boka</a></li>
+      </ul>
+    </nav>
+    <a class="head__cta" href="#bokningsformular">Till formuläret</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head"><img class="page-head__photo" src="img/verkstadshall.webp" width="1400" height="788" fetchpriority="high" decoding="async" alt="Sportbilar i en mörk verkstadshall med svala taklampor."><div class="shell page-head__content">
+    <p class="kicker">Boka tid</p>
+    <h1>Föreslå <br>en tid</h1>
+    <p class="lead">Fyll i bilen, paketet och när du kan lämna bilen. Det här är en exempelbokning: formuläret kontrollerar dina uppgifter och visar vad som skulle ha hänt, men skickar ingenting.</p>
+  </div></div>
+
+  <section class="band band--tight">
+    <div class="shell two-col">
+      <div id="bokningsformular">
+        <h2>Bokningsuppgifter</h2>
+        <form class="form mt-26" id="bokaform" novalidate>
+          <div class="alert" id="boka-errors" hidden tabindex="-1">
+            <h3>Kontrollera fälten</h3>
+            <ul id="boka-errors-lista"></ul>
+          </div>
+
+          <div class="form__grid">
+            <div class="form__row">
+              <label for="b-reg">Registreringsnummer</label>
+              <input type="text" id="b-reg" name="reg" autocomplete="off" aria-describedby="b-reg-hint b-reg-err" placeholder="ABC123">
+              <span class="hint" id="b-reg-hint">Svenskt format, till exempel ABC123 eller ABC12D. Mellanslag går bra.</span>
+              <span class="err" id="b-reg-err"></span>
+            </div>
+            <div class="form__row">
+              <label for="b-paket">Paket</label>
+              <select id="b-paket" name="paket" aria-describedby="b-paket-err">
+                <option value="">Välj paket</option>
+                <option value="basservice">Basservice, 2 450 kr</option>
+                <option value="fullservice">Fullservice, 3 950 kr</option>
+                <option value="bromsservice">Bromsservice, 1 850 kr</option>
+                <option value="ac-service">AC-service, 1 450 kr</option>
+                <option value="dackbyte">Däckbyte, 750 kr</option>
+                <option value="felsokning">Felsökning, 950 kr per timme</option>
+              </select>
+              <span class="err" id="b-paket-err"></span>
+            </div>
+          </div>
+
+          <div class="form__row" id="b-tillagg-rad" hidden>
+            <span class="hint" id="b-tillagg-visa"></span>
+          </div>
+
+          <div class="form__grid">
+            <div class="form__row">
+              <label for="b-datum">Datum du kan lämna bilen</label>
+              <input type="date" id="b-datum" name="datum" aria-describedby="b-datum-hint b-datum-err">
+              <span class="hint" id="b-datum-hint">Dagens datum eller senare.</span>
+              <span class="err" id="b-datum-err"></span>
+            </div>
+            <div class="form__row">
+              <label for="b-tid">Tidsfönster</label>
+              <select id="b-tid" name="tid" aria-describedby="b-tid-err">
+                <option value="">Välj tidsfönster</option>
+                <option value="fm">Förmiddag, 07.00 till 12.00</option>
+                <option value="em">Eftermiddag, 12.00 till 17.00</option>
+                <option value="hela">Hela dagen, jag kan lämna när som helst</option>
+              </select>
+              <span class="err" id="b-tid-err"></span>
+            </div>
+          </div>
+
+          <div class="form__grid">
+            <div class="form__row">
+              <label for="b-namn">Namn</label>
+              <input type="text" id="b-namn" name="namn" autocomplete="name" aria-describedby="b-namn-err">
+              <span class="err" id="b-namn-err"></span>
+            </div>
+            <div class="form__row">
+              <label for="b-kontakt">Telefon eller e-post</label>
+              <input type="text" id="b-kontakt" name="kontakt" autocomplete="off" aria-describedby="b-kontakt-hint b-kontakt-err" placeholder="070-000 00 00 eller namn@example.com">
+              <span class="hint" id="b-kontakt-hint">Skriv ett telefonnummer eller en e-postadress. Inget skickas i exemplet.</span>
+              <span class="err" id="b-kontakt-err"></span>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <label for="b-meddelande">Något vi borde veta om bilen? (frivilligt)</label>
+            <textarea id="b-meddelande" name="meddelande" rows="4" aria-describedby="b-meddelande-hint" placeholder="Till exempel: ett ljud från framvagnen vid gupp"></textarea>
+            <span class="hint" id="b-meddelande-hint">Skriv inte känsliga uppgifter. Exemplet sparar ingenting.</span>
+          </div>
+
+          <div class="form__foot">
+            <button class="btn btn--fill btn--block" type="submit">Skicka exempelbokning</button>
+          </div>
+          <p class="form__note">Det här är ett exempel. Ingen tid har bokats och inga uppgifter har skickats. Ingen slagning i fordonsregistret görs i exemplet, registreringsnumret kontrolleras bara till formatet.</p>
+
+          <div class="status-ok mt-18" id="boka-status" role="status" hidden tabindex="-1"></div>
+        </form>
+      </div>
+
+      <aside class="booking-aside"><img src="img/motor.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Mekaniker med gröna handskar arbetar i ett motorrum."><h2 class="mt-34">Bra att veta</h2>
+        <ul class="facts mt-26">
+          <li><b>Lämna på morgonen</b>Vi tar emot bilar från 07.00 på vardagar.</li>
+          <li><b>Vi ringer innan</b>Hittar vi något utöver paketet får du priset först.</li>
+          <li><b>Bilen står hos oss</b>Räkna med att den står över dagen vid service.</li>
+          <li><b>Nycklarna lämnas i disken</b>Ingen incheckning, bara en lapp med ditt namn.</li>
+        </ul>
+
+        <h3 class="mt-34">Öppettider</h3>
+        <p>Vardagar 07.00 till 17.00. Lördag och söndag stängt. Tiderna är exempel för exempelsidan.</p>
+
+        <h3 class="mt-34">Hitta hit</h3>
+        <p>Verkstaden ligger i Lindesberg, en kort bit från centrum. Exakt adress är påhittad och står därför inte med här.</p>
+        <p>Exempel: inget riktigt telefonnummer och ingen e-post. På en riktig sida hade du kunnat ringa verkstaden direkt från den här rutan.</p>
+
+        <div class="form mt-34">
+          <h3>Så hanterar exemplet dina uppgifter</h3>
+          <p class="mt-18">Dina uppgifter används bara för att visa exempelbokningen. Ingenting sparas eller skickas. När du laddar om sidan är fälten tomma igen.</p>
+          <p>Vill du se hur ett paket räknas ihop först? Gå till <a class="link-u" href="tjanster-priser.html#valj">paketväljaren</a> och ta med valet hit.</p>
+        </div>
+    </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell foot__grid">
+    <div>
+      <p class="foot__name">Lindesbergs Bilservice</p>
+      <p class="foot__note">Fiktiv verkstad i Lindesberg med service, bromsar, däck och AC som fasta paket.</p>
+    </div>
+    <nav aria-label="Sidfot">
+      <h2>Sidor</h2>
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="tjanster-priser.html">Tjänster och priser</a></li>
+        <li><a href="dackhotell.html">Däckhotell</a></li>
+        <li><a href="boka.html">Boka</a></li>
+        <li><a href="bildkallor.html">Bildkällor</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Om exempelsidan</h2>
+      <p class="foot__note"><strong><a href="/websites.html">Exempelsida</a>. Företaget och uppgifterna är påhittade.</strong> Alla priser är exempelpriser. Fotona är stockbilder, personerna på dem är modeller och inte anställda hos oss. <a href="/websites.html">Fler exempel</a></p>
+      <p class="foot__note mt-18">Byggd av <a href="/websites.html">NGMA LTD</a> som exempel på en hemsida för en bilverkstad.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="bookbar" data-bookbar>
+  <div class="hazard"></div>
+  <div class="bookbar__in">
+    <p class="bookbar__txt"><b>Osäker på paket?</b><span>Basservice är den vanligaste starten.</span></p>
+    <a class="bookbar__go" href="#bokningsformular">Till formuläret</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

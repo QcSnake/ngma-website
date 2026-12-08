@@ -1,0 +1,15 @@
+Salong Silhuett (demo) - bildkällor
+Alla foton: Pexels, hämtade 2026-11-13, licens: Pexels License (fri kommersiell användning, ingen namngivning krävs).
+Filerna levererades färdiga som WebP av projektägaren och har inte ändrats eller ersatts av den här arbetsinsatsen.
+Bilderna är genrebilder. De visar varken salongen eller dess personal, eftersom Salong Silhuett är ett påhittat företag.
+
+Fil, mått, Pexels-sida, fotograf, vad som syns
+
+salong.webp (1600x1200)   https://www.pexels.com/photo/interior-of-hairdresser-saloon-9146943/            Лена Gromakova       Tom salong med stolar och speglar. Inga personer, inga läsbara varumärken. Används på startsidan (hero) och i behandlingslistan.
+klippning.webp (1100x733) https://www.pexels.com/photo/hairdresser-using-curling-iron-on-customers-hair-10318038/ Ron Lach         Frisör formar håret med en locktång, med kunden sedd bakifrån. Modell, inte anställd. Inga läsbara varumärken. Används på startsidan, i behandlingslistan och i bokningen.
+farg.webp (1100x733)      https://www.pexels.com/photo/woman-getting-a-haircut-3993320/                   cottonbro studio     Frisör behandlar hår vid en spegel. Modell, inte anställd. Inga läsbara varumärken. Används på startsidan, i behandlingslistan och i bokningen.
+borstar.webp (1100x733)   https://www.pexels.com/photo/pink-hairbrush-next-to-a-black-round-hairbrush-7755143/ RDNE Stock project Hårborstar och kam på en handduk. Inga personer, inga läsbara varumärken. Används på startsidan och i behandlingslistan.
+verktyg.webp (1100x733)   https://www.pexels.com/photo/professional-barber-tools-in-leather-holster-36361319/ Th2city Santana    Saxar och kammar i en verktygsväska. Inga personer, inga läsbara varumärken. Används på startsidan och i behandlingslistan.
+
+Licens: https://www.pexels.com/license/
+Sidan som visar källorna för besökaren: bildkallor.html

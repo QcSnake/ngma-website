@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitta hit, öppettider och kontakt, Järnhallen Gym</title>
+<meta name="description" content="Adress, vägbeskrivning, öppettider och kontaktvägar till Järnhallen Gym, med en ritad karta och ett kontaktformulär som simuleras. Alla uppgifter är exempel.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="masthead">
+  <div class="shell masthead__in">
+    <a class="marke" href="index.html">
+
+      <span class="marke__text">Järnhallen<span class="marke__liten">Lindesberg · Gym &amp; träning</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="huvudmeny">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="visually-hidden">Meny</span>
+    </button>
+    <nav class="nav" id="huvudmeny" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="schema.html">Schema</a></li>
+        <li><a href="medlemskap.html">Medlemskap</a></li>
+        <li><a href="hitta-hit.html" aria-current="page">Hitta hit</a></li>
+      </ul>
+    </nav>
+    <a class="join-link" href="medlemskap.html">Bli medlem</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="band page-hero page-hero--hallen" aria-labelledby="hitta-topp">
+    <img class="page-hero__photo" src="img/hallen.webp" width="1400" height="933" decoding="async" alt="Träningshallen med rack och fria ytor">
+    <div class="shell">
+      <p class="etikett">Hitta hit</p>
+      <h1 id="hitta-topp">Smedjevägen 9</h1>
+      <p class="ingress">In genom porten. Entré i markplan, cykelställ vid dörren och omklädning ett plan ner.</p>
+      <p class="exempelnot">Adress, karta och kontaktuppgifter är exempel.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="vagbeskrivning">
+    <div class="shell">
+      <h2 id="vagbeskrivning" class="visually-hidden">Adress och vägbeskrivning</h2>
+      <div class="tva-kolumn">
+        <div>
+          <ul class="fakta">
+            <li><span>Adress</span><span>Smedjevägen 9, 711 34 Lindesberg</span></li>
+            <li><span>Entré</span><span>Mot Smedjevägen, i markplan. Skylten sitter ovanför dörren.</span></li>
+            <li><span>Buss</span><span>Kontrollera hållplats och tidtabell inför besöket. Kartan här är en illustration av ett påhittat kvarter.</span></li>
+            <li><span>Bil</span><span>Gratis parkering på baksidan med 40 platser. Två av platserna är reserverade för rörelsehindrade.</span></li>
+            <li><span>Cykel</span><span>Ställ med tak vid entrén, och en låst cykelparkering för medlemmar innanför porten.</span></li>
+            <li><span>Ingång</span><span>Dörren öppnas automatiskt och är tröskelfri. Hissen går mellan planen.</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <figure class="kartafigur">
+            <svg class="karta" viewBox="0 0 420 340" role="img" aria-labelledby="karta-titel karta-beskrivning">
+              <title id="karta-titel">Ritad karta över kvarteren kring Smedjevägen 9 i Lindesberg</title>
+              <desc id="karta-beskrivning">Järnhallen ligger i kvarteret söder om Smedjevägen och öster om Storgatan. Entrén ligger mot Smedjevägen. Kartan är ritad och inte skalenlig.</desc>
+              <rect class="karta__kvarter" x="20" y="20" width="140" height="110"></rect>
+              <rect class="karta__kvarter" x="220" y="20" width="180" height="110"></rect>
+              <rect class="karta__kvarter" x="20" y="190" width="140" height="110"></rect>
+              <rect class="karta__kvarter" x="220" y="190" width="180" height="110"></rect>
+              <rect class="karta__gata" x="0" y="140" width="420" height="30"></rect>
+              <rect class="karta__gata" x="180" y="0" width="30" height="340"></rect>
+              <path class="karta__streck" d="M300 170 V205"></path>
+              <rect class="karta__hus" x="240" y="210" width="120" height="70"></rect>
+              <text class="karta__text" x="55" y="160">SMEDJEVÄGEN</text>
+              <text class="karta__text" x="195" y="90" text-anchor="middle" transform="rotate(-90 195 90)">STORGATAN</text>
+              <text class="karta__text" x="300" y="250" text-anchor="middle">JÄRNHALLEN</text>
+              <path class="karta__streck" d="M20 322 H120"></path>
+              <text class="karta__text--mork" x="132" y="326">100 M</text>
+            </svg>
+            <figcaption>Illustration av ett påhittat kvarter. Ingen verklig vägbeskrivning.</figcaption>
+          </figure>
+
+          <div class="ruta--mork">
+            <p class="etikett">Tillgänglighet</p>
+            <ul class="fakta">
+              <li><span>Entré</span><span>Tröskelfri dörr med automatisk öppning.</span></li>
+              <li><span>Plan</span><span>Hiss mellan planen. Hissen tar en rullstol och en ledsagare.</span></li>
+              <li><span>Omklädning</span><span>Ett större omklädningsrum med dusch och bänk i markplan.</span></li>
+              <li><span>Ljud</span><span>Rörlighetsytan ligger avskild från musiken i stora salen.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ljus" aria-labelledby="oppettider">
+    <div class="shell">
+      <div class="band__huvud">
+        <div>
+          <p class="etikett">Öppettider</p>
+          <h2 id="oppettider">När hallen är öppen</h2>
+        </div>
+        <p class="smal">Hallen är öppen varje dag. Receptionen är bemannad på eftermiddagar och tidiga kvällar, övrig tid går du in med din tagg. På helgdagar gäller söndagens tider. Alla tider är exempel.</p>
+      </div>
+
+      <table class="tabell hours-table">
+        <caption>Öppettider och bemanning</caption>
+        <thead>
+          <tr>
+            <th scope="col">Dag</th>
+            <th scope="col">Hallen</th>
+            <th scope="col">Receptionen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" data-label="Dag">Måndag till fredag</th>
+            <td data-label="Hallen">05.30 till 22.00</td>
+            <td data-label="Receptionen">16.00 till 20.00</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Dag">Lördag</th>
+            <td data-label="Hallen">08.00 till 18.00</td>
+            <td data-label="Receptionen">09.00 till 13.00</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Dag">Söndag</th>
+            <td data-label="Hallen">09.00 till 20.00</td>
+            <td data-label="Receptionen">Inte bemannad</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Dag">Helgdag</th>
+            <td data-label="Hallen">09.00 till 20.00</td>
+            <td data-label="Receptionen">Inte bemannad</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band band--mork" aria-labelledby="kontakt">
+    <div class="shell">
+      <div class="tva-kolumn">
+        <div>
+          <p class="etikett">Kontakt</p>
+          <h2 id="kontakt">Skicka en fråga</h2>
+          <p>Frågor om första besöket, utrustningen eller tillgängligheten? Här finns plats för din fråga.</p>
+          <p class="exempelnot">Formuläret simuleras. Inget skickas eller sparas.</p>
+          <ul class="fakta">
+            <li><span>Telefon</span><span>019-555 01 20. Exempelnummer som inte går att ringa.</span></li>
+            <li><span>E-post</span><span>info@example.com. Exempeladress som inte går att mejla.</span></li>
+            <li><span>Besök</span><span>Receptionen i hallen, vardagar 16.00 till 20.00.</span></li>
+          </ul>
+        </div>
+
+        <form class="form" data-kontakt novalidate>
+          <div class="fel--sammanfattning" data-fel-sammanfattning hidden tabindex="-1">
+            <p>Kontrollera fälten nedan.</p>
+            <ul data-fel-lista></ul>
+          </div>
+          <div class="falt">
+            <label for="k-namn">Namn</label>
+            <input id="k-namn" name="namn" type="text" autocomplete="name" aria-describedby="k-namn-fel">
+            <p class="fel" id="k-namn-fel"></p>
+          </div>
+          <div class="falt">
+            <label for="k-epost">E-post</label>
+            <input id="k-epost" name="epost" type="email" autocomplete="email" aria-describedby="k-epost-fel">
+            <p class="fel" id="k-epost-fel"></p>
+          </div>
+          <div class="falt">
+            <label for="k-meddelande">Meddelande</label>
+            <textarea id="k-meddelande" name="meddelande" rows="5" aria-describedby="k-meddelande-fel"></textarea>
+            <p class="fel" id="k-meddelande-fel"></p>
+          </div>
+          <div class="knapprad">
+            <button class="knapp knapp--signal" type="submit">Förhandsvisa meddelande</button>
+          </div>
+          <p class="status" role="status" aria-live="polite" data-kontakt-status></p>
+          <div class="kvitto" data-kontakt-kvitto hidden tabindex="-1">
+            <h3>Meddelandet är inte skickat</h3>
+            <p>Formuläret simuleras. Meddelandet stannar i fälten, inget skickas eller sparas.</p>
+            <div class="knapprad">
+              <button class="knapp knapp--liten" type="button" data-kontakt-rensa>Skriv ett nytt meddelande</button>
+            </div>
+          </div>
+          <noscript>
+            <p class="kraver-js">Formuläret kräver JavaScript. Adress, telefonnummer och öppettider finns i texten ovan och går att läsa utan skript.</p>
+          </noscript>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fot">
+  <div class="shell fot__in">
+    <div>
+      <p class="fot__marke">Järnhallen Gym</p>
+      <p>Smedjevägen 9, 711 34 Lindesberg</p>
+      <p>019-555 01 20 <br>info@example.com</p>
+      <p class="fot__not">Telefonnumret och adressen är exempel och går inte att ringa eller mejla.</p>
+    </div>
+    <div>
+      <p class="etikett">Öppettider</p>
+      <dl class="fot__tider">
+        <div><dt>Mån till fre</dt><dd>05.30 till 22.00</dd></div>
+        <div><dt>Lördag</dt><dd>08.00 till 18.00</dd></div>
+        <div><dt>Söndag</dt><dd>09.00 till 20.00</dd></div>
+      </dl>
+    </div>
+    <nav class="fot__nav" aria-label="Sidfot">
+      <p class="etikett">Sidor</p>
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="schema.html">Schema och bokning</a></li>
+        <li><a href="medlemskap.html">Medlemskap</a></li>
+        <li><a href="hitta-hit.html" aria-current="page">Hitta hit</a></li>
+        <li><a href="bildkallor.html">Bildkällor</a></li>
+      </ul>
+    </nav>
+    <div class="fot__exempel">
+      <p>Exempelsida. Järnhallen är ett påhittat gym. Uppgifter och priser är exempel.</p>
+      <a href="/websites.html">Exempelsida av MK</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

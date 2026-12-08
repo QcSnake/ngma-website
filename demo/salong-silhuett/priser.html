@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priser och prisräknare, Salong Silhuett i Örebro</title>
+<meta name="description" content="Prislista för Salong Silhuett i centrala Örebro med exempelpriser för klippning, färg, styling och vård. Ticka behandlingar i prisräknaren och se summa och tid.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="masthead">
+  <div class="shell masthead__in">
+    <a class="masthead__mark" href="index.html">
+      <span class="masthead__name">Silhuett</span>
+      <span class="masthead__place">Centrala Örebro</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="huvudmeny">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span>Meny</span>
+    </button>
+    <nav class="nav" id="huvudmeny" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="behandlingar.html">Behandlingar</a></li>
+        <li><a href="priser.html" aria-current="page">Priser</a></li>
+        <li class="nav__book"><a href="boka.html">Boka tid</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="shell page-head">
+    <span class="kicker">Exempelpriser</span>
+    <h1>Priser</h1>
+    <p class="lead">Alla priser anges som lägstapris och är påhittade exempel för den här exempelsidan. Det slutliga priset beror på längd, tjocklek och hur mycket tid arbetet tar.</p>
+    <p class="page-head__meta"><span>Tider anges som spann</span><span>Inga villkor gäller, företaget finns inte</span></p>
+  </div>
+
+  <section class="section" aria-labelledby="prislistan">
+    <div class="shell">
+      <h2 class="visually-hidden" id="prislistan">Prislista per kategori</h2>
+
+      <div class="pricetable">
+        <table class="pris">
+          <caption>Klippning</caption>
+          <thead>
+            <tr><th scope="col">Behandling</th><th scope="col">Tid</th><th scope="col">Pris</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">01 Klippning, dam</th><td>45 till 60 min</td><td>från 595 kr</td></tr>
+            <tr><th scope="row">02 Klippning, kort</th><td>30 till 45 min</td><td>från 445 kr</td></tr>
+            <tr><th scope="row">03 Klippning, långt hår</th><td>60 till 75 min</td><td>från 745 kr</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pricetable">
+        <table class="pris">
+          <caption>Färg</caption>
+          <thead>
+            <tr><th scope="col">Behandling</th><th scope="col">Tid</th><th scope="col">Pris</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">04 Helfärg</th><td>120 till 150 min</td><td>från 995 kr</td></tr>
+            <tr><th scope="row">05 Slingor, halva huvudet</th><td>150 till 180 min</td><td>från 1 195 kr</td></tr>
+            <tr><th scope="row">06 Balayage</th><td>180 till 240 min</td><td>från 1 695 kr</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pricetable">
+        <table class="pris">
+          <caption>Styling och vård</caption>
+          <thead>
+            <tr><th scope="col">Behandling</th><th scope="col">Tid</th><th scope="col">Pris</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">07 Föning och styling</th><td>40 till 60 min</td><td>från 395 kr</td></tr>
+            <tr><th scope="row">08 Uppsättning</th><td>60 till 90 min</td><td>från 695 kr</td></tr>
+            <tr><th scope="row">09 Djupvårdande kur</th><td>30 till 45 min</td><td>från 495 kr</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note">Priserna är exempel och gäller inte någonstans. Salong Silhuett är ett påhittat företag som finns bara på den här exempelsidan, därför finns det heller inga avbokningsregler, paketpriser eller rabatter att visa.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="raknaren" data-calc>
+    <div class="shell">
+      <div class="section__head">
+        <span class="kicker">Prisräknare</span>
+        <h2 id="raknaren">Ticka det du vill <em>göra</em>.</h2>
+        <p>Räknaren summerar behandlingarnas lägstapriser och den kortaste respektive längsta angivna tiden. Det är en uppskattning för att du ska se hur delarna hänger ihop.</p>
+      </div>
+
+      <div class="calc">
+        <fieldset class="calc__choices" data-calc-fields>
+          <legend>Välj behandlingar</legend>
+        </fieldset>
+
+        <div class="calc__panel">
+          <h3>Uppskattning, exempel</h3>
+          <dl class="totals">
+            <div><dt>Behandlingar</dt><dd data-calc-count>0 behandlingar</dd></div>
+            <div><dt>Tid i salongen</dt><dd data-calc-time>0 min</dd></div>
+            <div><dt>Pris</dt><dd data-calc-price>0 kr</dd></div>
+          </dl>
+          <a class="btn btn--fill" href="boka.html" data-calc-go aria-disabled="true">Boka detta</a>
+          <p class="visually-hidden" role="status" aria-live="polite" data-calc-status></p>
+          <ul class="assumptions">
+            <li>Priset är summan av behandlingarnas lägstapriser. Längd, tjocklek och produktåtgång kan höja priset.</li>
+            <li>Tiden är summan av kortaste och längsta angivna tid. Pauser under ett färgarbete räknas inte in.</li>
+            <li>Inga paketpriser eller rabatter räknas in.</li>
+            <li>Knappen Boka detta för över valet till bokningen. Ingen tid bokas och inget skickas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="note">Prisräknaren kräver JavaScript. Alla priser finns i listorna ovan och i bokningen går det att välja behandling manuellt.</p>
+      </noscript>
+
+      <div class="btn-row">
+        <a class="btn" href="behandlingar.html">Läs om behandlingarna</a>
+        <a class="btn btn--fill" href="boka.html">Till bokningen</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell foot__grid">
+    <div>
+      <p class="foot__mark">Silhuett</p>
+      <p>Klippning, färg och styling i centrala Örebro, vid Stortorget.</p>
+    </div>
+    <div>
+      <dl class="foot__hours">
+        <div><dt>Tis till fre</dt><dd>10.00 till 18.00</dd></div>
+        <div><dt>Lördag</dt><dd>10.00 till 14.00</dd></div>
+        <div><dt>Söndag och måndag</dt><dd>Stängt</dd></div>
+      </dl>
+      <nav class="foot__nav" aria-label="Sidfot">
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="behandlingar.html">Behandlingar</a></li>
+          <li><a href="priser.html">Priser</a></li>
+          <li><a href="boka.html">Boka tid</a></li>
+          <li><a href="bildkallor.html">Bildkällor</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot__note">
+      <p><strong>Exempelsida. Företaget och uppgifterna är påhittade.</strong> Priser, tider och öppettider är exempel. Exempel: inget riktigt telefonnummer och ingen e-postadress. <a href="/websites.html">Fler exempel</a></p>
+      <p>Bilderna är genrebilder från Pexels. Personerna på bilderna är modeller, inte anställda. <a href="bildkallor.html">Se bildkällor</a>.</p>
+      <p>Sidan är byggd av <a href="/websites.html">NGMA LTD</a> som exempel på en hemsida för en frisörsalong.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

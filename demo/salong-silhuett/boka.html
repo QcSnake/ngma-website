@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boka tid i exemplet, Salong Silhuett i Örebro</title>
+<meta name="description" content="Prova bokningsflödet hos Salong Silhuett i centrala Örebro. Fyra steg med behandling, dag, exempeltider och uppgifter. Det här är ett exempel, ingen tid bokas.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="masthead">
+  <div class="shell masthead__in">
+    <a class="masthead__mark" href="index.html">
+      <span class="masthead__name">Silhuett</span>
+      <span class="masthead__place">Centrala Örebro</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="huvudmeny">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span>Meny</span>
+    </button>
+    <nav class="nav" id="huvudmeny" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="behandlingar.html">Behandlingar</a></li>
+        <li><a href="priser.html">Priser</a></li>
+        <li class="nav__book"><a href="boka.html" aria-current="page">Boka tid</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="shell page-head">
+    <span class="kicker">Bokning</span>
+    <h1>Boka tid</h1>
+    <p class="lead">Fyra steg: behandling, dag, tid och dina uppgifter. Allt körs i webbläsaren och ingenting lämnar sidan.</p>
+    <p class="page-head__meta"><span>Simulering, exempel</span><span>Ingen tid bokas</span></p>
+  </div>
+
+  <section class="section" data-book aria-labelledby="bokning">
+    <div class="shell">
+      <h2 class="visually-hidden" id="bokning">Bokning i fyra steg</h2>
+
+      <p class="note">Det här är ett exempel. Ingen tid har bokats, ingenting skickas och ingenting sparas. Tiderna nedan är påhittade exempel som visas för att du ska se hur flödet fungerar.</p>
+
+      <noscript>
+        <p class="note note--quiet">Bokningen på den här sidan är en simulering som kräver JavaScript. Den externa testmiljön längst ner på sidan fungerar utan JavaScript.</p>
+      </noscript>
+
+      <ol class="steps">
+        <li class="steps__item" data-step="1" aria-current="step"><span class="steps__num">01</span><span>Behandling</span></li>
+        <li class="steps__item" data-step="2"><span class="steps__num">02</span><span>Dag</span></li>
+        <li class="steps__item" data-step="3"><span class="steps__num">03</span><span>Tid</span></li>
+        <li class="steps__item" data-step="4"><span class="steps__num">04</span><span>Uppgifter</span></li>
+      </ol>
+
+      <p class="visually-hidden" role="status" aria-live="polite" data-book-status></p>
+
+      <div class="book__grid">
+        <div>
+          <form data-book-form novalidate>
+
+            <fieldset class="step" data-panel="1" tabindex="-1">
+              <legend class="step__legend">Välj behandling</legend>
+              <p class="step__hint">Ticka allt du vill göra. Tider och priser är exempel för exempelsidan.</p>
+              <p class="note note--quiet" data-preselected hidden></p>
+              <div class="choice-list" data-step1></div>
+              <div class="step__nav">
+                <button class="btn btn--fill" type="button" data-next>Nästa, välj dag</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="step" data-panel="2" tabindex="-1" hidden>
+              <legend class="step__legend">Välj dag</legend>
+              <p class="step__hint">De kommande 14 dagarna. Söndag och måndag håller salongen stängt, och dagens tider stängs när arbetsdagen är slut.</p>
+              <div class="slots" data-days></div>
+              <div class="step__nav">
+                <button class="btn btn--quiet" type="button" data-back>Tillbaka</button>
+                <button class="btn btn--fill" type="button" data-next>Nästa, välj tid</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="step" data-panel="3" tabindex="-1" hidden>
+              <legend class="step__legend">Välj tid</legend>
+              <p class="step__hint" data-slot-hint>Välj en dag först, så visas exempeltider här.</p>
+              <div class="slots" data-slots></div>
+              <p class="note">Exempeltider, exempel. Tiderna räknas fram ur dagen och är påhittade. Upptaget och Ledig betyder ingenting på riktigt.</p>
+              <div class="step__nav">
+                <button class="btn btn--quiet" type="button" data-back>Tillbaka</button>
+                <button class="btn btn--fill" type="button" data-next>Nästa, dina uppgifter</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="step" data-panel="4" tabindex="-1" hidden>
+              <legend class="step__legend">Namn och kontakt</legend>
+              <p class="step__hint">I en riktig bokning hade salongen använt uppgifterna för att bekräfta tiden. Här stannar de i webbläsaren och försvinner när du laddar om sidan.</p>
+
+              <div class="error-summary" data-errors tabindex="-1" hidden>
+                <strong>Kontrollera fälten</strong>
+                <ul></ul>
+              </div>
+
+              <div class="fields">
+                <div class="field">
+                  <label for="f-namn">Namn</label>
+                  <input type="text" id="f-namn" name="namn" autocomplete="name">
+                  <p class="field__err" id="f-namn-err"></p>
+                </div>
+                <div class="field">
+                  <label for="f-kontakt">Kontakt, telefon eller e-post</label>
+                  <input type="text" id="f-kontakt" name="kontakt" autocomplete="off">
+                  <p class="field__err" id="f-kontakt-err"></p>
+                </div>
+              </div>
+
+              <div class="step__nav">
+                <button class="btn btn--quiet" type="button" data-back>Tillbaka</button>
+                <button class="btn btn--fill" type="submit">Bekräfta bokning, exempel</button>
+              </div>
+            </fieldset>
+
+          </form>
+        </div>
+
+        <aside class="book__summary" aria-labelledby="sammanstallning">
+          <h2 id="sammanstallning">Din bokning</h2>
+          <div data-summary></div>
+          <p class="note note--quiet">Sammanställningen finns bara i webbläsaren. Ingenting skickas eller sparas.</p>
+        </aside>
+      </div>
+
+      <div class="confirm" data-confirm tabindex="-1" hidden>
+        <h2>Det här är ett exempel. Ingen tid har bokats.</h2>
+        <p>Ingenting skickades, ingenting sparades och ingen kalender uppdaterades. Sammanställningen nedan visar bara vad som hade skickats i en riktig bokning.</p>
+        <dl class="confirm__lines" data-confirm-lines></dl>
+        <div class="btn-row">
+          <button class="btn" type="button" data-restart>Gör en ny bokning</button>
+          <a class="btn btn--quiet" href="priser.html">Till prissidan</a>
+        </div>
+      </div>
+
+      <div class="external">
+        <p class="smallcaps">Extern testmiljö</p>
+        <p>Vill du prova ett riktigt bokningsflöde finns en separat testapp. Den är byggd för att visa hur en bokning kan fungera och har ingen koppling till ett verkligt företag.</p>
+        <p><a href="https://tidbok.onrender.com/boka/salong-silhuett" target="_blank" rel="noopener">Prova ett riktigt bokningsexempel (extern testmiljö, ange inga riktiga personuppgifter. Första laddningen kan ta upp till en minut)</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell foot__grid">
+    <div>
+      <p class="foot__mark">Silhuett</p>
+      <p>Klippning, färg och styling i centrala Örebro, vid Stortorget.</p>
+    </div>
+    <div>
+      <dl class="foot__hours">
+        <div><dt>Tis till fre</dt><dd>10.00 till 18.00</dd></div>
+        <div><dt>Lördag</dt><dd>10.00 till 14.00</dd></div>
+        <div><dt>Söndag och måndag</dt><dd>Stängt</dd></div>
+      </dl>
+      <nav class="foot__nav" aria-label="Sidfot">
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="behandlingar.html">Behandlingar</a></li>
+          <li><a href="priser.html">Priser</a></li>
+          <li><a href="boka.html">Boka tid</a></li>
+          <li><a href="bildkallor.html">Bildkällor</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot__note">
+      <p><strong>Exempelsida. Företaget och uppgifterna är påhittade.</strong> Priser, tider och öppettider är exempel. Exempel: inget riktigt telefonnummer och ingen e-postadress. <a href="/websites.html">Fler exempel</a></p>
+      <p>Bilderna är genrebilder från Pexels. Personerna på bilderna är modeller, inte anställda. <a href="bildkallor.html">Se bildkällor</a>.</p>
+      <p>Sidan är byggd av <a href="/websites.html">NGMA LTD</a> som exempel på en hemsida för en frisörsalong.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

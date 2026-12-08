@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behandlingar, Salong Silhuett i Örebro</title>
+<meta name="description" content="Klippning, färg, styling och vård hos Salong Silhuett i centrala Örebro. Nio behandlingar med exempeltider och exempelpriser. Filtrera listan efter kategori.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="masthead">
+  <div class="shell masthead__in">
+    <a class="masthead__mark" href="index.html">
+      <span class="masthead__name">Silhuett</span>
+      <span class="masthead__place">Centrala Örebro</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="huvudmeny">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span>Meny</span>
+    </button>
+    <nav class="nav" id="huvudmeny" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="behandlingar.html" aria-current="page">Behandlingar</a></li>
+        <li><a href="priser.html">Priser</a></li>
+        <li class="nav__book"><a href="boka.html">Boka tid</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="shell page-head">
+    <span class="kicker">Nio behandlingar</span>
+    <h1>Behandlingar</h1>
+    <p class="lead">Klippning, färg, styling och vård. Tiderna anger ett spann, eftersom längd och mängd hår avgör hur långt besöket blir.</p>
+    <p class="page-head__meta"><span>Exempeltider och exempelpriser</span><span>Uppdaterad för exempelsidan 13 november 2026</span></p>
+  </div>
+
+  <section class="section" aria-labelledby="listan">
+    <div class="shell">
+      <h2 class="visually-hidden" id="listan">Lista över behandlingar</h2>
+
+      <div class="filter" role="group" aria-label="Filtrera behandlingar efter kategori" data-filter>
+        <button type="button" data-cat="alla" aria-pressed="true">Alla</button>
+        <button type="button" data-cat="klippning" aria-pressed="false">Klippning</button>
+        <button type="button" data-cat="farg" aria-pressed="false">Färg</button>
+        <button type="button" data-cat="styling" aria-pressed="false">Styling</button>
+        <button type="button" data-cat="vard" aria-pressed="false">Vård</button>
+      </div>
+      <p class="filter-status" role="status" data-filter-status>Visar alla 9 behandlingar.</p>
+      <noscript>
+        <p class="note">Filtret kräver JavaScript. Alla nio behandlingar listas nedan ändå, i nummerordning.</p>
+      </noscript>
+
+      <ul class="gallery" data-gallery>
+        <li data-cat="klippning" id="t-01">
+          <figure>
+            <img src="img/klippning.webp" width="1100" height="733" loading="lazy" alt="Frisör formar håret med en locktång, med kunden sedd bakifrån.">
+            <figcaption>Genrebild. Personen på bilden är modell, inte anställd i salongen.</figcaption>
+          </figure>
+          <p class="gallery__num">01</p>
+          <h2>Klippning, dam</h2>
+          <p>Konsultation, tvätt och klippning formad efter hur håret faller. Vi pratar igenom hur mycket tid du vill lägga på morgonen innan vi börjar.</p>
+          <dl>
+            <dt>Tid</dt><dd>45 till 60 min</dd>
+            <dt>Pris</dt><dd>från 595 kr</dd>
+          </dl>
+          <p class="tag">Exempelpris</p>
+        </li>
+
+        <li data-cat="klippning" id="t-02">
+          <figure>
+            <img src="img/verktyg.webp" width="1100" height="733" loading="lazy" alt="Saxar och kammar i en verktygsväska.">
+            <figcaption>Verktygen läggs fram innan kunden kommer.</figcaption>
+          </figure>
+          <p class="gallery__num">02</p>
+          <h2>Klippning, kort</h2>
+          <p>Kort modell där maskin eller sax går över hela huvudet. Kanter och nacke avslutas för hand.</p>
+          <dl>
+            <dt>Tid</dt><dd>30 till 45 min</dd>
+            <dt>Pris</dt><dd>från 445 kr</dd>
+          </dl>
+          <p class="tag">Exempelpris</p>
+        </li>
+
+        <li data-cat="klippning" id="t-03">
+          <figure>
+            <img src="img/salong.webp" width="1600" height="1200" loading="lazy" alt="Tom salong med stolar och speglar.">
+            <figcaption>Stolarna står redo innan första kunden.</figcaption>
+          </figure>
+          <p class="gallery__num">03</p>
+          <h2>Klippning, långt hår</h2>
+          <p>För dig som behåller längden. Vi arbetar i sektioner och tar bort det som tynger utan att formen försvinner.</p>
+          <dl>
+            <dt>Tid</dt><dd>60 till 75 min</dd>
+            <dt>Pris</dt><dd>från 745 kr</dd>
+          </dl>
+          <p class="tag">Exempelpris</p>
+        </li>
+
+        <li data-cat="farg" id="t-04">
+          <figure>
+            <img src="img/farg.webp" width="1100" height="733" loading="lazy" alt="Frisör behandlar hår vid en spegel.">
+            <figcaption>Genrebild. Personen på bilden är modell, inte anställd i salongen.</figcaption>
+          </figure>
+          <p class="gallery__num">04</p>
+          <h2>Helfärg</h2>
+          <p>En jämn ton över hela håret, upplagd i sektioner. Nyansen väljs efter din utgångsfärg och hur mycket grått som ska täckas.</p>
+          <dl>
+            <dt>Tid</dt><dd>120 till 150 min</dd>
+            <dt>Pris</dt><dd>från 995 kr</dd>
+          </dl>
+          <p class="tag">Exempelpris</p>
+        </li>
+
+        <li data-cat="farg" id="t-05">
+          <figure>
+            <img src="img/klippning.webp" width="1100" height="733" loading="lazy" alt="Frisör formar håret med en locktång, med kunden sedd bakifrån.">
+            <figcaption>Efterarbetet tar nästan lika lång tid som färgen.</figcaption>
+          </figure>
+          <p class="gallery__num">05</p>
+          <h2>Slingor, halva huvudet</h2>
+          <p>Ljusare partier kring ansiktet och i sidorna, med mjuk övergång mot din egen färg. Vi lägger folie i tunna partier.</p>
+          <dl>
+            <dt>Tid</dt><dd>150 till 180 min</dd>
+            <dt>Pris</dt><dd>från 1 195 kr</dd>
+          </dl>
+          <p class="tag">Exempelpris</p>
+        </li>
+
+        <li data-cat="farg" id="t-06">
+          <figure>
+            <img src="img/farg.webp" width="1100" height="733" loading="lazy" alt="Frisör behandlar hår vid en spegel.">
+            <figcaption>Arbetet sker i flera steg med pauser emellan.</figcaption>
+          </figure>
+          <p class="gallery__num">06</p>
+          <h2>Balayage</h2>
+          <p>Frihandsmålad övergång från mörkare rot till ljusare längder. Arbetet görs i flera steg och kräver att du har tid.</p>
+          <dl>
+            <dt>Tid</dt><dd>180 till 240 min</dd>
+            <dt>Pris</dt><dd>från 1 695 kr</dd>
+          </dl>
+          <p class="tag">Exempelpris</p>
+        </li>
+
+        <li data-cat="styling" id="t-07">
+          <figure>
+            <img src="img/borstar.webp" width="1100" height="733" loading="lazy" alt="Hårborstar och kam på en handduk.">
+            <figcaption>Borste eller tång, beroende på hur formen ska hålla.</figcaption>
+          </figure>
+          <p class="gallery__num">07</p>
+          <h2>Föning och styling</h2>
+          <p>Tvätt, föning och form med borste eller tång. Passar före en middag eller ett fototillfälle.</p>
+          <dl>
+            <dt>Tid</dt><dd>40 till 60 min</dd>
+            <dt>Pris</dt><dd>från 395 kr</dd>
+          </dl>
+          <p class="tag">Exempelpris</p>
+        </li>
+
+        <li data-cat="styling" id="t-08">
+          <figure>
+            <img src="img/salong.webp" width="1600" height="1200" loading="lazy" alt="Tom salong med stolar och speglar.">
+            <figcaption>Uppsättningen provas innan den fästs.</figcaption>
+          </figure>
+          <p class="gallery__num">08</p>
+          <h2>Uppsättning</h2>
+          <p>Håret sätts upp för fest eller tillfälle. Vi provar formen och nålar upp den innan vi fäster något permanent.</p>
+          <dl>
+            <dt>Tid</dt><dd>60 till 90 min</dd>
+            <dt>Pris</dt><dd>från 695 kr</dd>
+          </dl>
+          <p class="tag">Exempelpris</p>
+        </li>
+
+        <li data-cat="vard" id="t-09">
+          <figure>
+            <img src="img/borstar.webp" width="1100" height="733" loading="lazy" alt="Hårborstar och kam på en handduk.">
+            <figcaption>Kuren får verka under värme och sköljs ur kallt.</figcaption>
+          </figure>
+          <p class="gallery__num">09</p>
+          <h2>Djupvårdande kur</h2>
+          <p>Inpackning som får verka under värme och sköljs ur kallt. Håret blir mjukare att reda ut och lättare att föna.</p>
+          <dl>
+            <dt>Tid</dt><dd>30 till 45 min</dd>
+            <dt>Pris</dt><dd>från 495 kr</dd>
+          </dl>
+          <p class="tag">Exempelpris</p>
+        </li>
+      </ul>
+
+      <p class="note">Alla priser är exempelpriser för exempelsidan och anges som lägstapris. Hårlängd, tjocklek och mängd produkt avgör det slutliga priset. Bilderna är genrebilder från ett bildbibliotek och visar varken salongen eller dess personal. <a href="bildkallor.html">Se bildkällor</a>.</p>
+
+      <div class="btn-row">
+        <a class="btn btn--fill" href="boka.html">Boka en tid i exemplet</a>
+        <a class="btn" href="priser.html">Räkna på priset</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell foot__grid">
+    <div>
+      <p class="foot__mark">Silhuett</p>
+      <p>Klippning, färg och styling i centrala Örebro, vid Stortorget.</p>
+    </div>
+    <div>
+      <dl class="foot__hours">
+        <div><dt>Tis till fre</dt><dd>10.00 till 18.00</dd></div>
+        <div><dt>Lördag</dt><dd>10.00 till 14.00</dd></div>
+        <div><dt>Söndag och måndag</dt><dd>Stängt</dd></div>
+      </dl>
+      <nav class="foot__nav" aria-label="Sidfot">
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="behandlingar.html">Behandlingar</a></li>
+          <li><a href="priser.html">Priser</a></li>
+          <li><a href="boka.html">Boka tid</a></li>
+          <li><a href="bildkallor.html">Bildkällor</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot__note">
+      <p><strong>Exempelsida. Företaget och uppgifterna är påhittade.</strong> Priser, tider och öppettider är exempel. Exempel: inget riktigt telefonnummer och ingen e-postadress. <a href="/websites.html">Fler exempel</a></p>
+      <p>Bilderna är genrebilder från Pexels. Personerna på bilderna är modeller, inte anställda. <a href="bildkallor.html">Se bildkällor</a>.</p>
+      <p>Sidan är byggd av <a href="/websites.html">NGMA LTD</a> som exempel på en hemsida för en frisörsalong.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

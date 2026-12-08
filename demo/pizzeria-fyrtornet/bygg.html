@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<title>Bygg din pizza | Pizzeria Fyrtornet</title>
+<meta name="description" content="Välj storlek, ost och tillbehör i en simulerad pizzabyggare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Mulish:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer>
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header>
+<a class="brand" href="index.html">FYRTORNET <small>PIZZERIA</small>
+</a>
+<nav id="nav" aria-label="Huvudmeny">
+<a href="index.html">Start</a>
+<a href="meny.html">Menyn</a>
+<a href="bygg.html" aria-current="page">Bygg pizza</a>
+<a href="hitta-hit.html">Hitta hit</a>
+</nav>
+</header>
+<main id="main" class="sub">
+<p class="eyebrow">Din egen menyrad / 02</p>
+<h1>Lite mer<br>
+<span class="marked">som du vill.<svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
+<path d="M5 13 Q170 1 393 9 M24 20 Q210 9 368 17"/>
+</svg>
+</span>
+</h1>
+<p>Välj dina favoriter och se ett exempelpris. Det här är en simulering, ingen beställning skickas.</p>
+<noscript>
+<p class="note">Pizzabyggaren kräver JavaScript för att räkna pris och skapa text. Du kan fortfarande läsa <a href="meny.html">hela menyn</a>.</p>
+</noscript>
+<form id="pizza-form" class="builder">
+<fieldset id="choices" disabled>
+<legend>1. Gör dina val</legend>
+<label>Storlek<select id="size">
+<option value="99">Liten, 99 kr</option>
+<option value="109" selected>Normal, 109 kr</option>
+<option value="145">Stor, 145 kr</option>
+</select>
+</label>
+<label>Bas<select id="base">
+<option value="0">Tomatsås, ingår</option>
+<option value="10">Crème fraîche, +10 kr</option>
+</select>
+</label>
+<label>Ost<select id="cheese">
+<option value="0">Mozzarella ingår, 0 kr</option>
+<option value="18">Extra mozzarella, 18 kr</option>
+<option value="22">Växtbaserad ost, 22 kr</option>
+</select>
+</label>
+<fieldset>
+<legend>Tillbehör</legend>
+<label>
+<input type="checkbox" value="18" data-name="Salami"> Salami, 18 kr</label>
+<label>
+<input type="checkbox" value="16" data-name="Champinjon"> Champinjon, 16 kr</label>
+<label>
+<input type="checkbox" value="20" data-name="Rökt paprika"> Rökt paprika, 20 kr</label>
+<label>
+<input type="checkbox" value="15" data-name="Oliver"> Oliver, 15 kr</label>
+</fieldset>
+<button class="reset" type="reset">Börja om</button>
+</fieldset>
+<section class="receipt">
+<p class="eyebrow">Din beställningslapp</p>
+<h2>Så här blir det</h2>
+<p>Exempelpris: <output id="price" role="generic">109 kr</output>
+</p>
+<label>Beställningstext<textarea id="order" readonly>Aktivera JavaScript för att skapa din kombination.</textarea>
+</label>
+<button id="copy" type="button" disabled>Kopiera text</button>
+<p>Välj ingredienser. Ingen beställning skickas.</p>
+<p id="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+</form>
+<p class="note">Byggaren bedömer inte allergener. Kontrollera alltid innehåll och hantering med restaurangen före en riktig beställning.</p>
+</main>
+<footer>
+<a class="brand" href="index.html">FYRTORNET <small>EN PÅHITTAD PIZZERIA</small>
+</a>
+<p>Alla priser och kontaktuppgifter är exempel.</p>
+<a href="hitta-hit.html">Tider &amp; kontakt ↗</a>
+<p class="example-note">Exempelsida · <a href="/websites.html">Fler exempel</a></p>
+</footer>
+</body>
+</html>

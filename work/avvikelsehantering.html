@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+
+<title>Incident reporting | NGMA LTD case study</title>
+<meta name="description" content="Case study: a case system for incidents in LSS care homes, built in C#, .NET 8 and Blazor. Problem, rules, architecture and result.">
+<meta name="author" content="NGMA LTD">
+<link rel="canonical" href="https://ngma-website.onrender.com/work/avvikelsehantering.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NGMA LTD">
+<meta property="og:title" content="Incident reporting | NGMA LTD case study">
+<meta property="og:description" content="A case system for incidents in LSS care homes, built in C# and .NET by someone who reports incidents themselves.">
+<meta property="og:url" content="https://ngma-website.onrender.com/work/avvikelsehantering.html">
+<meta property="og:image" content="https://ngma-website.onrender.com/images/icon-512.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Incident reporting | NGMA LTD case study">
+<meta name="twitter:description" content="A case system for incidents in LSS care homes, built in C# and .NET by someone who reports incidents themselves.">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F0D" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../styles.css">
+
+<script src="../tema.js"></script>
+</head>
+
+<body class="inner-page case-page">
+
+<a class="skip" href="#content">Skip to content</a>
+
+<!-- ---------- header (identical on every page) ---------- -->
+<header class="top">
+  <div class="top__inner">
+    <a class="brand" href="../index.html" aria-label="NGMA LTD, home">
+      <svg class="brand__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg>
+      <span class="brand__name" aria-hidden="true">NGMA LTD</span>
+    </a>
+    <nav class="nav" aria-label="Main menu" id="meny">
+      <div class="nav__panel">
+        <p class="nav__eyebrow" aria-hidden="true">Explore</p>
+        <ul class="nav__list">
+          <li><a href="../services.html"><span class="nav__number" aria-hidden="true">01</span>Services</a></li>
+          <li><a href="../work.html" aria-current="page"><span class="nav__number" aria-hidden="true">02</span>Work</a></li>
+          <li><a href="../websites.html"><span class="nav__number" aria-hidden="true">03</span>Websites</a></li>
+          <li><a href="../about.html"><span class="nav__number" aria-hidden="true">04</span>About</a></li>
+          <li><a href="../contact.html"><span class="nav__number" aria-hidden="true">05</span>Contact</a></li>
+        </ul>
+        <div class="nav__contact">
+          <p class="label">Contact</p>
+          <a href="../contact.html" class="nav__contact-link">Get in touch <span aria-hidden="true">&nearr;</span></a>
+          <!-- PLACEHOLDER contact details: replace before launch -->
+          <a href="mailto:info@ngma.so">info@ngma.so</a>
+          <a href="tel:+252610000000">+252 61 000 0000</a>
+        </div>
+      </div>
+    </nav>
+    <div class="top__actions">
+      <button class="tema" id="tema" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch between light and dark mode">
+      <svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+      </svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/>
+      </svg>
+    </button>
+      <a class="top__contact" href="../contact.html">Contact <span aria-hidden="true">&nearr;</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="meny"><span class="nav__toggle-label">Menu</span><span class="nav__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+
+  <!-- ---------- page head ---------- -->
+  <section class="phead">
+    <div class="wrap">
+      <div class="phead__text">
+        <p class="kicker">Case study</p>
+        <h1 class="page-title">Incident reporting</h1>
+        <p class="lede">
+          A case system for incidents in LSS care homes (supported housing under the
+          Swedish disability support act). Staff report, the unit manager follows the
+          case through to resolved. Built in C# and .NET 8 by someone who reports
+          incidents themselves.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- content ---------- -->
+  <section class="section">
+    <div class="wrap">
+
+      <dl class="case-facts">
+        <div><dt>Role</dt><dd>Everything: domain model, rules, interface, tests, operation</dd></div>
+        <div><dt>Built with</dt><dd>C#, .NET 8, Blazor Server, Docker</dd></div>
+        <div><dt>Status</dt><dd>Open test environment on Render</dd></div>
+        <div><dt>Quality</dt><dd>16 tests, run before every build</dd></div>
+      </dl>
+
+      <figure class="case-shot case-shot--frame">
+        <img src="../images/avvikelse-oversikt.webp" width="2160" height="1350" alt="The overview: number of new, ongoing and resolved incidents, average time to closure, serious open cases and a breakdown by category and unit." loading="lazy" decoding="async">
+      </figure>
+
+      <div class="case-body">
+
+        <div class="case-block">
+          <h2>Problem</h2>
+          <p>
+            In an LSS care home things happen that should not: a fall, a dose given
+            late, a care plan that is not followed. Every such event must be
+            reported as an incident. Writing the report is rarely the hard part. The
+            hard part is what comes after: who owns it, what actually changed, and
+            when it can be closed.
+          </p>
+          <p>
+            One of our developers has worked in LSS care homes since 2021 and
+            documents every shift in the care system. This is our own version of that
+            kind of system, built from what we know about the work, not from a
+            requirements list someone else wrote.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h2>Who uses it</h2>
+          <p>
+            Staff report what happened, where and how serious it was, and can flag an
+            event as a possible maltreatment case under Lex Sarah (the Swedish duty
+            to report). The form reminds them to write what happened, not who: room
+            number or initials, never names or personal identity numbers.
+          </p>
+          <p>
+            The unit manager appoints an owner, starts the investigation, follows the
+            actions and closes the case. The overview shows how many cases are
+            waiting in each step, which serious ones are open and how long it takes on
+            average from report to closure. Everything can be exported to Excel.
+          </p>
+        </div>
+      </div>
+
+      <div class="case-gallery">
+        <figure class="case-shot">
+          <img src="../images/avvikelse-detalj.webp" width="2160" height="1350" alt="An incident under investigation: what happened, actions, history and next step." loading="lazy" decoding="async">
+          <figcaption>A case under investigation. The button on the right shows only the steps the person is allowed to take.</figcaption>
+        </figure>
+        <figure class="case-shot case-shot--phone" data-speed="0.08">
+          <img src="../images/avvikelse-mobil.webp" width="780" height="1688" alt="The report form on mobile: title, unit, time, category and severity." loading="lazy" decoding="async">
+          <figcaption>The report on a phone, in the middle of a shift.</figcaption>
+        </figure>
+      </div>
+
+      <div class="case-body">
+
+        <div class="case-block">
+          <h2>Our role</h2>
+          <p>
+            We built everything ourselves: the domain model, the rules for how a case
+            may move, the interface, the tests and the deployment. The categories,
+            the Lex Sarah flag and the requirement of at least one action before
+            closure come from how the work actually goes, not from a template.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h2>Architecture</h2>
+          <p>
+            The solution has two parts. A core project with the model, the rules and
+            the service, with no dependency on the web, and a web project in Blazor
+            Server that only displays and calls. The core can be tested entirely
+            without a browser.
+          </p>
+          <ul>
+            <li><strong>The rules live in one place.</strong> One class decides which status changes are allowed and for whom. The interface only asks which steps exist, and the service checks the rules again before saving.</li>
+            <li><strong>All or nothing.</strong> A change is made on a copy that is swapped in only when everything has passed. A rule violation halfway never leaves a half-changed incident.</li>
+            <li><strong>The history is written by the service.</strong> Every change is logged with who and when, and the interface cannot write to the log itself.</li>
+            <li><strong>Permissions on the server.</strong> Cookie login and roles. The export is protected by a policy, not just by hiding the button.</li>
+            <li><strong>Storage can be swapped.</strong> Data is saved in a JSON file that is written atomically. The service talks only to an interface, so a database can be plugged in without changing anything else.</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="case-shot">
+        <img src="../images/avvikelse-lista.webp" width="2160" height="1350" alt="The register in dark mode: all incidents with number, unit, category, severity and status, with filters at the top." loading="lazy" decoding="async">
+        <figcaption>The register with search and filters, in dark mode.</figcaption>
+      </figure>
+
+      <div class="case-body">
+
+        <div class="case-block">
+          <h2>The hardest part</h2>
+          <p>
+            Letting the rules decide without the interface turning into a wall of
+            grey buttons. The solution was to separate two questions: does the person
+            have the right role for the step, and is the step possible right now. If
+            you have the right role but something is missing, for example an owner or
+            an action, the button is still shown, locked, with a sentence about what
+            is missing. If you do not have the right role, the step is not shown at
+            all.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h2>Result</h2>
+          <p>
+            A working test environment with made-up units, people and events. You
+            choose to be staff or a unit manager and can go all the way from report
+            to closure. When someone changes a case, others who have the same page
+            open are updated immediately. Sixteen tests cover the rules, the
+            validation and the storage, and the Docker build stops if any of them
+            fails.
+          </p>
+          <p>
+            Deliberate limitations: the test users have no passwords, and data is
+            reset when the service restarts, because the free tier has no persistent
+            disk. Next steps are a database via EF Core and PostgreSQL, real login
+            and reminders when a case has stood still for too long.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h2>Links</h2>
+          <p>
+            <a class="link" href="https://avvikelsehantering.onrender.com/" target="_blank" rel="noopener">Try the app</a>
+            &nbsp;&middot;&nbsp;
+            <a class="link" href="https://github.com/QcSnake/avvikelsehantering" target="_blank" rel="noopener">Source code on GitHub</a>
+          </p>
+          <p class="small">The free tier goes to sleep when nobody has used it for a while. The first page load can take up to a minute.</p>
+        </div>
+
+      </div>
+
+      <nav class="case-next" aria-label="Next case study">
+        <a class="case-next__link" href="tidbok.html">
+          <span class="kicker">Next case study</span>
+          <span class="case-next__title">Tidbok</span>
+        </a>
+        <a class="back" href="../work.html">Back to our work<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </nav>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ---------- footer (identical on every page) ---------- -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__identity">
+      <a class="foot__brand" href="../index.html" aria-label="NGMA LTD, home"><svg class="foot__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg></a>
+      <p class="foot__name">NGMA LTD</p>
+      <p class="foot__role">Digital platforms and e-services, Somalia</p>
+      <a class="foot__invite" href="../contact.html">Get in touch <span aria-hidden="true">&nearr;</span></a>
+    </div>
+    <nav class="foot__col" aria-label="Footer">
+      <p class="label">Pages</p>
+      <ul>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../work.html" aria-current="page">Work</a></li>
+        <li><a href="../websites.html">Websites</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="foot__col">
+      <p class="label">Contact</p>
+      <!-- PLACEHOLDER contact details: replace before launch -->
+      <ul>
+        <li><a href="mailto:info@ngma.so">info@ngma.so</a></li>
+        <li><a href="tel:+252610000000">+252 61 000 0000</a></li>
+        <li class="foot__plain">Mogadishu, Somalia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <p>&copy; 2026 NGMA LTD</p>
+    <p><a href="../about.html#privacy">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="../script.js" defer></script>
+</body>
+</html>

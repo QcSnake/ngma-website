@@ -1,0 +1,7 @@
+{
+  "name": "ngma-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NGMA LTD company website. Static multi-page site, no build step.",
+  "license": "UNLICENSED"
+}

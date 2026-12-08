@@ -1,0 +1,13 @@
+Kafé Bryggan (demo) - bildkällor
+All photos: Pexels, retrieved 2026-11-13, licence: Pexels License (free commercial use, no attribution required).
+Converted to WebP (Pillow, quality 78). Files named liten-*.webp are 192x144 thumbnails of the same photos, used on bildkallor.html.
+
+brygga-morgon.webp      https://www.pexels.com/photo/23990737/  Lorenzo Manera       Lake with two wooden docks, pines. No people, no brands.
+kanelbullar-bricka.webp https://www.pexels.com/photo/8651023/   Lara K.              Cinnamon buns on wooden tray. No people, no brands.
+filterkaffe.webp        https://www.pexels.com/photo/29507967/  Israyosoy S.         Pour-over filter and cup, top view. No people, no brands.
+deg-hander.webp         https://www.pexels.com/photo/10791770/  Patricio Nahuelhual  Hands kneading dough. Hands only, no face, no brands.
+fika-bricka.webp        https://www.pexels.com/photo/3670580/   Ea Ehn               Tray with coffee, pot and buns. No people, no brands.
+kardemummakrans.webp    https://www.pexels.com/photo/16480753/  merwak. raw          Braided cardamom wreath on paper. No people, no brands.
+soppa-brod.webp         https://www.pexels.com/photo/35695377/  Paul Seling          Vegetable soup with bread. No people, no brands.
+fonster-interior.webp   https://www.pexels.com/photo/9305836/   Barnabas Davoti      Table by a mullioned window. No people, no brands.
+dimma-brygga.webp       https://www.pexels.com/photo/23990747/  Lorenzo Manera       Misty lake with bathing dock. No people, no brands.

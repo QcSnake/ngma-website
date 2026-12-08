@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitta hit och boka bord, Kafé Bryggan</title>
+<meta name="description" content="Öppettider, vägbeskrivning längs strandpromenaden vid Lindesjön och bordsbokning för Kafé Bryggan. Exempelsida, bokningen skickar ingenting.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..900,0..100;1,9..144,400..900,0..100&amp;family=Karla:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4c0 2-2 2.5-2 4.5s2 2.5 2 4.5"/><path d="M21 4c0 2-2 2.5-2 4.5s2 2.5 2 4.5"/><path d="M8 16h20v5a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7z"/><path d="M28 18h2a3 3 0 0 1 0 6h-2.6"/><path d="M3 35c3-2 5-2 8.5 0s5.5 2 8.5 0 5.5-2 8.5 0 5 2 8.5 0"/></svg>
+      <span class="brand__text"><span class="brand__name">Kafé Bryggan</span><span class="brand__sub">vid Lindesjön</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="huvudmeny"><span class="nav-toggle__bars" aria-hidden="true"></span><span>Meny</span></button>
+    <nav class="nav" id="huvudmeny" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="meny.html">Menyn</a></li>
+        <li><a href="hitta-hit.html" aria-current="page">Hitta hit och boka</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <span class="kicker">Öppettider, vägen hit och bordsbokning</span>
+    <h1>Hitta <em>hit</em></h1>
+    <p class="lead">Kaféet ligger nere vid vattnet på Lindesjöns västra sida, alldeles intill gångbron. Följ strandpromenaden från centrum så kommer du rakt fram till oss.</p>
+  </div>
+
+  <div class="wrap find">
+    <div>
+      <h2 id="oppettider">Öppettider <span class="tag-demo">Exempeltider</span></h2>
+      <table class="hours" data-hours>
+        <caption>Dagens rad markeras automatiskt. Tiderna är påhittade för exempelsidan.</caption>
+        <tbody>
+          <tr data-day="1"><th scope="row">Måndag</th><td>07.00 till 18.00</td></tr>
+          <tr data-day="2"><th scope="row">Tisdag</th><td>07.00 till 18.00</td></tr>
+          <tr data-day="3"><th scope="row">Onsdag</th><td>07.00 till 18.00</td></tr>
+          <tr data-day="4"><th scope="row">Torsdag</th><td>07.00 till 18.00</td></tr>
+          <tr data-day="5"><th scope="row">Fredag</th><td>07.00 till 18.00</td></tr>
+          <tr data-day="6"><th scope="row">Lördag</th><td>09.00 till 16.00</td></tr>
+          <tr data-day="0"><th scope="row">Söndag</th><td>09.00 till 16.00</td></tr>
+        </tbody>
+      </table>
+      <p class="find__status"><a class="status" href="#oppettider" data-open-status><span class="status__dot" aria-hidden="true"></span><span class="status__text">Se tiderna ovan</span></a></p>
+
+      <h2>Så hittar du</h2>
+      <p>Från torget går du ner mot sjön och tar till vänster på strandpromenaden. Gå längs vattnet tills du ser gångbron. Vi ligger på den här sidan bron, i det låga trähuset med bryggan ut i sjön.</p>
+      <p>Cykelställ finns vid entrén. Barnvagnar och rullstolar kommer in via rampen på sjösidan.</p>
+      <p class="counter__note">Exempel: inget riktigt telefonnummer. Platsen är påhittad.</p>
+    </div>
+
+    <figure class="map">
+      <svg viewBox="0 0 640 460" role="img" aria-labelledby="map-title map-desc">
+        <title id="map-title">Skissad karta över vägen till Kafé Bryggan</title>
+        <desc id="map-desc">Handritad skiss, inte i skala. Strandpromenaden går från centrum uppe till vänster ner längs Lindesjöns västra strand. Kaféet ligger vid stranden, strax norr om gångbron som går över bäcken.</desc>
+        <defs>
+          <pattern id="water" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+            <path d="M0 7 q3.5 -3 7 0 t7 0" fill="none" stroke="#1f3a34" stroke-opacity=".28" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <g fill="none" stroke="#1f3a34" stroke-linecap="round" stroke-linejoin="round">
+          <!-- lake -->
+          <path d="M300 70 C360 48 470 52 548 86 C612 114 628 196 610 270 C592 346 540 410 450 424 C380 435 318 418 286 380 C262 352 270 318 262 290 C252 252 236 222 244 180 C252 132 262 88 300 70 Z" fill="url(#water)" stroke-width="2.4"/>
+          <path d="M306 82 C362 64 462 68 538 98" stroke-opacity=".35" stroke-width="1.4"/>
+          <!-- stream -->
+          <path d="M20 420 C80 405 130 410 175 392 C215 376 245 362 272 348" stroke-width="2"/>
+          <path d="M22 438 C86 424 138 430 184 410 C222 394 254 380 282 368" stroke-width="2"/>
+          <!-- bridge -->
+          <path d="M150 382 L172 440" stroke-width="2.6"/>
+          <path d="M170 375 L192 433" stroke-width="2.6"/>
+          <path d="M155 392 L176 385 M159 404 L180 397 M163 416 L184 409 M167 428 L188 421" stroke-width="1.4"/>
+          <!-- promenade -->
+          <path d="M70 70 C120 110 150 140 178 182 C200 214 214 250 222 290 C228 322 210 350 182 400 C170 422 166 440 168 452" stroke-width="2.2" stroke-dasharray="2 9"/>
+          <!-- town blocks -->
+          <path d="M28 28 h46 v30 h-46 z M84 22 h34 v26 h-34 z M30 70 h30 v22 h-30 z" stroke-width="1.6"/>
+          <!-- cafe house + dock -->
+          <path d="M224 238 l18 -16 l18 16 v22 h-36 z" fill="#fbf8f1" stroke-width="2.2"/>
+          <path d="M260 252 h44 v8 h-44" stroke-width="2"/>
+          <path d="M272 260 v6 M288 260 v6 M300 260 v6" stroke-width="1.6"/>
+          <!-- trees -->
+          <path d="M70 318 l10 -22 l10 22 z M98 344 l9 -20 l9 20 z M130 318 l10 -22 l10 22 z M580 40 l9 -20 l9 20 z M610 60 l8 -18 l8 18 z" stroke-width="1.6"/>
+          <!-- north arrow -->
+          <path d="M40 200 v-46 M32 166 l8 -12 l8 12" stroke-width="2"/>
+          <!-- centrum arrow -->
+          <path d="M150 50 c-20 -6 -36 -4 -50 4 M108 46 l-8 8 l11 3" stroke-width="1.8"/>
+        </g>
+        <circle cx="242" cy="246" r="6" fill="#b8401f"/>
+        <g font-size="22">
+          <text x="370" y="250" font-style="italic" font-size="42" font-weight="600">Lindesjön</text>
+          <text x="160" y="42" font-size="22">Centrum och torget</text>
+          <text x="100" y="92" font-size="19" font-style="italic" transform="rotate(44 100 92)">Strandpromenaden</text>
+          <text x="206" y="262" font-weight="800" font-size="25" text-anchor="end">Kafé Bryggan</text>
+          <text x="196" y="456" font-size="20" font-style="italic">Gångbron</text>
+          <text x="24" y="390" font-size="20" font-style="italic">Bäcken</text>
+          <text x="33" y="222" font-weight="700" font-size="20">N</text>
+          <text x="420" y="452" font-size="19" font-style="italic">Skiss, inte skala</text>
+        </g>
+      </svg>
+      <figcaption>Skiss, inte skala. Ritad för att visa vägen, inte avstånden.</figcaption>
+    </figure>
+  </div>
+
+  <section class="book" aria-labelledby="boka-title">
+    <div class="wrap book__grid">
+      <div>
+        <span class="kicker">Boka bord</span>
+        <h2 id="boka-title">Ett bord vid fönstret?</h2>
+        <p class="book__note"><strong>Exempel:</strong> formuläret skickar ingenting. Det visar hur en bordsbokning kan fungera på en riktig kaféhemsida, med kontroll av datum och öppettider.</p>
+
+        <form class="form" id="book-form" novalidate data-book-form>
+          <div class="error-summary" id="error-summary" tabindex="-1" hidden>
+            <h3>Kontrollera följande:</h3>
+            <ul></ul>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-date">Datum</label>
+              <input type="date" id="f-date" name="datum" required aria-describedby="f-date-err">
+              <span class="field__error" id="f-date-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-time">Tid</label>
+              <select id="f-time" name="tid" required aria-describedby="f-time-hint f-time-err">
+                <option value="">Välj tid</option>
+                <option>07.00</option><option>07.30</option><option>08.00</option><option>08.30</option>
+                <option>09.00</option><option>09.30</option><option>10.00</option><option>10.30</option>
+                <option>11.00</option><option>11.30</option><option>12.00</option><option>12.30</option>
+                <option>13.00</option><option>13.30</option><option>14.00</option><option>14.30</option>
+                <option>15.00</option><option>15.30</option><option>16.00</option><option>16.30</option>
+                <option>17.00</option><option>17.30</option>
+              </select>
+              <span class="field__hint" id="f-time-hint">Helger tar vi emot till 15.30.</span>
+              <span class="field__error" id="f-time-err"></span>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-guests">Antal gäster</label>
+              <select id="f-guests" name="antal" required aria-describedby="f-guests-hint f-guests-err">
+                <option value="">Välj antal</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8</option>
+                <option value="9">Fler än 8</option>
+              </select>
+              <span class="field__hint" id="f-guests-hint">Upp till 8 personer per bokning.</span>
+              <span class="field__error" id="f-guests-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-name">Namn</label>
+              <input type="text" id="f-name" name="namn" autocomplete="off" required aria-describedby="f-name-hint f-name-err">
+              <span class="field__hint" id="f-name-hint">Skriv inte ditt riktiga namn, det här är ett exempel.</span>
+              <span class="field__error" id="f-name-err"></span>
+            </div>
+          </div>
+          <button class="btn btn--rust" type="submit">Boka bord (exempel)</button>
+          <div class="form-status" id="form-status" role="status" tabindex="-1" hidden></div>
+        </form>
+      </div>
+
+      <figure class="book__photo">
+        <img src="img/fonster-interior.webp" width="1200" height="800" loading="lazy" alt="Dukat bord framför ett stort spröjsat fönster med grönska utanför, i ett dämpat kaférum.">
+        <figcaption>Fönsterborden går åt först en solig lördag.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__grid">
+    <div>
+      <p class="site-foot__name">Kafé Bryggan</p>
+      <p>Fika, bakat från grunden och enkel lunch vid Lindesjön i Lindesberg.</p>
+    </div>
+    <nav aria-label="Sidfot">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="meny.html">Menyn</a></li>
+        <li><a href="hitta-hit.html">Hitta hit och boka</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+        <li><a href="bildkallor.html">Bildkällor</a></li>
+      </ul>
+    </nav>
+    <div class="site-foot__note">
+      <p><strong>Exempelsida. Företaget och uppgifterna är påhittade.</strong> Priser och öppettider är exempel. Exempel: inget riktigt telefonnummer och ingen e-post. <a href="/websites.html">Fler exempel</a></p>
+      <p>Sidan är byggd av <a href="/websites.html">NGMA LTD</a> som exempel på en hemsida för ett lokalt kafé.</p>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kundkollen - kundregister och ärendehantering</title>
+<meta name="description" content="Exempel på Kundkollen: enkelt kundregister och ärendehantering för små företag. Exempeldata, byggd av NGMA LTD.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="shell">
+
+  <aside class="side">
+    <div class="side__brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 21c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5"/><path d="M16 3.5a3.2 3.2 0 0 1 0 6.2M21.5 21c0-3.3-2.2-5.7-5-6.3"/></svg>
+      <div><b>Kundkollen</b><span>Exempel · exempeldata</span></div>
+    </div>
+    <nav class="side__nav" aria-label="Huvudmeny">
+      <a href="#oversikt" class="is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Översikt</a>
+      <a href="#arenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/><path d="M9 15l10-10 3 3-10 10H9v-3z"/></svg>Ärenden</a>
+      <a href="#kunder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>Kunder</a>
+      <a href="#installningar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>Inställningar</a>
+    </nav>
+    <p class="side__foot">Byggd av NGMA LTD som exempel på ett enkelt kund- och ärendesystem.</p>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div><h1>Översikt</h1><p id="todayDate"></p></div>
+    </div>
+
+    <p class="demo-note">Det här är ett exempel med exempeldata. Sök, filtrera och "Nytt ärende" fungerar på riktigt i din webbläsare, men inget sparas mellan besök.</p>
+
+    <section class="block" id="oversikt">
+      <div class="stats">
+        <div class="stat"><span>Aktiva kunder</span><b>96</b></div>
+        <div class="stat"><span>Öppna ärenden</span><b id="openCount">0</b></div>
+        <div class="stat"><span>Snittsvarstid</span><b>3,2 tim</b></div>
+        <div class="stat"><span>Nöjdhet</span><b>4,6 / 5</b></div>
+      </div>
+    </section>
+
+    <section class="block" id="arenden">
+      <h2>Ärenden</h2>
+      <div class="panel">
+        <div class="panel__head">
+          <input class="search" id="search" type="text" placeholder="Sök på kund eller ärende">
+          <button class="btn" id="newBtn" type="button">Nytt ärende</button>
+        </div>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kund</th><th>Ärende</th><th>Tilldelad</th><th>Status</th></tr></thead>
+          <tbody id="rows">
+            <tr class="new-row" id="newRow">
+              <td colspan="4">
+                <form id="newForm">
+                  <input type="text" name="name" placeholder="Kundens namn" required class="field--name">
+                  <input type="text" name="subject" placeholder="Vad gäller det" required class="field--subject">
+                  <select name="owner">
+                    <option>Abdimalik</option>
+                    <option>Support</option>
+                  </select>
+                  <button class="btn" type="submit">Lägg till</button>
+                  <button class="btn btn--ghost" type="button" id="cancelNew">Avbryt</button>
+                </form>
+              </td>
+            </tr>
+            <tr><td data-label="Kund">Nordic Bygg AB</td><td data-label="Ärende">Fråga om fakturaunderlag</td><td data-label="Tilldelad">Abdimalik</td><td data-label="Status"><span class="pill pill--wait">Väntar på svar</span></td></tr>
+            <tr><td data-label="Kund">Erik Johansson</td><td data-label="Ärende">Vill ändra bokad tid</td><td data-label="Tilldelad">Support</td><td data-label="Status"><span class="pill pill--ok">Löst</span></td></tr>
+            <tr><td data-label="Kund">Kafé Bryggan</td><td data-label="Ärende">Problem med kvittoutskrift</td><td data-label="Tilldelad">Abdimalik</td><td data-label="Status"><span class="pill pill--bad">Öppet, hög prio</span></td></tr>
+            <tr><td data-label="Kund">Sara Lindqvist</td><td data-label="Ärende">Frågar om prislista</td><td data-label="Tilldelad">Support</td><td data-label="Status"><span class="pill pill--ok">Löst</span></td></tr>
+            <tr><td data-label="Kund">Motor &amp; Co AB</td><td data-label="Ärende">Reklamation på service</td><td data-label="Tilldelad">Abdimalik</td><td data-label="Status"><span class="pill pill--bad">Öppet, hög prio</span></td></tr>
+            <tr><td data-label="Kund">Amina Yusuf</td><td data-label="Ärende">Vill boka uppföljning</td><td data-label="Tilldelad">Support</td><td data-label="Status"><span class="pill pill--wait">Väntar på svar</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="kunder">
+      <h2>Senast aktiva kunder</h2>
+      <div class="customers">
+        <div class="customer"><div class="customer__avatar customer__avatar--1">NB</div><div><h3>Nordic Bygg AB</h3><p>Kund sedan 2023, 14 ärenden</p></div></div>
+        <div class="customer"><div class="customer__avatar customer__avatar--2">EJ</div><div><h3>Erik Johansson</h3><p>Kund sedan 2024, 3 ärenden</p></div></div>
+        <div class="customer"><div class="customer__avatar customer__avatar--3">KB</div><div><h3>Kafé Bryggan</h3><p>Kund sedan 2022, 21 ärenden</p></div></div>
+      </div>
+    </section>
+
+    <section class="block" id="installningar">
+      <h2>Inställningar</h2>
+      <div class="panel settings-panel">
+        <label class="checkbox-row"><input type="checkbox" checked> Meddela mig om ärenden är olästa i 24 timmar</label>
+        <label class="checkbox-row"><input type="checkbox" checked> Skicka automatiskt bekräftelsemejl vid nytt ärende</label>
+        <label class="checkbox-row"><input type="checkbox"> Dela statistik med hela teamet varje vecka</label>
+      </div>
+    </section>
+
+    <footer><p class="legal">© 2026 Kundkollen. Exempelsida. Påhittat system. <a href="/">Tillbaka till portföljen</a> <a href="/websites.html">Fler exempel</a></p></footer>
+
+  </main>
+</div>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>

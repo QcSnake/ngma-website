@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LindePriser | NGMA LTD case study</title>
+<meta name="description" content="Case study: LindePriser, a price comparison between the grocery stores in Lindesberg, Sweden. Data collection, Swedish prices and why the code is private.">
+<meta name="author" content="NGMA LTD">
+<link rel="canonical" href="https://ngma-website.onrender.com/work/lindepriser.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NGMA LTD">
+<meta property="og:title" content="LindePriser | NGMA LTD case study">
+<meta property="og:description" content="A price comparison between the grocery stores in Lindesberg, Sweden, with 1,237 real prices and an honest account of what is not finished.">
+<meta property="og:url" content="https://ngma-website.onrender.com/work/lindepriser.html">
+<meta property="og:image" content="https://ngma-website.onrender.com/images/icon-512.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LindePriser | NGMA LTD case study">
+<meta name="twitter:description" content="A price comparison between the grocery stores in Lindesberg, Sweden, with 1,237 real prices and an honest account of what is not finished.">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F0D" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../styles.css">
+
+<script src="../tema.js"></script>
+</head>
+
+<body class="inner-page case-page">
+
+<a class="skip" href="#content">Skip to content</a>
+
+<!-- ---------- header (identical on every page) ---------- -->
+<header class="top">
+  <div class="top__inner">
+    <a class="brand" href="../index.html" aria-label="NGMA LTD, home">
+      <svg class="brand__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg>
+      <span class="brand__name" aria-hidden="true">NGMA LTD</span>
+    </a>
+    <nav class="nav" aria-label="Main menu" id="meny">
+      <div class="nav__panel">
+        <p class="nav__eyebrow" aria-hidden="true">Explore</p>
+        <ul class="nav__list">
+          <li><a href="../services.html"><span class="nav__number" aria-hidden="true">01</span>Services</a></li>
+          <li><a href="../work.html" aria-current="page"><span class="nav__number" aria-hidden="true">02</span>Work</a></li>
+          <li><a href="../websites.html"><span class="nav__number" aria-hidden="true">03</span>Websites</a></li>
+          <li><a href="../about.html"><span class="nav__number" aria-hidden="true">04</span>About</a></li>
+          <li><a href="../contact.html"><span class="nav__number" aria-hidden="true">05</span>Contact</a></li>
+        </ul>
+        <div class="nav__contact">
+          <p class="label">Contact</p>
+          <a href="../contact.html" class="nav__contact-link">Get in touch <span aria-hidden="true">&nearr;</span></a>
+          <!-- PLACEHOLDER contact details: replace before launch -->
+          <a href="mailto:info@ngma.so">info@ngma.so</a>
+          <a href="tel:+252610000000">+252 61 000 0000</a>
+        </div>
+      </div>
+    </nav>
+    <div class="top__actions">
+      <button class="tema" id="tema" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch between light and dark mode">
+      <svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+      </svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/>
+      </svg>
+    </button>
+      <a class="top__contact" href="../contact.html">Contact <span aria-hidden="true">&nearr;</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="meny"><span class="nav__toggle-label">Menu</span><span class="nav__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+
+<!-- ---------- page head ---------- -->
+  <header class="phead">
+    <div class="wrap">
+      <a class="back" href="../work.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Back to our work</a>
+      <p class="kicker">Case study</p>
+      <h1 class="page-title">LindePriser</h1>
+      <p class="lede">
+        Write a shopping list and see which store in Lindesberg, Sweden is
+        cheapest for each item. The prices are fetched from the stores' own
+        sites. The code is private, and this page explains why.
+      </p>
+      <p class="phead__status"><span class="status status--private">Private code</span></p>
+    </div>
+  </header>
+
+  <section class="case" aria-label="Case study">
+    <div class="wrap">
+
+      <dl class="case-facts">
+        <div><dt>Role</dt><dd>Everything: data collection, parsing, comparison, interface</dd></div>
+        <div><dt>Built with</dt><dd>Python, Flask, SQLite, Scrapling</dd></div>
+        <div><dt>Status</dt><dd>Runs locally, the code is private</dd></div>
+        <div><dt>Quality</dt><dd>62 checks, no network needed</dd></div>
+      </dl>
+
+      <figure class="case-shot case-shot--wide">
+        <img src="../images/lindepriser-varor.webp" width="2360" height="1800" fetchpriority="high" decoding="async" alt="The All items page: 1,237 prices fetched from the stores in Lindesberg, cheapest first, with a search field at the top.">
+        <figcaption>All items: 1,237 prices from the stores in Lindesberg, cheapest first.</figcaption>
+      </figure>
+
+      <div class="case-body">
+
+        <div class="case-block">
+          <h2>Problem</h2>
+          <p>
+            Lindesberg has ICA, Willys and Hemköp within a few kilometres. None of
+            them is cheapest on everything. The question we wanted to answer was
+            simple: with my list, where should I buy what?
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h2>How it works</h2>
+          <p>
+            Each store is an entry in a configuration file, not a class of its own.
+            Two engines are enough for all three: one that reads the store's JSON
+            response and one that reads HTML with CSS selectors. The selectors are
+            read from the stores' real pages, never guessed. A tool of our own
+            fetches a page, finds what looks like prices and suggests the selectors.
+          </p>
+          <ul>
+            <li><strong>ICA</strong> through the search page, which is server-rendered. Another endpoint answered with 300 products, but 290 of them were empty. That trap is now in the tests.</li>
+            <li><strong>Willys and Hemköp</strong> through Axfood's search service, one call per search term.</li>
+          </ul>
+        </div>
+
+        <div class="case-block">
+          <h2>The hardest part</h2>
+          <p>
+            Swedish price texts. <code>16:50</code> is 16.50, <code>24 90</code>
+            is 24.90, but <code>1 299 kr</code> is 1299 kronor.
+            <code>2 för 45</code> (2 for 45) is 22.50 each and <code>50 öre</code> is
+            half a krona. The first version read <code>Mjölk Arla 1.5L</code> (Arla
+            milk 1.5 L) as the price 1.50. The solution is the Swedish convention:
+            thousands groups always have three digits, decimals always two, and once
+            the price words have been removed no letters may remain.
+          </p>
+          <p>
+            More important than the parsing is a rule: a store that is not verified
+            delivers sample data that is marked as sample data, never guessed data
+            that looks genuine. A test requires every verified store to have
+            complete selectors and no placeholders left.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h2>Why the code is private</h2>
+          <p>
+            The chains' terms generally do not allow automated fetching, and there
+            is no clear practice for Swedish grocery chains. The app therefore runs
+            on our own machine with a pause between every call, not as a service that
+            queries the stores' servers around the clock. Matspar also already does
+            something similar nationally and for free, so as a product this has no
+            value of its own yet. As a project it has taught us more about real data
+            than anything else we have built.
+          </p>
+          <p>We are happy to show the code on request.</p>
+        </div>
+      </div>
+
+      <figure class="case-shot case-shot--narrow">
+        <img src="../images/lindepriser-jamfor.webp" width="2360" height="2372" loading="lazy" decoding="async" alt="The comparison for a list of semi-skimmed milk, fusilli, butter, coffee and oats, split between ICA and Willys.">
+        <figcaption>The comparison. It also shows what is not finished: "coffee" finds an oat drink with coffee flavour.</figcaption>
+      </figure>
+
+      <div class="case-body">
+
+        <div class="case-block">
+          <h2>Result</h2>
+          <p>
+            1,237 real prices from three stores in Lindesberg, searchable and sorted
+            cheapest first. 62 checks run without a network and cover the parsing,
+            the scraping against saved pages, that a broken selector falls back
+            instead of crashing, and that the saving is calculated correctly.
+          </p>
+          <p>
+            What is not finished is the matching. The same item has different names
+            at different chains, and the matching looks for words, not products. It
+            therefore usually finds the cheapest item that contains the word, not
+            the same item in three stores. The next step is to match on barcode,
+            which Willys and Hemköp already send along. ICA does not, so something
+            more is needed there.
+          </p>
+        </div>
+
+      </div>
+
+      <nav class="case-next" aria-label="More projects">
+        <a class="back" href="../work.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Back to our work</a>
+        <a class="case-next__link" href="lindemoske.html">
+          <span class="kicker">Next case study</span>
+          <span class="case-next__title">LindeMoske</span>
+        </a>
+      </nav>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ---------- footer (identical on every page) ---------- -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__identity">
+      <a class="foot__brand" href="../index.html" aria-label="NGMA LTD, home"><svg class="foot__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg></a>
+      <p class="foot__name">NGMA LTD</p>
+      <p class="foot__role">Digital platforms and e-services, Somalia</p>
+      <a class="foot__invite" href="../contact.html">Get in touch <span aria-hidden="true">&nearr;</span></a>
+    </div>
+    <nav class="foot__col" aria-label="Footer">
+      <p class="label">Pages</p>
+      <ul>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../work.html" aria-current="page">Work</a></li>
+        <li><a href="../websites.html">Websites</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="foot__col">
+      <p class="label">Contact</p>
+      <!-- PLACEHOLDER contact details: replace before launch -->
+      <ul>
+        <li><a href="mailto:info@ngma.so">info@ngma.so</a></li>
+        <li><a href="tel:+252610000000">+252 61 000 0000</a></li>
+        <li class="foot__plain">Mogadishu, Somalia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <p>&copy; 2026 NGMA LTD</p>
+    <p><a href="../about.html#privacy">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="../script.js" defer></script>
+</body>
+</html>

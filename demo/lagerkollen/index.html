@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lagerkollen - lagerhantering för mindre butiker</title>
+<meta name="description" content="Exempel på Lagerkollen: lagerstatus, lågt-lager-varningar och leverantörer för en mindre butik. Exempeldata, byggd av NGMA LTD.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="shell">
+
+  <aside class="side">
+    <div class="side__brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>
+      <div><b>Lagerkollen</b><span>Exempel · exempeldata</span></div>
+    </div>
+    <nav class="side__nav" aria-label="Huvudmeny">
+      <a href="#oversikt" class="is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Översikt</a>
+      <a href="#lager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>Lager</a>
+      <a href="#leverantorer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="10" width="18" height="9" rx="1.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>Leverantörer</a>
+      <a href="#installningar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>Inställningar</a>
+    </nav>
+    <p class="side__foot">Byggd av NGMA LTD som exempel på ett lagersystem för mindre butiker.</p>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div><h1>Översikt</h1><p>Lindesbergs Cykel &amp; Fritid, lager Storgatan</p></div>
+    </div>
+
+    <p class="demo-note">Det här är ett exempel med exempeldata. Sök, filtrera på kategori och "Fyll på" fungerar på riktigt, men inget sparas mellan besök.</p>
+
+    <section class="block" id="oversikt">
+      <div class="stats">
+        <div class="stat"><span>Antal artiklar</span><b>184</b></div>
+        <div class="stat"><span>Lågt lager</span><b class="warn" id="lowCount">0</b></div>
+        <div class="stat"><span>Lagervärde</span><b>612 400 kr</b></div>
+        <div class="stat"><span>Beställningar på väg</span><b>2</b></div>
+      </div>
+      <div class="categories">
+        <div class="category"><b>64</b><span>Cyklar &amp; delar</span></div>
+        <div class="category"><b>52</b><span>Kläder</span></div>
+        <div class="category"><b>41</b><span>Tillbehör</span></div>
+        <div class="category"><b>27</b><span>Service &amp; verktyg</span></div>
+      </div>
+    </section>
+
+    <section class="block" id="lager">
+      <h2>Lagerstatus</h2>
+      <div class="panel">
+        <div class="panel__head">
+          <input class="search" id="search" type="text" placeholder="Sök artikel eller SKU">
+          <select class="select" id="filter">
+            <option value="">Alla kategorier</option>
+            <option>Cyklar &amp; delar</option>
+            <option>Kläder</option>
+            <option>Tillbehör</option>
+            <option>Service &amp; verktyg</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Artikel</th><th>Kategori</th><th>SKU</th><th>Lager</th><th class="num">Åtgärd</th></tr></thead>
+          <tbody id="rows">
+            <tr data-cat="Cyklar &amp; delar" data-qty="2">
+              <td data-label="Artikel">Hybridcykel 28"</td><td data-label="Kategori">Cyklar &amp; delar</td><td data-label="SKU">CYK-1042</td>
+              <td data-label="Lager"><span class="stockbar"><span class="stockbar__fill--w8 stockbar__fill--critical"></span></span><span class="pill"></span></td>
+              <td class="num" data-label="Åtgärd"><button class="btn btn--sm restock">Fyll på</button></td>
+            </tr>
+            <tr data-cat="Cyklar &amp; delar" data-qty="9">
+              <td data-label="Artikel">Innerslang 26"</td><td data-label="Kategori">Cyklar &amp; delar</td><td data-label="SKU">CYK-2091</td>
+              <td data-label="Lager"><span class="stockbar"><span class="stockbar__fill--w22"></span></span><span class="pill"></span></td>
+              <td class="num" data-label="Åtgärd"><button class="btn btn--sm restock">Fyll på</button></td>
+            </tr>
+            <tr data-cat="Kläder" data-qty="31">
+              <td data-label="Artikel">Cykeljacka, herr M</td><td data-label="Kategori">Kläder</td><td data-label="SKU">KLA-3310</td>
+              <td data-label="Lager"><span class="stockbar"><span class="stockbar__fill--w78"></span></span><span class="pill"></span></td>
+              <td class="num" data-label="Åtgärd"><button class="btn btn--sm restock">Fyll på</button></td>
+            </tr>
+            <tr data-cat="Tillbehör" data-qty="26">
+              <td data-label="Artikel">Cykelhjälm, vuxen</td><td data-label="Kategori">Tillbehör</td><td data-label="SKU">TIL-1187</td>
+              <td data-label="Lager"><span class="stockbar"><span class="stockbar__fill--w65"></span></span><span class="pill"></span></td>
+              <td class="num" data-label="Åtgärd"><button class="btn btn--sm restock">Fyll på</button></td>
+            </tr>
+            <tr data-cat="Tillbehör" data-qty="6">
+              <td data-label="Artikel">Frontlampa LED</td><td data-label="Kategori">Tillbehör</td><td data-label="SKU">TIL-2204</td>
+              <td data-label="Lager"><span class="stockbar"><span class="stockbar__fill--w15 stockbar__fill--low"></span></span><span class="pill"></span></td>
+              <td class="num" data-label="Åtgärd"><button class="btn btn--sm restock">Fyll på</button></td>
+            </tr>
+            <tr data-cat="Service &amp; verktyg" data-qty="44">
+              <td data-label="Artikel">Kedjeolja 100 ml</td><td data-label="Kategori">Service &amp; verktyg</td><td data-label="SKU">SER-0552</td>
+              <td data-label="Lager"><span class="stockbar"><span class="stockbar__fill--w90"></span></span><span class="pill"></span></td>
+              <td class="num" data-label="Åtgärd"><button class="btn btn--sm restock">Fyll på</button></td>
+            </tr>
+            <tr data-cat="Cyklar &amp; delar" data-qty="1">
+              <td data-label="Artikel">Barncykel 20"</td><td data-label="Kategori">Cyklar &amp; delar</td><td data-label="SKU">CYK-0871</td>
+              <td data-label="Lager"><span class="stockbar"><span class="stockbar__fill--w4 stockbar__fill--critical"></span></span><span class="pill"></span></td>
+              <td class="num" data-label="Åtgärd"><button class="btn btn--sm restock">Fyll på</button></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="leverantorer">
+      <h2>Leverantörer</h2>
+      <div class="categories">
+        <div class="category"><b>Nordisk Cykelgrossist</b><span>Leveranstid 2 dagar, senast beställt 18 sep</span></div>
+        <div class="category"><b>Sport &amp; Fritid AB</b><span>Leveranstid 5 dagar, senast beställt 9 sep</span></div>
+        <div class="category"><b>Bergslagens Verktyg</b><span>Leveranstid 3 dagar, senast beställt 30 aug</span></div>
+      </div>
+    </section>
+
+    <section class="block" id="installningar">
+      <h2>Inställningar</h2>
+      <div class="panel settings-panel">
+        <label class="checkbox-row"><input type="checkbox" checked> Varna när lager går under <b id="lowThreshold">5</b> st</label>
+        <label class="checkbox-row"><input type="checkbox" checked> Skicka veckorapport via e-post</label>
+        <label class="checkbox-row"><input type="checkbox"> Föreslå automatisk beställning vid kritiskt lager</label>
+      </div>
+    </section>
+
+    <footer><p class="legal">© 2026 Lagerkollen. Exempelsida. Påhittat system. <a href="/">Tillbaka till portföljen</a> <a href="/websites.html">Fler exempel</a></p></footer>
+
+  </main>
+</div>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>

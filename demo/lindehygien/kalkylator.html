@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Uppskatta kostnaden för hygienstädning | Lindehygien</title>
+<meta name="description" content="Få en enkel prisuppskattning för hygienstädning, golvvård eller personalutrymmen. Uppskattningen är inte bindande och omfattningen bekräftas tillsammans.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=Manrope:wght@400;500;600;650;700;750;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer>
+</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="topbar">
+<div class="topbar-inner">
+<a class="brand" href="index.html" aria-label="Lindehygien, startsida">
+<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+<rect width="64" height="64" rx="19" fill="currentColor"/>
+<path d="M18 15h9v29h21v9H18z" fill="#e6f1cf"/>
+<path d="m43 10 3.5 10.5L57 24l-10.5 3.5L43 38l-3.5-10.5L29 24l10.5-3.5z" fill="#c6e5a0"/>
+</svg>
+<span>Lindehygien<small>HYGIENSTÄDNING</small>
+</span>
+</a>
+<button class="menu-toggle" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="huvudmeny" hidden>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</button>
+<nav id="huvudmeny" aria-label="Huvudmeny">
+<a href="index.html">Start</a>
+<a href="tjanster.html">Tjänster</a>
+<a href="kalkylator.html" aria-current="page">Beräkna pris</a>
+<a href="kontakt.html" class="nav-cta">Begär offert<span aria-hidden="true">↗</span>
+</a>
+<p class="mobile-note">HYGIENSTÄDNING MED OMTANKE. <br>LINDESBERG MED OMNEJD.</p>
+</nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-intro shell compact">
+<p class="label">PRISINDIKATION / FÖR ER PLANERING</p>
+<h1>En första bild <br>
+<span>av er kostnad.</span>
+</h1>
+<p class="intro-lead">Fyra val. En uppskattning. Sedan hittar vi rätt upplägg tillsammans.</p>
+</section>
+<section class="calculator shell" data-calculator>
+<form class="calc-form" id="kalkyl-form">
+<p class="label">01 / ER VERKSAMHET</p>
+<h2>Vad behöver ni?</h2>
+<div class="field">
+<label for="yta">Yta att rengöra, m²</label>
+<input id="yta" name="yta" type="number" min="20" max="3000" step="1" value="200" required aria-describedby="yta-hint yta-fel">
+<p class="field-hint" id="yta-hint">20 till 3 000 m². Ange ytan som ni vill ha hjälp med. Större uppdrag behöver vi prata om först.</p>
+<p class="field-error" id="yta-fel" hidden>
+</p>
+</div>
+<div class="field">
+<label for="verksamhet">Typ av verksamhet</label>
+<select id="verksamhet" name="verksamhet">
+<option value="livsmedel">Livsmedelsproduktion</option>
+<option value="personal">Personalutrymmen och omklädningsrum</option>
+<option value="kontor">Kontor vid produktionen</option>
+</select>
+</div>
+<div class="field">
+<label for="tjanst">Tjänst</label>
+<select id="tjanst" name="tjanst">
+<option value="hygien">Hygienstädning efter skift</option>
+<option value="personal">Städning av personalutrymmen</option>
+<option value="kontor">Kontorsstädning vid produktionen</option>
+<option value="golv">Golvvård med maskin</option>
+<option value="storstad">Periodisk storstädning</option>
+</select>
+</div>
+<div class="field">
+<label for="frekvens">Frekvens</label>
+<select id="frekvens" name="frekvens" aria-describedby="frequency-note">
+<option value="vecka">En gång i veckan</option>
+<option value="tva">Två gånger i veckan</option>
+<option value="dagligen">Varje vardag</option>
+<option value="manad">En gång i månaden</option>
+<option value="engang">Enstaka tillfälle</option>
+</select>
+<p class="field-hint" id="frequency-note">Återkommande städning visas som ett uppskattat månadspris.</p>
+</div>
+<noscript>
+<p>Aktivera JavaScript för att använda kalkylatorn. Du kan också beskriva behovet på kontaktsidan.</p>
+</noscript>
+</form>
+<aside class="calc-result" aria-labelledby="result-heading">
+<div>
+<p class="label">
+<span class="status-dot">
+</span> 02 / ER PRISINDIKATION</p>
+<h2 id="result-heading">Ett rent utgångsläge.</h2>
+<div class="result-live" aria-live="polite" aria-atomic="true">
+<p class="price" data-price>Fyll i era val</p>
+<p class="price-unit" data-unit>Uppskattad kostnad, exklusive moms</p>
+<p class="result-summary" data-summary>
+</p>
+</div>
+<p class="estimate-note">En uppskattning, inte en bindande offert. Smutsgrad, hygienrutiner, tillträde och arbetstider påverkar priset. Slutligt pris lämnas efter en genomgång av era behov.</p>
+<a class="button button-mint" href="kontakt.html" data-quote-link>Gå vidare till platsbesök <span aria-hidden="true">↗</span>
+</a>
+</div>
+<div class="result-foot">
+<span aria-hidden="true">↗</span>
+<p>Vi går igenom behovet. <br>Och kommer överens om omfattningen.</p>
+</div>
+</aside>
+</section>
+<section class="shell price-info" data-reveal>
+<p class="label">BRA ATT VETA</p>
+<h2>Rätt pris börjar <br>med rätt underlag.</h2>
+<p>Kalkylen använder schabloner och ett prisintervall. Månadskostnaden bygger på ett genomsnittligt antal tillfällen per månad. Periodisk storstädning räknas per tillfälle. Beskriv gärna särskilda krav när vi hörs.</p>
+</section>
+</main>
+<footer class="footer">
+<div class="shell footer-top">
+<div>
+<a class="brand" href="index.html" aria-label="Lindehygien, startsida">
+<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+<rect width="64" height="64" rx="19" fill="currentColor"/>
+<path d="M18 15h9v29h21v9H18z" fill="#e6f1cf"/>
+<path d="m43 10 3.5 10.5L57 24l-10.5 3.5L43 38l-3.5-10.5L29 24l10.5-3.5z" fill="#c6e5a0"/>
+</svg>
+<span>Lindehygien<small>HYGIENSTÄDNING</small>
+</span>
+</a>
+<p>Rena ytor. <br>Nära samarbete.</p>
+</div>
+<div>
+<span class="label">HÖR AV DIG</span>
+<p>0581-170 40 <br>info@lindehygien.se</p>
+<span class="footer-note">Mån till fre 07.00 till 16.00</span>
+</div>
+<div>
+<span class="label">HÄR FINNS VI</span>
+<p>Industrigatan 12 <br>711 30 Lindesberg</p>
+<a class="text-link" href="kontakt.html">Boka ett platsbesök <span aria-hidden="true">↗</span>
+</a>
+</div>
+</div>
+<div class="shell footer-bottom">
+<span>© 2026 Lindehygien</span>
+<a href="bildkallor.html">Bildkällor</a>
+<p>Webbplats: <a href="/">NGMA LTD</a>
+</p>
+</div>
+</footer>
+</body>
+</html>

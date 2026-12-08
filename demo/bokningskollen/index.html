@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bokningskollen - bokningsöversikt för tjänsteföretag</title>
+<meta name="description" content="Exempel på Bokningskollen: en bokningsöversikt för salonger, verkstäder och kliniker. Exempeldata, byggd av NGMA LTD.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="shell">
+
+  <aside class="side">
+    <div class="side__brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m8 14 2.5 2.5L16 11" stroke="#4f46e5"/></svg>
+      <div><b>Bokningskollen</b><span>Exempel · exempeldata</span></div>
+    </div>
+    <nav class="side__nav" aria-label="Huvudmeny">
+      <a href="#oversikt" class="is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Översikt</a>
+      <a href="#bokningar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Bokningar</a>
+      <a href="#kunder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>Kunder</a>
+      <a href="#installningar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>Inställningar</a>
+    </nav>
+    <p class="side__foot">Byggd av NGMA LTD som exempel på ett bokningssystem för tjänsteföretag.</p>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div>
+        <h1>Översikt</h1>
+        <p id="todayDate"></p>
+      </div>
+    </div>
+
+    <p class="demo-note">Det här är ett exempel med exempeldata. Inget sparas och inget skickas till någon, men sök, filtrera och "Ny bokning" fungerar på riktigt i din webbläsare.</p>
+
+    <section class="block" id="oversikt">
+      <div class="stats">
+        <div class="stat"><span>Bokningar idag</span><b id="statCount">0</b></div>
+        <div class="stat"><span>Beläggning</span><b>72%</b></div>
+        <div class="stat"><span>Intäkt idag</span><b>4 250 kr</b></div>
+        <div class="stat"><span>Nästa lediga tid</span><b id="nextSlot">&nbsp;</b></div>
+      </div>
+    </section>
+
+    <section class="block" id="bokningar">
+      <h2>Dagens bokningar</h2>
+      <div class="panel">
+        <div class="panel__head">
+          <input class="search" id="search" type="text" placeholder="Sök på namn eller tjänst">
+          <button class="btn" id="newBtn" type="button">Ny bokning</button>
+        </div>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tid</th><th>Kund</th><th>Tjänst</th><th>Status</th></tr></thead>
+          <tbody id="rows">
+            <tr class="new-row" id="newRow">
+              <td colspan="4">
+                <form id="newForm">
+                  <input type="time" name="time" value="15:00" required>
+                  <input type="text" name="name" placeholder="Kundens namn" required class="field--grow">
+                  <select name="service">
+                    <option>Klippning</option>
+                    <option>Service</option>
+                    <option>Konsultation</option>
+                  </select>
+                  <button class="btn" type="submit">Lägg till</button>
+                  <button class="btn btn--ghost" type="button" id="cancelNew">Avbryt</button>
+                </form>
+              </td>
+            </tr>
+            <tr><td data-label="Tid">09.00</td><td data-label="Kund">Erik Johansson</td><td data-label="Tjänst">Klippning</td><td data-label="Status"><span class="pill pill--ok">Bekräftad</span></td></tr>
+            <tr><td data-label="Tid">09.30</td><td data-label="Kund">Sara Lindqvist</td><td data-label="Tjänst">Färgning</td><td data-label="Status"><span class="pill pill--ok">Bekräftad</span></td></tr>
+            <tr><td data-label="Tid">10.15</td><td data-label="Kund">Motor &amp; Co AB</td><td data-label="Tjänst">Service, personbil</td><td data-label="Status"><span class="pill pill--wait">Väntar</span></td></tr>
+            <tr><td data-label="Tid">11.00</td><td data-label="Kund">Amina Yusuf</td><td data-label="Tjänst">Konsultation</td><td data-label="Status"><span class="pill pill--ok">Bekräftad</span></td></tr>
+            <tr><td data-label="Tid">12.30</td><td data-label="Kund">Peter Nilsson</td><td data-label="Tjänst">Klippning</td><td data-label="Status"><span class="pill pill--bad">Avbokad</span></td></tr>
+            <tr><td data-label="Tid">13.00</td><td data-label="Kund">Linnea Ström</td><td data-label="Tjänst">Styling</td><td data-label="Status"><span class="pill pill--ok">Bekräftad</span></td></tr>
+            <tr><td data-label="Tid">13.45</td><td data-label="Kund">Karlssons Bygg</td><td data-label="Tjänst">Besiktning</td><td data-label="Status"><span class="pill pill--wait">Väntar</span></td></tr>
+            <tr><td data-label="Tid">14.30</td><td data-label="Kund">David Berg</td><td data-label="Tjänst">Klippning</td><td data-label="Status"><span class="pill pill--ok">Bekräftad</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="kunder">
+      <h2>Återkommande kunder</h2>
+      <div class="customers">
+        <div class="customer"><div class="customer__avatar customer__avatar--1">EJ</div><div><h3>Erik Johansson</h3><p>12 besök, senast 28 aug</p></div></div>
+        <div class="customer"><div class="customer__avatar customer__avatar--2">SL</div><div><h3>Sara Lindqvist</h3><p>7 besök, senast 14 sep</p></div></div>
+        <div class="customer"><div class="customer__avatar customer__avatar--3">AY</div><div><h3>Amina Yusuf</h3><p>3 besök, senast 2 sep</p></div></div>
+      </div>
+    </section>
+
+    <section class="block" id="installningar">
+      <h2>Inställningar</h2>
+      <div class="settings">
+        <div class="setting-row">
+          <div><b>SMS-påminnelser</b><span>Skickas 2 timmar innan bokad tid</span></div>
+          <label class="switch"><input type="checkbox" checked><span class="track"><span class="thumb"></span></span></label>
+        </div>
+        <div class="setting-row">
+          <div><b>Bekräftelsemejl</b><span>Skickas direkt när en bokning läggs</span></div>
+          <label class="switch"><input type="checkbox" checked><span class="track"><span class="thumb"></span></span></label>
+        </div>
+        <div class="setting-row">
+          <div><b>Väntelista</b><span>Fyll lediga tider automatiskt vid avbokning</span></div>
+          <label class="switch"><input type="checkbox"><span class="track"><span class="thumb"></span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <footer><p class="legal">© 2026 Bokningskollen. Exempelsida. Påhittat system. <a href="/">Tillbaka till portföljen</a> <a href="/websites.html">Fler exempel</a></p></footer>
+
+  </main>
+</div>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tidbok | NGMA LTD case study</title>
+<meta name="description" content="Case study: Tidbok, online booking for small businesses built in C#, .NET 8 and SQLite. Available times, double-booking protection, admin view and widget.">
+<meta name="author" content="NGMA LTD">
+<link rel="canonical" href="https://ngma-website.onrender.com/work/tidbok.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NGMA LTD">
+<meta property="og:title" content="Tidbok | NGMA LTD case study">
+<meta property="og:description" content="Online booking for small businesses built in C# and .NET 8, with a database that does not let two bookings through for the same time.">
+<meta property="og:url" content="https://ngma-website.onrender.com/work/tidbok.html">
+<meta property="og:image" content="https://ngma-website.onrender.com/images/icon-512.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tidbok | NGMA LTD case study">
+<meta name="twitter:description" content="Online booking for small businesses built in C# and .NET 8, with a database that does not let two bookings through for the same time.">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F0D" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../styles.css">
+
+<script src="../tema.js"></script>
+</head>
+
+<body class="inner-page case-page">
+
+<a class="skip" href="#content">Skip to content</a>
+
+<!-- ---------- header (identical on every page) ---------- -->
+<header class="top">
+  <div class="top__inner">
+    <a class="brand" href="../index.html" aria-label="NGMA LTD, home">
+      <svg class="brand__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg>
+      <span class="brand__name" aria-hidden="true">NGMA LTD</span>
+    </a>
+    <nav class="nav" aria-label="Main menu" id="meny">
+      <div class="nav__panel">
+        <p class="nav__eyebrow" aria-hidden="true">Explore</p>
+        <ul class="nav__list">
+          <li><a href="../services.html"><span class="nav__number" aria-hidden="true">01</span>Services</a></li>
+          <li><a href="../work.html" aria-current="page"><span class="nav__number" aria-hidden="true">02</span>Work</a></li>
+          <li><a href="../websites.html"><span class="nav__number" aria-hidden="true">03</span>Websites</a></li>
+          <li><a href="../about.html"><span class="nav__number" aria-hidden="true">04</span>About</a></li>
+          <li><a href="../contact.html"><span class="nav__number" aria-hidden="true">05</span>Contact</a></li>
+        </ul>
+        <div class="nav__contact">
+          <p class="label">Contact</p>
+          <a href="../contact.html" class="nav__contact-link">Get in touch <span aria-hidden="true">&nearr;</span></a>
+          <!-- PLACEHOLDER contact details: replace before launch -->
+          <a href="mailto:info@ngma.so">info@ngma.so</a>
+          <a href="tel:+252610000000">+252 61 000 0000</a>
+        </div>
+      </div>
+    </nav>
+    <div class="top__actions">
+      <button class="tema" id="tema" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch between light and dark mode">
+      <svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+      </svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/>
+      </svg>
+    </button>
+      <a class="top__contact" href="../contact.html">Contact <span aria-hidden="true">&nearr;</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="meny"><span class="nav__toggle-label">Menu</span><span class="nav__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+
+<!-- ---------- page head ---------- -->
+  <header class="phead">
+    <div class="wrap">
+      <a class="back" href="../work.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Back to our work</a>
+      <p class="kicker">Case study</p>
+      <h1 class="page-title">Tidbok</h1>
+      <p class="lede">
+        Online booking for small businesses. The customer chooses a service, a
+        person and a time, and the staff see the day in one view. Built in C# and
+        .NET 8, with a database that does not let two bookings through for the
+        same time.
+      </p>
+      <p class="phead__status"><span class="status status--test">Open test environment</span></p>
+    </div>
+  </header>
+
+  <section class="case" aria-label="Case study">
+    <div class="wrap">
+
+      <dl class="case-facts">
+        <div><dt>Role</dt><dd>Everything: rules, database, API, interface, tests, operation</dd></div>
+        <div><dt>Built with</dt><dd>C#, .NET 8, ASP.NET Core, SQLite, JavaScript</dd></div>
+        <div><dt>Status</dt><dd>Open test environment on Render</dd></div>
+        <div><dt>Quality</dt><dd>49 tests, run before every build</dd></div>
+      </dl>
+
+      <figure class="case-shot case-shot--wide">
+        <img src="../images/tidbok-boka.webp" width="2360" height="1520" fetchpriority="high" decoding="async" alt="The booking page for Salong Silhuett: the days of the week with how much is available, the times for the chosen day and a booking summary on the right.">
+        <figcaption>The booking page for a made-up salon: the days of the week, available times and a booking summary.</figcaption>
+      </figure>
+
+      <div class="case-body">
+
+        <div class="case-block">
+          <h2>Problem</h2>
+          <p>
+            A hairdresser with scissors in hand cannot answer the phone, and a small
+            clinic has one person at reception doing three things at once. For them
+            booking is the most important thing on the website, and the thing that
+            is most often missing.
+          </p>
+          <p>
+            We wanted to build something we can put on a customer's website with two
+            lines of code, in the customer's colour, and understand down to the
+            smallest detail.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h2>Who uses it</h2>
+          <p>
+            <strong>The customer</strong> chooses a service, a person or "first
+            available", a day and a time. Days without times are greyed out with the
+            reason: closed, fully booked or Christmas Day. The confirmation has a
+            booking number, a calendar file and its own cancellation link.
+          </p>
+          <p>
+            <strong>The staff</strong> see the day with one column per person, block
+            out lunch or a sick day, cancel on behalf of the customer and change
+            services, prices and working hours themselves. At the top are the
+            week's occupancy and the number of cancellations.
+          </p>
+        </div>
+      </div>
+
+      <div class="case-gallery case-gallery--mixed">
+        <figure class="case-shot">
+          <img src="../images/tidbok-klar.webp" width="2360" height="1520" loading="lazy" decoding="async" alt="The confirmation: you are booked, booking number, a button for the calendar and the link to cancel.">
+          <figcaption>The confirmation, with a calendar file and its own cancellation link.</figcaption>
+        </figure>
+        <figure class="case-shot case-shot--phone">
+          <img src="../images/tidbok-mobil.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The booking for Klinik Björkäng on mobile: chosen service, the days of the week and available times.">
+          <figcaption>The same flow on a phone, in the clinic's colour.</figcaption>
+        </figure>
+      </div>
+
+      <div class="case-body">
+
+        <div class="case-block">
+          <h2>Our role</h2>
+          <p>
+            We built everything ourselves: rules, database, API, booking page, admin
+            view, widget, tests and operation.
+            The businesses in the test environment have the same services, prices
+            and staff as two of the <a class="link" href="../websites.html">example sites</a>,
+            so the whole chain from website to booking can be tried.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h2>Architecture</h2>
+          <p>
+            Three projects. A core with rules and model without database or web, a
+            data layer against SQLite and a web project with a minimal API for the
+            booking and Razor Pages for the admin view.
+          </p>
+          <ul>
+            <li><strong>Available times are pure functions.</strong> Schedule, busy time and clock time in, available times out. The same function shows the times and checks the booking, so they can never disagree.</li>
+            <li><strong>Public holidays are calculated.</strong> Easter, Midsummer and All Saints' Day move every year. That is handled by <a class="link" href="https://github.com/QcSnake/helgdagar" target="_blank" rel="noopener">Helgdagar</a>, a small library we wrote for exactly this.</li>
+            <li><strong>The cancellation link is stored as a hash.</strong> Someone who gets into the database still cannot cancel anyone else's appointment.</li>
+            <li><strong>Customer details are purged.</strong> Name, phone and message are removed 30 days after the visit. The booking stays in the statistics without a link to the person.</li>
+            <li><strong>Strict CSP.</strong> No inline scripts and no inline styles. The business's colour arrives as a small stylesheet of its own.</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="case-shot case-shot--wide">
+        <img src="../images/tidbok-dagen.webp" width="2640" height="1800" loading="lazy" decoding="async" alt="The admin view: the week's bookings and occupancy at the top, and the day's schedule with one column per stylist.">
+        <figcaption>The day view for the salon. Grey fields are closed, like the lunch between 13:00 and 13:30.</figcaption>
+      </figure>
+
+      <div class="case-body">
+
+        <div class="case-block">
+          <h2>The hardest part</h2>
+          <p>
+            Two customers clicking the same time in the same second. The usual
+            mistake is that both read "available" and both save. Here the database's
+            write lock is taken before anything is read, the schedule is fetched
+            again inside the lock and the time is checked once more. A test sends
+            twenty simultaneous bookings and requires that exactly one goes through.
+          </p>
+          <p>
+            The environment we built in could not reach NuGet, so the usual SQLite
+            package could not be fetched. We wrote a thin layer directly against
+            SQLite's C API, with parameters for all SQL. In a team we would have
+            used EF Core, and the storage sits behind an interface so the switch is
+            one class.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h2>On a customer's website</h2>
+          <p>
+            One script line and a button. The button opens the booking in a box on
+            top of the page, so the visitor never leaves the customer's site. Only
+            the booking page may be embedded, never admin or cancellation.
+          </p>
+        </div>
+      </div>
+
+      <figure class="case-shot">
+        <img src="../images/tidbok-widget.webp" width="2640" height="1720" loading="lazy" decoding="async" alt="The widget opened on top of an example page: the booking for Salong Silhuett in a box in the middle of the screen.">
+        <figcaption>The widget opened on top of a page, with the salon's services and prices.</figcaption>
+      </figure>
+
+      <div class="case-body">
+
+        <div class="case-block">
+          <h2>Result</h2>
+          <p>
+            A test environment with two made-up businesses, a salon and a dental
+            clinic, with schedules, lunches and bookings three weeks back. You can
+            book as a customer, cancel with the link and log in as staff to see the
+            booking in the day view. 49 tests cover the rules and the whole flow
+            against a real database file, and the Docker build stops if any fail.
+          </p>
+          <p>
+            Deliberate limitations: no confirmations by email or SMS yet, and the
+            test environment is reloaded when the service restarts, because the free
+            tier has no persistent disk. Next steps are sending, reminders the day
+            before and payment at booking.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h2>Links</h2>
+          <p class="work__links">
+            <a class="go" href="https://tidbok.onrender.com/" target="_blank" rel="noopener">Try Tidbok<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a class="go" href="https://github.com/QcSnake/tidbok" target="_blank" rel="noopener">Source code on GitHub<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a class="go" href="https://github.com/QcSnake/helgdagar" target="_blank" rel="noopener">Helgdagar<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </p>
+          <p class="small">The free tier goes to sleep when nobody has used it for a while. The first page load can take up to a minute.</p>
+        </div>
+
+      </div>
+
+      <nav class="case-next" aria-label="More projects">
+        <a class="back" href="../work.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Back to our work</a>
+        <a class="case-next__link" href="lindepriser.html">
+          <span class="kicker">Next case study</span>
+          <span class="case-next__title">LindePriser</span>
+        </a>
+      </nav>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ---------- footer (identical on every page) ---------- -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__identity">
+      <a class="foot__brand" href="../index.html" aria-label="NGMA LTD, home"><svg class="foot__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg></a>
+      <p class="foot__name">NGMA LTD</p>
+      <p class="foot__role">Digital platforms and e-services, Somalia</p>
+      <a class="foot__invite" href="../contact.html">Get in touch <span aria-hidden="true">&nearr;</span></a>
+    </div>
+    <nav class="foot__col" aria-label="Footer">
+      <p class="label">Pages</p>
+      <ul>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../work.html" aria-current="page">Work</a></li>
+        <li><a href="../websites.html">Websites</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="foot__col">
+      <p class="label">Contact</p>
+      <!-- PLACEHOLDER contact details: replace before launch -->
+      <ul>
+        <li><a href="mailto:info@ngma.so">info@ngma.so</a></li>
+        <li><a href="tel:+252610000000">+252 61 000 0000</a></li>
+        <li class="foot__plain">Mogadishu, Somalia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <p>&copy; 2026 NGMA LTD</p>
+    <p><a href="../about.html#privacy">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="../script.js" defer></script>
+</body>
+</html>

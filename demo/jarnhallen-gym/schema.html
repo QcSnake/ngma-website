@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veckoschema och bokning, Järnhallen Gym</title>
+<meta name="description" content="Veckoschema för Järnhallen Gym med 21 pass, filter för typ av pass, dag och nivå, och en bokning som simuleras. Alla tider och platser är exempel.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="masthead">
+  <div class="shell masthead__in">
+    <a class="marke" href="index.html">
+
+      <span class="marke__text">Järnhallen<span class="marke__liten">Lindesberg · Gym &amp; träning</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="huvudmeny">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="visually-hidden">Meny</span>
+    </button>
+    <nav class="nav" id="huvudmeny" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="schema.html" aria-current="page">Schema</a></li>
+        <li><a href="medlemskap.html">Medlemskap</a></li>
+        <li><a href="hitta-hit.html">Hitta hit</a></li>
+      </ul>
+    </nav>
+    <a class="join-link" href="medlemskap.html">Bli medlem</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="band page-hero page-hero--ringar" aria-labelledby="schema-topp">
+    <img class="page-hero__photo" src="img/ringar.webp" width="1400" height="931" decoding="async" alt="Träningsringar i en mörk träningshall">
+    <div class="shell">
+      <p class="etikett">Schema</p>
+      <h1 id="schema-topp">Hitta din rytm.</h1>
+      <p class="ingress">Hitta din tid. Styrka, kondition, funktionell träning och rörlighet, från måndag morgon till söndag lunch.</p>
+      <p class="exempelnot">Tider och platser är exempeldata. Bokningen simuleras, inget bokas eller skickas.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="filter-rubrik">
+    <div class="shell">
+      <h2 id="filter-rubrik" class="visually-hidden">Filtrera schemat</h2>
+
+      <form class="filter" data-filter>
+        <fieldset>
+          <legend>Typ av pass</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="typ" value="alla" checked><span>Alla</span></label>
+            <label class="chip"><input type="radio" name="typ" value="styrka"><span>Styrka</span></label>
+            <label class="chip"><input type="radio" name="typ" value="kondition"><span>Kondition</span></label>
+            <label class="chip"><input type="radio" name="typ" value="funktionell"><span>Funktionell</span></label>
+            <label class="chip"><input type="radio" name="typ" value="rorlighet"><span>Rörlighet</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Dag</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="dag" value="alla" checked><span>Alla</span></label>
+            <label class="chip"><input type="radio" name="dag" value="man"><span>Måndag</span></label>
+            <label class="chip"><input type="radio" name="dag" value="tis"><span>Tisdag</span></label>
+            <label class="chip"><input type="radio" name="dag" value="ons"><span>Onsdag</span></label>
+            <label class="chip"><input type="radio" name="dag" value="tors"><span>Torsdag</span></label>
+            <label class="chip"><input type="radio" name="dag" value="fre"><span>Fredag</span></label>
+            <label class="chip"><input type="radio" name="dag" value="lor"><span>Lördag</span></label>
+            <label class="chip"><input type="radio" name="dag" value="son"><span>Söndag</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Nivå</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="niva" value="alla" checked><span>Alla</span></label>
+            <label class="chip"><input type="radio" name="niva" value="nyborjare"><span>Nybörjare</span></label>
+            <label class="chip"><input type="radio" name="niva" value="medel"><span>Medel</span></label>
+            <label class="chip"><input type="radio" name="niva" value="erfaren"><span>Erfaren</span></label>
+          </div>
+        </fieldset>
+
+        <div class="filter__fot">
+          <button class="knapp knapp--liten" type="button" data-rensa>Återställ filter</button>
+          <p class="status" role="status" aria-live="polite" data-filter-status>Visar alla 21 pass i veckan.</p>
+        </div>
+      </form>
+
+      <noscript>
+        <p class="kraver-js">Filtret och bokningen kräver JavaScript. Hela schemat i tabellen nedan går att läsa ändå, dag, tid, typ, nivå och antal platser står i klartext i varje rad.</p>
+      </noscript>
+
+      <div class="schema-layout">
+
+        <div class="schema-scroll">
+          <table class="tabell source-schema" data-schema>
+            <caption data-schema-caption>21 pass i veckan, sorterade efter veckodag</caption>
+            <colgroup>
+              <col class="kol-dag">
+              <col class="kol-tid">
+              <col class="kol-pass">
+              <col class="kol-typ">
+              <col class="kol-niva">
+              <col class="kol-platser">
+              <col class="kol-bok">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Dag</th>
+                <th scope="col">Tid</th>
+                <th scope="col">Pass</th>
+                <th scope="col">Typ</th>
+                <th scope="col">Nivå</th>
+                <th scope="col">Lediga platser</th>
+                <th scope="col">Bokning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-pass="p01" data-typ="styrka" data-dag="man" data-niva="medel">
+                <td data-label="Dag">Måndag</td>
+                <td data-label="Tid" class="tal">06.30 till 07.15</td>
+                <td data-label="Pass">Morgonstyrka</td>
+                <td data-label="Typ">Styrka</td>
+                <td data-label="Nivå">Medel</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="12">12</span> av 12</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p01" aria-label="Välj Morgonstyrka, måndag 06.30">Välj</button></td>
+              </tr>
+              <tr data-pass="p02" data-typ="kondition" data-dag="man" data-niva="medel">
+                <td data-label="Dag">Måndag</td>
+                <td data-label="Tid" class="tal">12.00 till 12.45</td>
+                <td data-label="Pass">Lunchkondition</td>
+                <td data-label="Typ">Kondition</td>
+                <td data-label="Nivå">Medel</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="16">16</span> av 16</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p02" aria-label="Välj Lunchkondition, måndag 12.00">Välj</button></td>
+              </tr>
+              <tr data-pass="p03" data-typ="styrka" data-dag="man" data-niva="nyborjare">
+                <td data-label="Dag">Måndag</td>
+                <td data-label="Tid" class="tal">17.30 till 18.30</td>
+                <td data-label="Pass">Grundstyrka</td>
+                <td data-label="Typ">Styrka</td>
+                <td data-label="Nivå">Nybörjare</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="10">10</span> av 10</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p03" aria-label="Välj Grundstyrka, måndag 17.30">Välj</button></td>
+              </tr>
+              <tr data-pass="p04" data-typ="funktionell" data-dag="man" data-niva="erfaren">
+                <td data-label="Dag">Måndag</td>
+                <td data-label="Tid" class="tal">19.00 till 20.00</td>
+                <td data-label="Pass">Funktionell cirkel</td>
+                <td data-label="Typ">Funktionell</td>
+                <td data-label="Nivå">Erfaren</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="14">14</span> av 14</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p04" aria-label="Välj Funktionell cirkel, måndag 19.00">Välj</button></td>
+              </tr>
+              <tr data-pass="p05" data-typ="rorlighet" data-dag="tis" data-niva="medel">
+                <td data-label="Dag">Tisdag</td>
+                <td data-label="Tid" class="tal">07.00 till 07.45</td>
+                <td data-label="Pass">Rörlighet morgon</td>
+                <td data-label="Typ">Rörlighet</td>
+                <td data-label="Nivå">Medel</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="20">20</span> av 20</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p05" aria-label="Välj Rörlighet morgon, tisdag 07.00">Välj</button></td>
+              </tr>
+              <tr data-pass="p06" data-typ="styrka" data-dag="tis" data-niva="erfaren">
+                <td data-label="Dag">Tisdag</td>
+                <td data-label="Tid" class="tal">17.00 till 18.15</td>
+                <td data-label="Pass">Skivstång</td>
+                <td data-label="Typ">Styrka</td>
+                <td data-label="Nivå">Erfaren</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="8">8</span> av 8</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p06" aria-label="Välj Skivstång, tisdag 17.00">Välj</button></td>
+              </tr>
+              <tr data-pass="p07" data-typ="kondition" data-dag="tis" data-niva="medel">
+                <td data-label="Dag">Tisdag</td>
+                <td data-label="Tid" class="tal">18.30 till 19.15</td>
+                <td data-label="Pass">Intervallkondition</td>
+                <td data-label="Typ">Kondition</td>
+                <td data-label="Nivå">Medel</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="18">18</span> av 18</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p07" aria-label="Välj Intervallkondition, tisdag 18.30">Välj</button></td>
+              </tr>
+              <tr data-pass="p08" data-typ="styrka" data-dag="ons" data-niva="medel">
+                <td data-label="Dag">Onsdag</td>
+                <td data-label="Tid" class="tal">06.30 till 07.15</td>
+                <td data-label="Pass">Morgonstyrka</td>
+                <td data-label="Typ">Styrka</td>
+                <td data-label="Nivå">Medel</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="12">12</span> av 12</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p08" aria-label="Välj Morgonstyrka, onsdag 06.30">Välj</button></td>
+              </tr>
+              <tr data-pass="p09" data-typ="rorlighet" data-dag="ons" data-niva="nyborjare">
+                <td data-label="Dag">Onsdag</td>
+                <td data-label="Tid" class="tal">12.00 till 12.45</td>
+                <td data-label="Pass">Lunchrörlighet</td>
+                <td data-label="Typ">Rörlighet</td>
+                <td data-label="Nivå">Nybörjare</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="20">20</span> av 20</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p09" aria-label="Välj Lunchrörlighet, onsdag 12.00">Välj</button></td>
+              </tr>
+              <tr data-pass="p10" data-typ="funktionell" data-dag="ons" data-niva="medel">
+                <td data-label="Dag">Onsdag</td>
+                <td data-label="Tid" class="tal">17.30 till 18.30</td>
+                <td data-label="Pass">Funktionell cirkel</td>
+                <td data-label="Typ">Funktionell</td>
+                <td data-label="Nivå">Medel</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="14">14</span> av 14</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p10" aria-label="Välj Funktionell cirkel, onsdag 17.30">Välj</button></td>
+              </tr>
+              <tr data-pass="p11" data-typ="kondition" data-dag="ons" data-niva="nyborjare">
+                <td data-label="Dag">Onsdag</td>
+                <td data-label="Tid" class="tal">19.00 till 19.45</td>
+                <td data-label="Pass">Grundkondition</td>
+                <td data-label="Typ">Kondition</td>
+                <td data-label="Nivå">Nybörjare</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="16">16</span> av 16</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p11" aria-label="Välj Grundkondition, onsdag 19.00">Välj</button></td>
+              </tr>
+              <tr data-pass="p12" data-typ="kondition" data-dag="tors" data-niva="medel">
+                <td data-label="Dag">Torsdag</td>
+                <td data-label="Tid" class="tal">07.00 till 07.45</td>
+                <td data-label="Pass">Morgonkondition</td>
+                <td data-label="Typ">Kondition</td>
+                <td data-label="Nivå">Medel</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="18">18</span> av 18</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p12" aria-label="Välj Morgonkondition, torsdag 07.00">Välj</button></td>
+              </tr>
+              <tr data-pass="p13" data-typ="styrka" data-dag="tors" data-niva="erfaren">
+                <td data-label="Dag">Torsdag</td>
+                <td data-label="Tid" class="tal">17.00 till 18.15</td>
+                <td data-label="Pass">Skivstång</td>
+                <td data-label="Typ">Styrka</td>
+                <td data-label="Nivå">Erfaren</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="8">8</span> av 8</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p13" aria-label="Välj Skivstång, torsdag 17.00">Välj</button></td>
+              </tr>
+              <tr data-pass="p14" data-typ="rorlighet" data-dag="tors" data-niva="nyborjare">
+                <td data-label="Dag">Torsdag</td>
+                <td data-label="Tid" class="tal">18.30 till 19.30</td>
+                <td data-label="Pass">Rörlighet kväll</td>
+                <td data-label="Typ">Rörlighet</td>
+                <td data-label="Nivå">Nybörjare</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="20">20</span> av 20</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p14" aria-label="Välj Rörlighet kväll, torsdag 18.30">Välj</button></td>
+              </tr>
+              <tr data-pass="p15" data-typ="styrka" data-dag="fre" data-niva="medel">
+                <td data-label="Dag">Fredag</td>
+                <td data-label="Tid" class="tal">06.30 till 07.15</td>
+                <td data-label="Pass">Morgonstyrka</td>
+                <td data-label="Typ">Styrka</td>
+                <td data-label="Nivå">Medel</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="12">12</span> av 12</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p15" aria-label="Välj Morgonstyrka, fredag 06.30">Välj</button></td>
+              </tr>
+              <tr data-pass="p16" data-typ="kondition" data-dag="fre" data-niva="medel">
+                <td data-label="Dag">Fredag</td>
+                <td data-label="Tid" class="tal">12.00 till 12.45</td>
+                <td data-label="Pass">Lunchkondition</td>
+                <td data-label="Typ">Kondition</td>
+                <td data-label="Nivå">Medel</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="16">16</span> av 16</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p16" aria-label="Välj Lunchkondition, fredag 12.00">Välj</button></td>
+              </tr>
+              <tr data-pass="p17" data-typ="funktionell" data-dag="fre" data-niva="medel">
+                <td data-label="Dag">Fredag</td>
+                <td data-label="Tid" class="tal">17.30 till 18.30</td>
+                <td data-label="Pass">Veckans cirkel</td>
+                <td data-label="Typ">Funktionell</td>
+                <td data-label="Nivå">Medel</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="14">14</span> av 14</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p17" aria-label="Välj Veckans cirkel, fredag 17.30">Välj</button></td>
+              </tr>
+              <tr data-pass="p18" data-typ="styrka" data-dag="lor" data-niva="medel">
+                <td data-label="Dag">Lördag</td>
+                <td data-label="Tid" class="tal">09.00 till 10.15</td>
+                <td data-label="Pass">Lördagsstyrka</td>
+                <td data-label="Typ">Styrka</td>
+                <td data-label="Nivå">Medel</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="16">16</span> av 16</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p18" aria-label="Välj Lördagsstyrka, lördag 09.00">Välj</button></td>
+              </tr>
+              <tr data-pass="p19" data-typ="funktionell" data-dag="lor" data-niva="nyborjare">
+                <td data-label="Dag">Lördag</td>
+                <td data-label="Tid" class="tal">10.30 till 11.30</td>
+                <td data-label="Pass">Funktionell lördag</td>
+                <td data-label="Typ">Funktionell</td>
+                <td data-label="Nivå">Nybörjare</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="14">14</span> av 14</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p19" aria-label="Välj Funktionell lördag, lördag 10.30">Välj</button></td>
+              </tr>
+              <tr data-pass="p20" data-typ="rorlighet" data-dag="son" data-niva="nyborjare">
+                <td data-label="Dag">Söndag</td>
+                <td data-label="Tid" class="tal">10.00 till 11.00</td>
+                <td data-label="Pass">Söndagsrörlighet</td>
+                <td data-label="Typ">Rörlighet</td>
+                <td data-label="Nivå">Nybörjare</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="20">20</span> av 20</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p20" aria-label="Välj Söndagsrörlighet, söndag 10.00">Välj</button></td>
+              </tr>
+              <tr data-pass="p21" data-typ="kondition" data-dag="son" data-niva="nyborjare">
+                <td data-label="Dag">Söndag</td>
+                <td data-label="Tid" class="tal">11.30 till 12.15</td>
+                <td data-label="Pass">Lugn kondition</td>
+                <td data-label="Typ">Kondition</td>
+                <td data-label="Nivå">Nybörjare</td>
+                <td data-label="Lediga platser"><span class="tal" data-platser="18">18</span> av 18</td>
+                <td data-label="Bokning"><button class="knapp knapp--liten" type="button" data-valj="p21" aria-label="Välj Lugn kondition, söndag 11.30">Välj</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="bokning" aria-labelledby="bokning-rubrik" data-bokning>
+          <p class="etikett">Ditt nästa pass</p>
+          <h2 id="bokning-rubrik" tabindex="-1">Boka ett pass</h2>
+          <p>Välj ett pass, kontrollera dag och tid och bekräfta.</p>
+          <p class="exempelnot">Simulerad bokning med exempeldata. Inget bokas, sparas eller skickas.</p>
+          <noscript>
+            <p class="kraver-js">Bokningen kräver JavaScript. Tabellen går att läsa ändå, men knapparna fungerar inte utan skript.</p>
+          </noscript>
+          <div class="bokning__vald" data-vald>
+            <p class="bokning__namn" data-vald-namn>Inget pass valt</p>
+            <p data-vald-hint>Välj ett pass i tabellen, så visas uppgifterna här.</p>
+            <ul class="bokning__rader" data-vald-rader hidden></ul>
+          </div>
+          <div class="knapprad">
+            <button class="knapp knapp--signal" type="button" data-bekrafta disabled>Bekräfta val</button>
+            <button class="knapp knapp--ljus" type="button" data-avbryt hidden>Avbryt</button>
+          </div>
+          <p class="status" role="status" aria-live="polite" data-bok-status></p>
+          <div class="kvitto" data-kvitto hidden tabindex="-1">
+            <h3>Ditt val är bekräftat</h3>
+            <ul class="kvitto__rader" data-kvitto-rader></ul>
+            <p>Simulering: ingen plats är bokad och inget har skickats eller sparats. Antalet exempelplatser ändras bara i din webbläsare.</p>
+            <div class="knapprad">
+              <button class="knapp knapp--liten" type="button" data-borja-om>Börja om</button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--mork" aria-labelledby="nivaer">
+    <div class="shell">
+      <div class="band__huvud">
+        <div>
+          <p class="etikett">Nivåer</p>
+          <h2 id="nivaer">Vad nivåerna betyder</h2>
+        </div>
+        <p class="smal">Nivån är en hjälp att välja, inte ett krav. Passen leds av personalen på plats och övningarna anpassas efter den som står framför stången.</p>
+      </div>
+      <ul class="nivaer">
+        <li>
+          <span class="nivaer__kod">N</span>
+          <span class="nivaer__namn">Nybörjare</span>
+          <p>Genomgång av teknik i lugnt tempo. Passar dig som aldrig tränat i grupp förut, eller som varit borta ett tag.</p>
+        </li>
+        <li>
+          <span class="nivaer__kod">M</span>
+          <span class="nivaer__namn">Medel</span>
+          <p>Du har tränat ett tag och känner igen de vanligaste övningarna. Tempot är högre och vikten väljer du själv.</p>
+        </li>
+        <li>
+          <span class="nivaer__kod">E</span>
+          <span class="nivaer__namn">Erfaren</span>
+          <p>Tekniskt krävande pass med skivstång eller tunga lyft. Vi förutsätter att du kan grunderna i knäböj och stöt.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fot">
+  <div class="shell fot__in">
+    <div>
+      <p class="fot__marke">Järnhallen Gym</p>
+      <p>Smedjevägen 9, 711 34 Lindesberg</p>
+      <p>019-555 01 20 <br>info@example.com</p>
+      <p class="fot__not">Telefonnumret och adressen är exempel och går inte att ringa eller mejla.</p>
+    </div>
+    <div>
+      <p class="etikett">Öppettider</p>
+      <dl class="fot__tider">
+        <div><dt>Mån till fre</dt><dd>05.30 till 22.00</dd></div>
+        <div><dt>Lördag</dt><dd>08.00 till 18.00</dd></div>
+        <div><dt>Söndag</dt><dd>09.00 till 20.00</dd></div>
+      </dl>
+    </div>
+    <nav class="fot__nav" aria-label="Sidfot">
+      <p class="etikett">Sidor</p>
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="schema.html" aria-current="page">Schema och bokning</a></li>
+        <li><a href="medlemskap.html">Medlemskap</a></li>
+        <li><a href="hitta-hit.html">Hitta hit</a></li>
+        <li><a href="bildkallor.html">Bildkällor</a></li>
+      </ul>
+    </nav>
+    <div class="fot__exempel">
+      <p>Exempelsida. Järnhallen är ett påhittat gym. Uppgifter och priser är exempel.</p>
+      <a href="/websites.html">Exempelsida av MK</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menyn, Kafé Bryggan vid Lindesjön</title>
+<meta name="description" content="Kaffe, fika och bakverk, lunch och dryck på Kafé Bryggan i Lindesberg. Med märkning för vegetariskt, veganskt och glutenfritt. Exempelsida med exempelpriser.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..900,0..100;1,9..144,400..900,0..100&amp;family=Karla:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4c0 2-2 2.5-2 4.5s2 2.5 2 4.5"/><path d="M21 4c0 2-2 2.5-2 4.5s2 2.5 2 4.5"/><path d="M8 16h20v5a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7z"/><path d="M28 18h2a3 3 0 0 1 0 6h-2.6"/><path d="M3 35c3-2 5-2 8.5 0s5.5 2 8.5 0 5.5-2 8.5 0 5 2 8.5 0"/></svg>
+      <span class="brand__text"><span class="brand__name">Kafé Bryggan</span><span class="brand__sub">vid Lindesjön</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="huvudmeny"><span class="nav-toggle__bars" aria-hidden="true"></span><span>Meny</span></button>
+    <nav class="nav" id="huvudmeny" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="meny.html" aria-current="page">Menyn</a></li>
+        <li><a href="hitta-hit.html">Hitta hit och boka</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <span class="kicker">Kaffe, fika och lunch</span>
+    <h1>Menyn</h1>
+    <p class="lead">Allt söta bakar vi själva, det mesta samma morgon. Lunchen är liten med flit: en soppa, ett par mackor och en sallad som byter skepnad efter säsong.</p>
+  </div>
+
+  <div class="wrap menu-layout">
+    <div class="menu-card">
+      <div class="menu-card__top">
+        <p class="menu-card__title">Kafé Bryggan, vid Lindesjön</p>
+        <span class="tag-demo">Exempelpriser</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Menykategorier" hidden data-tablist>
+        <button class="tab" type="button" role="tab" id="tab-allt" data-hash="allt" aria-controls="kaffe fika lunch dryck">Visa allt</button>
+        <button class="tab" type="button" role="tab" id="tab-kaffe" data-hash="kaffe" aria-controls="kaffe">Kaffe</button>
+        <button class="tab" type="button" role="tab" id="tab-fika" data-hash="fika" aria-controls="fika">Fika och bakverk</button>
+        <button class="tab" type="button" role="tab" id="tab-lunch" data-hash="lunch" aria-controls="lunch">Lunch</button>
+        <button class="tab" type="button" role="tab" id="tab-dryck" data-hash="dryck" aria-controls="dryck">Dryck</button>
+      </div>
+
+      <section class="menu-section" id="kaffe" aria-labelledby="h-kaffe" data-panel>
+        <h2 id="h-kaffe">Kaffe</h2>
+        <p>Mellanrostat från ett litet rosteri. Havredryck utan extra kostnad.</p>
+        <ul class="items">
+          <li class="item"><div class="item__line"><span class="item__name">Bryggkaffe, påtår ingår</span><span class="item__lead" aria-hidden="true"></span><span class="item__price">35 kr</span></div><p class="item__desc">Från termos på disken. Fyll på så länge du sitter kvar.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Filterkaffe, en kopp i taget</span><span class="item__lead" aria-hidden="true"></span><span class="item__price">45 kr</span></div><p class="item__desc">Handbryggt på beställning. Fråga vilka bönor vi har just nu.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Espresso</span><span class="item__lead" aria-hidden="true"></span><span class="item__price">32 kr</span></div><p class="item__desc">Enkel eller dubbel, samma pris.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Cappuccino</span><span class="item__lead" aria-hidden="true"></span><span class="item__price">45 kr</span></div><p class="item__desc">Dubbel espresso och tät mjölkskum.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Caffè latte</span><span class="item__lead" aria-hidden="true"></span><span class="item__price">48 kr</span></div><p class="item__desc">Mer mjölk, mjukare smak. Går att få med kardemumma.</p></li>
+        </ul>
+      </section>
+
+      <section class="menu-section" id="fika" aria-labelledby="h-fika" data-panel>
+        <h2 id="h-fika">Fika och bakverk</h2>
+        <p>Bakat här, från grunden. Det som tar slut tar slut.</p>
+        <ul class="items">
+          <li class="item"><div class="item__line"><span class="item__name">Kanelbulle <span class="diet"><abbr title="Vegetarisk">V</abbr></span></span><span class="item__lead" aria-hidden="true"></span><span class="item__price">38 kr</span></div><p class="item__desc">Smördeg, mycket kanel och pärlsocker.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Kardemummaknut <span class="diet"><abbr title="Vegetarisk">V</abbr></span></span><span class="item__lead" aria-hidden="true"></span><span class="item__price">42 kr</span></div><p class="item__desc">Nymald kardemumma, knuten för hand.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Kladdkaka med grädde <span class="diet"><abbr title="Vegetarisk">V</abbr><abbr title="Glutenfri">GF</abbr></span></span><span class="item__lead" aria-hidden="true"></span><span class="item__price">55 kr</span></div><p class="item__desc">Bakad på mandelmjöl. Seg i mitten.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Havrekaka <span class="diet"><abbr title="Vegansk">VG</abbr></span></span><span class="item__lead" aria-hidden="true"></span><span class="item__price">28 kr</span></div><p class="item__desc">Havre, sirap och en nypa flingsalt.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Morotskaka <span class="diet"><abbr title="Vegetarisk">V</abbr></span></span><span class="item__lead" aria-hidden="true"></span><span class="item__price">52 kr</span></div><p class="item__desc">Med färskostfrosting och rostade valnötter.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Dagens småkakor, tre stycken <span class="diet"><abbr title="Vegetarisk">V</abbr></span></span><span class="item__lead" aria-hidden="true"></span><span class="item__price">30 kr</span></div><p class="item__desc">Drömmar, hallongrottor eller vad som blev bakat i morse.</p></li>
+        </ul>
+      </section>
+
+      <section class="menu-section" id="lunch" aria-labelledby="h-lunch" data-panel>
+        <h2 id="h-lunch">Lunch</h2>
+        <p>Serveras vardagar 11 till 14. Bröd, smör och kaffe ingår till soppan.</p>
+        <ul class="items">
+          <li class="item"><div class="item__line"><span class="item__name">Dagens soppa <span class="diet"><abbr title="Vegansk">VG</abbr></span></span><span class="item__lead" aria-hidden="true"></span><span class="item__price">115 kr</span></div><p class="item__desc">Byts varje dag. Med surdegsbröd och en kaka till kaffet.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Ostfralla med pickles <span class="diet"><abbr title="Vegetarisk">V</abbr></span></span><span class="item__lead" aria-hidden="true"></span><span class="item__price">65 kr</span></div><p class="item__desc">Grovt bröd, lagrad ost och syrlig gurka.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Räkmacka på rågbröd</span><span class="item__lead" aria-hidden="true"></span><span class="item__price">139 kr</span></div><p class="item__desc">Ägg, majonnäs, dill och citron.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Säsongssallad <span class="diet"><abbr title="Vegansk">VG</abbr><abbr title="Glutenfri">GF</abbr></span></span><span class="item__lead" aria-hidden="true"></span><span class="item__price">119 kr</span></div><p class="item__desc">Rostade rotfrukter, linser och örtvinägrett. Fråga om dagens variant.</p></li>
+        </ul>
+      </section>
+
+      <section class="menu-section" id="dryck" aria-labelledby="h-dryck" data-panel>
+        <h2 id="h-dryck">Dryck</h2>
+        <p>Till den som inte dricker kaffe, eller redan har druckit tre.</p>
+        <ul class="items">
+          <li class="item"><div class="item__line"><span class="item__name">Te i kanna</span><span class="item__lead" aria-hidden="true"></span><span class="item__price">35 kr</span></div><p class="item__desc">Svart, grönt eller rooibos.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Varm choklad med grädde</span><span class="item__lead" aria-hidden="true"></span><span class="item__price">45 kr</span></div><p class="item__desc">Riktig choklad, smält i mjölk.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Fläderdricka</span><span class="item__lead" aria-hidden="true"></span><span class="item__price">32 kr</span></div><p class="item__desc">Egen saft, blandad med kolsyrat vatten.</p></li>
+          <li class="item"><div class="item__line"><span class="item__name">Äppelmust</span><span class="item__lead" aria-hidden="true"></span><span class="item__price">35 kr</span></div><p class="item__desc">Från en lokal musteri.</p></li>
+        </ul>
+      </section>
+
+      <div class="menu-foot">
+        <ul class="legend" aria-label="Förklaring av märkningar">
+          <li><span class="diet"><abbr title="Vegetarisk">V</abbr></span> Vegetarisk</li>
+          <li><span class="diet"><abbr title="Vegansk">VG</abbr></span> Vegansk</li>
+          <li><span class="diet"><abbr title="Glutenfri">GF</abbr></span> Glutenfri</li>
+        </ul>
+        <p class="allergy">Allergi? Fråga personalen, så berättar vi vad som finns i.</p>
+        <p class="counter__note">Alla priser är exempelpriser för den här exempelsidan.</p>
+      </div>
+    </div>
+
+    <aside class="menu-side" aria-label="Bilder från menyn">
+      <figure class="side-tall">
+        <img src="img/fika-bricka.webp" width="1100" height="825" loading="lazy" alt="Bricka på ett runt bord med en kopp kaffe, en kaffekanna i metall och två bullar på varsitt fat.">
+        <figcaption>Fika för två.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/kardemummakrans.webp" width="1100" height="733" loading="lazy" alt="Flätad kardemummakrans på bakplåtspapper med kaffebönor, kanelstänger och en torkad apelsinskiva.">
+        <figcaption>Kardemumma, knuten för hand.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/soppa-brod.webp" width="1100" height="733" loading="lazy" alt="Grönsakssoppa i en djup tallrik med skuret surdegsbröd och en skål gräddfil på ett träfat.">
+        <figcaption>Dagens soppa med surdegsbröd.</figcaption>
+      </figure>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__grid">
+    <div>
+      <p class="site-foot__name">Kafé Bryggan</p>
+      <p>Fika, bakat från grunden och enkel lunch vid Lindesjön i Lindesberg.</p>
+    </div>
+    <nav aria-label="Sidfot">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="meny.html">Menyn</a></li>
+        <li><a href="hitta-hit.html">Hitta hit och boka</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+        <li><a href="bildkallor.html">Bildkällor</a></li>
+      </ul>
+    </nav>
+    <div class="site-foot__note">
+      <p><strong>Exempelsida. Företaget och uppgifterna är påhittade.</strong> Priser och öppettider är exempel. Exempel: inget riktigt telefonnummer och ingen e-post. <a href="/websites.html">Fler exempel</a></p>
+      <p>Sidan är byggd av <a href="/websites.html">NGMA LTD</a> som exempel på en hemsida för ett lokalt kafé.</p>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

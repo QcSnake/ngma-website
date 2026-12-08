@@ -1,0 +1,64 @@
+Klinik Björkäng (demo/klinik-bjorkang), demosida för en påhittad tandvårdsklinik.
+Bildkällor, samtliga från Pexels, licens Pexels License: https://www.pexels.com/license/
+Hämtade: 2026-11-13.
+Rättigheter: Pexels License tillåter fri användning kommersiellt utan krav på namngivning.
+  Fotograferna anges ändå här och på bildkallor.html.
+Not om bilderna: bilderna är licensierade genrebilder som visar behandlingsrum, utrustning och
+  instrument. De föreställer inte Klinik Björkäng, som är påhittat. Skulle en person synas
+  på en bild är personen modell och inte anställd. Inga varumärken eller logotyper används
+  som en del av klinikens identitet. Inga bilder har ändrats i efterhand och inga nya
+  bildfiler har lagts till för den här demosidan.
+
+img/klinik.webp
+  Visar: Ljust behandlingsrum med tandläkarstol.
+  Fotograf: Tima Miroshnichenko
+  Pexels sida: https://www.pexels.com/photo/a-clinic-with-dental-equipment-5355920/
+  Licens: Pexels License, https://www.pexels.com/license/
+  Hämtad: 2026-11-13
+  Använd på: index.html (hero)
+  Not: Inga identifierbara ansikten. Ingen läsbar varumärkeslogotyp.
+
+img/behandlingsrum.webp
+  Visar: Tandläkarstol och instrument i ett tomt behandlingsrum.
+  Fotograf: Pavel Danilyuk
+  Pexels sida: https://www.pexels.com/photo/close-up-shot-of-a-dental-equipment-6812478/
+  Licens: Pexels License, https://www.pexels.com/license/
+  Hämtad: 2026-11-13
+  Använd på: behandlingar.html
+  Not: Inga identifierbara ansikten. Ingen läsbar varumärkeslogotyp.
+
+img/instrument.webp
+  Visar: Tandvårdsinstrument på en bricka.
+  Fotograf: Kaboompics.com (uppgivet som https://kaboompics.com/ på Pexels-sidan)
+  Pexels sida: https://www.pexels.com/photo/a-close-up-shot-of-dental-equipment-6627668/
+  Licens: Pexels License, https://www.pexels.com/license/
+  Hämtad: 2026-11-13
+  Använd på: index.html
+  Not: Inga ansikten. Ingen läsbar varumärkeslogotyp.
+
+img/lampa.webp
+  Visar: Närbild på en behandlingslampa.
+  Fotograf: Pavel Danilyuk
+  Pexels sida: https://www.pexels.com/photo/white-dental-operatory-lights-6812492/
+  Licens: Pexels License, https://www.pexels.com/license/
+  Hämtad: 2026-11-13
+  Använd på: forsta-besoket.html
+  Not: Inga ansikten. Ingen läsbar varumärkeslogotyp.
+
+img/rum.webp
+  Visar: Tomt tandvårdsrum med utrustning och fönster.
+  Fotograf: Pavel Danilyuk
+  Pexels sida: https://www.pexels.com/photo/dental-clinic-with-white-walls-and-gray-floor-6809642/
+  Licens: Pexels License, https://www.pexels.com/license/
+  Hämtad: 2026-11-13
+  Använd på: forsta-besoket.html
+  Not: Inga ansikten. Ingen läsbar varumärkeslogotyp.
+
+Inga andra bilder används i demon. Ikoner och ornament är inline SVG ritade för demosidan.
+Fotografierna har inte bytts ut, beskurits om eller laddats ned på nytt av den här
+implementeringen. Filstorlekar och mått enligt den manifest som arbetspasset fick:
+  img/klinik.webp         1600 x 1067, 57 960 byte
+  img/behandlingsrum.webp 1100 x  734, 20 986 byte
+  img/instrument.webp     1100 x  733, 28 850 byte
+  img/lampa.webp          1100 x  734, 16 830 byte
+  img/rum.webp            1100 x  734, 52 422 byte

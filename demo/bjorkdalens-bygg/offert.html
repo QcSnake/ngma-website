@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Offertbyggare med prisexempel och veckoplan | Björkdalens Bygg &amp; Måleri</title>
+<meta name="description" content="Välj arbete, yta, omfattning och tillval. Se simulerat prisintervall och en veckoplan. Ingenting skickas eller sparas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;800&amp;family=Chivo+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehåll</a>
+<header>
+<a class="brand" href="index.html">Björkdalens<span>BYGG &amp; MÅLERI / LINDESBERG</span></a>
+<nav aria-label="Huvudmeny">
+<a href="index.html">Start</a>
+<a href="tjanster.html">Tjänster</a>
+<a href="offert.html" aria-current="page">Offertbyggare</a>
+<a href="kontakt.html">Kontakt</a>
+</nav>
+</header>
+<main id="main">
+<section class="page-intro"><p class="eyebrow">KALKYLBLAD / ENDAST EXEMPEL</p><h1>Vad ryms<br>i ditt projekt?</h1><p>Ändra förutsättningarna och räkna fram ett exempel. Beloppen är påhittade för att visa funktionen, inte en offert eller marknadspris.</p></section>
+<noscript><p class="notice">Offertbyggaren kräver JavaScript. Läs arbetsgången nedan eller gå till kontaktsidan.</p></noscript>
+<div class="estimate-grid">
+<form id="estimate">
+<fieldset id="estimate-fields" disabled><legend>01 / Ditt underlag</legend>
+<label for="work">Typ av arbete</label><select id="work" name="work"><option value="malning">Måleri invändigt</option><option value="fasad">Fasad</option><option value="bad">Badrum</option><option value="tillbyggnad">Tillbyggnad</option></select>
+<label for="area">Yta i m²</label><input id="area" name="area" type="number" min="1" max="300" step="1" value="20" required aria-describedby="area-help area-error"><p class="field-help" id="area-help">Måleri: väggyta. Fasad: fasadyta. Badrum och tillbyggnad: golvyta. Måleri: 1 till 300 m². Fasad: 10 till 400 m². Badrum: 2 till 25 m². Tillbyggnad: 5 till 120 m². Ange hela m².</p><p id="area-error" class="field-help" aria-live="polite"></p>
+<label for="scope">Omfattning</label><select id="scope" name="scope"><option value="1">Normal omfattning</option><option value="0.8">Begränsad omfattning</option><option value="1.3">Mer omfattande arbete</option></select>
+<fieldset class="extras"><legend>Tillval i exemplet</legend><label class="check"><input type="checkbox" name="prep"> Extra underarbete (+20 %)</label><label class="check"><input type="checkbox" name="removal"> Bortforsling (+2 500 kr)</label></fieldset>
+<button type="submit">Beräkna pris och tid</button><p class="field-help">Inget skickas eller sparas. Du kan räkna om hur många gånger du vill.</p>
+</fieldset>
+</form>
+<section class="result" aria-labelledby="result-title"><p class="eyebrow">02 / EXEMPELRESULTAT</p><h2 id="result-title">Din kalkyl</h2><div id="result" role="status" aria-live="polite" aria-atomic="true"><p>Aktivera JavaScript och välj dina förutsättningar för att visa ett prisexempel.</p></div><p class="result-note">Exempelbelopp inklusive moms, utan ROT-avdrag. Standardmaterial ingår i räkneexemplet. Dolda skador, installationer, markarbete och lov ingår inte. En verklig offert kräver platsbesök och specificerat material.</p></section>
+</div>
+<section class="planning" aria-labelledby="plan-title"><div class="section-heading"><p class="eyebrow">03 / ARBETSGÅNG</p><h2 id="plan-title">En vecka<br>i taget.</h2><p id="plan-caption">Generell planeringsmall. Beräkna ovan för en veckoplan anpassad till dina val. Kalenderveckor inkluderar väntetid och är inte samma sak som arbetsdagar.</p></div>
+<ol id="timeline" class="week-list"><li><span class="week-label">FÖRE START</span><h3>Mått och material</h3><p>Omfattning, åtkomst och materialval gås igenom.</p></li><li><span class="week-label">UNDER ARBETET</span><h3>Förberedelse och utförande</h3><p>Momenten planeras med tid för torkning och leveranser.</p></li><li><span class="week-label">VID AVSLUT</span><h3>Gemensam genomgång</h3><p>Arbetet kontrolleras och eventuella justeringar antecknas.</p></li></ol>
+</section>
+</main><footer><div><p class="footer-brand">Björkdalens Bygg &amp; Måleri</p><p>Exempelsida för ett påhittat företag i Lindesberg. <a href="/websites.html">Fler exempel</a></p></div><div><a href="offert.html">Prova offertbyggaren</a><br><a href="kontakt.html">Kontaktuppgifter och exempelformulär</a><p class="mono">Alla uppgifter och kalkyler är exempel.</p></div></footer>
+</body>
+</html>

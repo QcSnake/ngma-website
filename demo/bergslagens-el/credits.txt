@@ -1,0 +1,36 @@
+Bergslagens El & Data (demo) - bildkällor
+All photos: Pexels, retrieved 2026-11-13, licence: Pexels License (free commercial use,
+no attribution required, https://www.pexels.com/license/, checked 2026-11-13).
+Photos supplied and processed to WebP by the Boss asset pipeline at the pixel sizes
+below. The liten-*.webp files are 144 px wide thumbnails derived from those same
+supplied images during this work, used only on bildkallor.html.
+Genre photos for a fictional company. The people in them are models, not staff.
+
+elcentral.webp      1600x1065  https://www.pexels.com/photo/electrician-fixing-an-opened-switchboard-257736/  Pixabay
+  Open distribution board, breakers and RCD on a rail, hand with a tool. No faces.
+  A component maker's label is visible on one device; it is incidental and is not used
+  as business identity. Used: index.html hero, tjanster.html group 01.
+
+felsokning.webp     1100x580   https://www.pexels.com/photo/man-fixing-electric-box-14319099/  Onics Energy
+  Hands in work gloves holding a multimeter at an open electrical cabinet. The meter
+  brand is readable; incidental only. Used: tjanster.html group 04 (service).
+
+solmontage.webp     1100x733   https://www.pexels.com/photo/technician-installing-solar-panels-on-rooftop-33379361/  Florida Solar Fix
+  Hands in protective gloves fastening cable and a clamp on an aluminium rail on a tiled
+  roof. Glove brand is readable; incidental only. Used: tjanster.html group 03 (solceller).
+
+elektronik.webp     1100x750   https://www.pexels.com/photo/man-hands-working-on-computer-motherboard-10699353/  tnfeez desgin
+  Two hands holding meter probes against a circuit board. Hands only, no face.
+  Used: tjanster.html group 05 (data och nätverk).
+
+installation.webp   1100x735   https://www.pexels.com/photo/construction-worker-holding-on-a-purlin-8853525/  Los Muertos Crew
+  Installer in a hi-vis vest and helmet working on a cable under a solar panel.
+  Face is turned away and covered. Used: tjanster.html group 02 (elbilsladdning), as a
+  montage image for roof and outdoor work.
+
+liten-elcentral.webp, liten-felsokning.webp, liten-solmontage.webp,
+liten-elektronik.webp, liten-installation.webp
+  144 px wide thumbnails derived from the five full-size images above. bildkallor.html
+  only. No other image derivative exists in this folder.
+
+Note: photographer names are reproduced as they appear on the Pexels pages.
