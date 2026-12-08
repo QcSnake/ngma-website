@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>eService Status Preview, a citizen status and SMS prototype | NGMA LTD</title>
+<meta name="description" content="Try a fictional application lookup and staff status updates with simulated SMS messages. A browser prototype illustrating the planned NGMA eService Kit.">
+<meta name="author" content="NGMA LTD">
+<link rel="canonical" href="https://ngma-website-vtrx.onrender.com/lab/status-preview.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NGMA LTD">
+<meta property="og:title" content="eService Status Preview, a citizen status and SMS prototype | NGMA LTD">
+<meta property="og:description" content="Try a fictional application lookup and staff status updates with simulated SMS messages. A browser prototype illustrating the planned NGMA eService Kit.">
+<meta property="og:url" content="https://ngma-website-vtrx.onrender.com/lab/status-preview.html">
+<meta property="og:image" content="https://ngma-website-vtrx.onrender.com/images/icon-512.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="eService Status Preview, a citizen status and SMS prototype | NGMA LTD">
+<meta name="twitter:description" content="Try a fictional application lookup and staff status updates with simulated SMS messages. A browser prototype illustrating the planned NGMA eService Kit.">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F0D" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="status-preview.css">
+
+<script src="../tema.js"></script>
+</head>
+
+<body class="inner-page price-page">
+
+<a class="skip" href="#content">Skip to content</a>
+
+<!-- ---------- header (identical on every page) ---------- -->
+<header class="top">
+  <div class="top__inner">
+    <a class="brand" href="../index.html" aria-label="NGMA LTD, home">
+      <svg class="brand__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg>
+      <span class="brand__name" aria-hidden="true">NGMA LTD</span>
+    </a>
+    <nav class="nav" aria-label="Main menu" id="meny">
+      <div class="nav__panel">
+        <p class="nav__eyebrow" aria-hidden="true">Explore</p>
+        <ul class="nav__list">
+          <li><a href="../platform.html"><span class="nav__number" aria-hidden="true">01</span>Platform</a></li>
+          <li><a href="../solutions.html"><span class="nav__number" aria-hidden="true">02</span>Solutions</a></li>
+          <li><a href="../services.html"><span class="nav__number" aria-hidden="true">03</span>Services</a></li>
+          <li><a href="../work.html"><span class="nav__number" aria-hidden="true">04</span>Work</a></li>
+          <li><a href="../lab.html" aria-current="true"><span class="nav__number" aria-hidden="true">05</span>Lab</a></li>
+          <li><a href="../coming-up.html"><span class="nav__number" aria-hidden="true">06</span>Coming up</a></li>
+          <li><a href="../about.html"><span class="nav__number" aria-hidden="true">07</span>About</a></li>
+        </ul>
+        <div class="nav__contact">
+          <p class="label">Contact</p>
+          <a href="../contact.html" class="nav__contact-link">Get in touch <span aria-hidden="true">&nearr;</span></a>
+          <!-- PLACEHOLDER contact details: replace before launch -->
+          <a href="mailto:info@ngma.so">info@ngma.so</a>
+          <a href="tel:+252610000000">+252 61 000 0000</a>
+        </div>
+      </div>
+    </nav>
+    <div class="top__actions">
+      <button class="tema" id="tema" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch between light and dark mode">
+      <svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+      </svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/>
+      </svg>
+    </button>
+      <a class="top__contact" href="../contact.html">Contact <span aria-hidden="true">&nearr;</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="meny"><span class="nav__toggle-label">Menu</span><span class="nav__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+<header class="phead"><div class="wrap">
+<p class="kicker">Lab</p>
+<h1 class="page-title">eService Status Preview</h1>
+<p class="lede">Follow a fictional application from receipt to collection. Switch to staff view to change its status and preview the message a citizen would receive.</p>
+<p class="phead__status">Prototype. Fictional demo data. No real applications, no real SMS.</p>
+</div></header>
+<section class="section" aria-labelledby="tool-title"><div class="wrap status-tool">
+<h2 id="tool-title">Try the status journey</h2>
+<p>Changes last only until you reload this page. Use fictional references only.</p>
+<noscript><p>This interactive prototype needs JavaScript. No application lookup is available without it.</p></noscript>
+<div id="demo-controls" hidden>
+<div class="status-tabs" role="tablist" aria-label="Preview mode">
+<button class="btn" type="button" role="tab" id="citizen-tab" aria-controls="citizen-panel" aria-selected="true">Citizen view</button>
+<button class="btn" type="button" role="tab" id="staff-tab" aria-controls="staff-panel" aria-selected="false" tabindex="-1">Staff view</button>
+</div>
+<div id="citizen-panel" role="tabpanel" aria-labelledby="citizen-tab" tabindex="0">
+<h3>Look up an application</h3>
+<form id="lookup-form" class="form">
+<label for="reference">Reference number</label>
+<div class="status-actions"><input id="reference" name="reference" type="text" autocomplete="off" spellcheck="false" aria-describedby="reference-hint lookup-error" placeholder="NGM-DEMO-0001"><button class="btn btn--primary" type="submit">Search</button></div>
+</form>
+<p id="reference-hint">Try a fictional reference:</p><div id="demo-references" class="status-actions"></div>
+<p id="lookup-error" role="status" aria-live="polite"></p>
+<div id="citizen-result" aria-live="polite" aria-atomic="true"></div>
+</div>
+<div id="staff-panel" role="tabpanel" aria-labelledby="staff-tab" tabindex="0" hidden>
+<h3>Simulated staff desk</h3>
+<p>Request documents while a case is received or in review. Move a document request back to review when the fictional documents arrive.</p>
+<div class="status-table" role="region" aria-label="Demo applications, scroll horizontally on small screens" tabindex="0"><table class="spec"><caption>Fictional applications</caption><thead><tr><th scope="col">Reference</th><th scope="col">Service and applicant</th><th scope="col">Current status</th><th scope="col">Actions</th></tr></thead><tbody id="staff-rows"></tbody></table></div>
+<button class="btn" id="reset-demo" type="button">Reset demo</button>
+<div class="status-sms" role="status" aria-live="polite" aria-atomic="true"><h3>SMS that would be sent</h3><p id="staff-message">Change a status to preview its SMS. No message will be sent.</p></div>
+<h3>Activity log</h3><p id="log-empty">No changes yet.</p><ol id="activity-log"></ol>
+</div>
+</div></div></section>
+<section class="section section--panel" aria-labelledby="limits-title"><div class="wrap">
+<header class="sec-head"><h2 id="limits-title" class="sec-head__title">What this is not</h2><p class="lede">An illustration of a planned workflow, using fictional records in your browser.</p></header>
+<ul class="need-list"><li><h3>The eService Kit itself</h3><p>The NGMA eService Kit is planned. This prototype illustrates only status tracking and SMS previews.</p></li><li><h3>A real case service</h3><p>No real case data is used. No SMS is sent. The staff view has no authentication and is only a simulation.</p></li><li><h3>Server storage</h3><p>Nothing is stored on a server. Application changes live in memory and reset on reload.</p></li></ul>
+<p class="price-note"><a href="../coming-up.html#featured">Read about the planned eService Kit</a> or <a href="../platform.html">explore the NGMA platform</a>.</p>
+</div></section>
+</main>
+<!-- ---------- footer (identical on every page) ---------- -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__identity">
+      <a class="foot__brand" href="../index.html" aria-label="NGMA LTD, home"><svg class="foot__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg></a>
+      <p class="foot__name">NGMA LTD</p>
+      <p class="foot__role">Digital platforms and e-services, Somalia</p>
+      <a class="foot__invite" href="../contact.html">Get in touch <span aria-hidden="true">&nearr;</span></a>
+    </div>
+    <nav class="foot__col" aria-label="Footer">
+      <p class="label">Pages</p>
+      <ul>
+        <li><a href="../platform.html">Platform</a></li>
+        <li><a href="../solutions.html">Solutions</a></li>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../lab.html" aria-current="true">Lab</a></li>
+        <li><a href="../websites.html">Websites</a></li>
+        <li><a href="../coming-up.html">Coming up</a></li>
+        <li><a href="../trust.html">Trust and security</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="foot__col">
+      <p class="label">Contact</p>
+      <!-- PLACEHOLDER contact details: replace before launch -->
+      <ul>
+        <li><a href="mailto:info@ngma.so">info@ngma.so</a></li>
+        <li><a href="tel:+252610000000">+252 61 000 0000</a></li>
+        <li class="foot__plain">Mogadishu, Somalia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <p>&copy; 2026 NGMA LTD</p>
+    <p><a href="../about.html#privacy">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="../script.js" defer></script>
+<script src="status-preview.js" defer></script>
+</body>
+</html>

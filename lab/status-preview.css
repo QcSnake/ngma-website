@@ -1,0 +1,23 @@
+.status-tool { max-width: 1080px; }
+.status-tool h2, .status-tool h3, .status-tool h4 { margin: 20px 0 12px; }
+.status-tool p { margin-bottom: 16px; }
+.status-tool [hidden] { display: none; }
+.status-tabs, .status-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+.status-tabs { border-bottom: 1px solid var(--line-strong); padding-bottom: 16px; }
+.status-tabs [aria-selected="true"] { background: var(--ink); color: var(--canvas); }
+.status-tool small { font-size: 12px; font-weight: 400; }
+.status-tool input { min-width: 0; width: min(100%, 340px); padding: 12px; font: inherit; background: var(--panel); color: var(--ink); border: 1px solid var(--line-strong); }
+.status-tool :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.status-tool [role="tabpanel"] { padding: 12px 0; }
+.status-sms { padding: 20px; margin: 24px 0; background: var(--sunk); border: 1px solid var(--line-strong); overflow-wrap: anywhere; }
+.status-timeline { padding-left: 26px; border-left: 2px solid var(--line-strong); margin: 24px 0 24px 12px; }
+.status-timeline li { padding: 10px 0; }
+.status-timeline [aria-current] { color: var(--accent); font-weight: 600; }
+.status-table { overflow-x: auto; margin: 24px 0; }
+.status-table table { min-width: 760px; }
+.status-table .spec th, .status-table .spec td { width: auto; padding: 16px 12px; }
+.status-table .btn { display: block; margin-bottom: 8px; text-align: left; }
+#activity-log { padding-left: 24px; overflow-wrap: anywhere; }
+#activity-log li { border-top: 1px solid var(--line); padding: 16px 0; }
+@media (max-width: 480px) { .status-actions input, .status-actions > .btn { width: 100%; } .status-tabs .btn { flex: 1; padding-inline: 12px; } }
+@media (prefers-reduced-motion: reduce) { .status-tool *, .status-tool *::before, .status-tool *::after { animation: none; transition: none; scroll-behavior: auto; } }

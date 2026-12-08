@@ -1,0 +1,16 @@
+.sms-tool { max-width: 1000px; }
+.sms-tool label { display: block; margin-bottom: 8px; font-weight: 500; }
+.sms-tool small { color: var(--muted); font-weight: 400; }
+.sms-tool textarea, .sms-tool input, .sms-tool select { width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); font: inherit; }
+.sms-tool textarea { resize: vertical; }
+.sms-tool p { margin-block: 12px; overflow-wrap: anywhere; }
+.sms-tool :is(input, textarea, select, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.sms-inputs { display: grid; gap: 20px; margin-top: 28px; }
+.sms-actions { display: grid; gap: 12px; margin-block: 24px; justify-items: start; }
+.sms-actions select { max-width: 420px; }
+#trap { padding: 20px; border: 1px solid var(--accent); background: var(--sunk); }
+#trap[hidden] { display: none; }
+#results { margin-top: 32px; }
+#results td { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#forcing mark { display: inline-block; padding: 3px 6px; margin: 3px; background: var(--sunk); color: var(--accent); border: 1px solid var(--accent); }
+@media (min-width: 720px) { .sms-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reconcile, a mobile money matching prototype | NGMA LTD</title>
+<meta name="description" content="Match fictional mobile money statements and ledger entries locally in your browser with CSV column mapping.">
+<meta name="author" content="NGMA LTD">
+<link rel="canonical" href="https://ngma-website-vtrx.onrender.com/lab/reconcile.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NGMA LTD">
+<meta property="og:title" content="Reconcile, a mobile money matching prototype | NGMA LTD">
+<meta property="og:description" content="Match fictional mobile money statements and ledger entries locally in your browser with CSV column mapping.">
+<meta property="og:url" content="https://ngma-website-vtrx.onrender.com/lab/reconcile.html">
+<meta property="og:image" content="https://ngma-website-vtrx.onrender.com/images/icon-512.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Reconcile, a mobile money matching prototype | NGMA LTD">
+<meta name="twitter:description" content="Match fictional mobile money statements and ledger entries locally in your browser with CSV column mapping.">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F0D" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="reconcile.css">
+
+<script src="../tema.js"></script>
+</head>
+
+<body class="inner-page price-page">
+
+<a class="skip" href="#content">Skip to content</a>
+
+<!-- ---------- header (identical on every page) ---------- -->
+<header class="top">
+  <div class="top__inner">
+    <a class="brand" href="../index.html" aria-label="NGMA LTD, home">
+      <svg class="brand__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg>
+      <span class="brand__name" aria-hidden="true">NGMA LTD</span>
+    </a>
+    <nav class="nav" aria-label="Main menu" id="meny">
+      <div class="nav__panel">
+        <p class="nav__eyebrow" aria-hidden="true">Explore</p>
+        <ul class="nav__list">
+          <li><a href="../platform.html"><span class="nav__number" aria-hidden="true">01</span>Platform</a></li>
+          <li><a href="../solutions.html"><span class="nav__number" aria-hidden="true">02</span>Solutions</a></li>
+          <li><a href="../services.html"><span class="nav__number" aria-hidden="true">03</span>Services</a></li>
+          <li><a href="../work.html"><span class="nav__number" aria-hidden="true">04</span>Work</a></li>
+          <li><a href="../lab.html" aria-current="true"><span class="nav__number" aria-hidden="true">05</span>Lab</a></li>
+          <li><a href="../coming-up.html"><span class="nav__number" aria-hidden="true">06</span>Coming up</a></li>
+          <li><a href="../about.html"><span class="nav__number" aria-hidden="true">07</span>About</a></li>
+        </ul>
+        <div class="nav__contact">
+          <p class="label">Contact</p>
+          <a href="../contact.html" class="nav__contact-link">Get in touch <span aria-hidden="true">&nearr;</span></a>
+          <!-- PLACEHOLDER contact details: replace before launch -->
+          <a href="mailto:info@ngma.so">info@ngma.so</a>
+          <a href="tel:+252610000000">+252 61 000 0000</a>
+        </div>
+      </div>
+    </nav>
+    <div class="top__actions">
+      <button class="tema" id="tema" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch between light and dark mode">
+      <svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+      </svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/>
+      </svg>
+    </button>
+      <a class="top__contact" href="../contact.html">Contact <span aria-hidden="true">&nearr;</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="meny"><span class="nav__toggle-label">Menu</span><span class="nav__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+<header class="phead"><div class="wrap"><p class="kicker">Lab</p><h1 class="page-title">NGMA Reconcile</h1><p class="lede">Match a mobile money statement against a bookkeeping ledger by reference and amount.</p><p class="phead__status">Prototype. Demo data only. Nothing leaves your browser.</p></div></header>
+<section class="section" aria-labelledby="tool-title"><div class="wrap reconcile"><h2 id="tool-title">Try the matching tool</h2><p>Use fictional data only. Both files must use the same currency. Dates are displayed, never used for matching.</p><button class="btn" type="button" id="sample">Load sample data</button><div class="reconcile-inputs"><section><h3>Mobile money statement</h3><label for="statement-text">Paste statement CSV</label><textarea id="statement-text" rows="9" spellcheck="false"></textarea><label for="statement-file">Or choose a local statement CSV</label><input id="statement-file" type="file" accept=".csv,.tsv,text/csv,text/plain"><div id="statement-map" class="reconcile-map"></div></section><section><h3>Ledger</h3><label for="ledger-text">Paste ledger CSV</label><textarea id="ledger-text" rows="9" spellcheck="false"></textarea><label for="ledger-file">Or choose a local ledger CSV</label><input id="ledger-file" type="file" accept=".csv,.tsv,text/csv,text/plain"><div id="ledger-map" class="reconcile-map"></div></section></div><div class="reconcile-actions"><button class="btn" type="button" id="parse">Parse and map columns</button><button class="btn btn--primary" type="button" id="match" disabled>Match rows</button><button class="btn" type="button" id="download" disabled>Download exceptions as CSV</button></div><p class="price-note">Amounts use two decimal places. A single separator followed by three digits means thousands. With both comma and period, the last separator means decimals. Review mapped columns before matching.</p><p id="message" role="status" aria-live="polite"></p><div id="results"></div><noscript><p>JavaScript is required for this local prototype.</p></noscript></div></section>
+<section class="section"><div class="wrap reconcile"><h2>How it works</h2><ol class="need-list"><li>Load the fictional sample or paste two CSV files with header rows.</li><li>Parse the files and choose reference, amount and optional date columns.</li><li>Match rows, inspect differences and download exceptions. Difference means statement minus ledger.</li></ol><h2>What this is not</h2><ul class="need-list"><li>Not connected to any mobile money operator.</li><li>Not an audit or accounting tool.</li><li>Statement formats differ, so you map the columns yourself.</li><li>No transaction data is stored. Reloading clears the tool.</li></ul><p><a href="../coming-up.html#roadmap">Back to the roadmap</a> ? <a href="../platform.html">Explore the platform</a></p></div></section></main>
+<!-- ---------- footer (identical on every page) ---------- -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__identity">
+      <a class="foot__brand" href="../index.html" aria-label="NGMA LTD, home"><svg class="foot__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg></a>
+      <p class="foot__name">NGMA LTD</p>
+      <p class="foot__role">Digital platforms and e-services, Somalia</p>
+      <a class="foot__invite" href="../contact.html">Get in touch <span aria-hidden="true">&nearr;</span></a>
+    </div>
+    <nav class="foot__col" aria-label="Footer">
+      <p class="label">Pages</p>
+      <ul>
+        <li><a href="../platform.html">Platform</a></li>
+        <li><a href="../solutions.html">Solutions</a></li>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../lab.html" aria-current="true">Lab</a></li>
+        <li><a href="../websites.html">Websites</a></li>
+        <li><a href="../coming-up.html">Coming up</a></li>
+        <li><a href="../trust.html">Trust and security</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="foot__col">
+      <p class="label">Contact</p>
+      <!-- PLACEHOLDER contact details: replace before launch -->
+      <ul>
+        <li><a href="mailto:info@ngma.so">info@ngma.so</a></li>
+        <li><a href="tel:+252610000000">+252 61 000 0000</a></li>
+        <li class="foot__plain">Mogadishu, Somalia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <p>&copy; 2026 NGMA LTD</p>
+    <p><a href="../about.html#privacy">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="../script.js" defer></script>
+<script src="reconcile.js" defer></script>
+</body>
+</html>

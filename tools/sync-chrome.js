@@ -9,6 +9,7 @@ const pick = (s, m) => { const [i, j] = grab(s, ...m); return s.slice(i, j); };
 const prefix = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/)([^"]+)"/g, '$1="../$2"');
 const current = (html, href, val) => html.split(`<a href="${href}"`).join(`<a href="${href}" aria-current="${val}"`);
 const jobs = [["websites.html", "", "websites.html", "page"]];
+if (fs.existsSync("lab")) for (const f of fs.readdirSync("lab")) if (f.endsWith(".html")) jobs.push(["lab/" + f, "../", "../lab.html", "true"]);
 for (const f of fs.readdirSync("work")) if (f.endsWith(".html")) jobs.push(["work/" + f, "../", "../work.html", "true"]);
 for (const [file, pre, cur, val] of jobs) {
   let s = lf(fs.readFileSync(file, "utf8"));

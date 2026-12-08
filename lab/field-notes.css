@@ -1,0 +1,27 @@
+/* Field tool uses the shared theme tokens in both themes. */
+.fn-tool { max-width: 1100px; }
+.fn-grid { display: grid; gap: 24px; margin: 28px 0; }
+.fn-field { min-width: 0; padding: 0; border: 0; }
+.fn-field > label, .fn-field legend { display: block; margin-bottom: 8px; font-weight: 500; }
+.fn-tool small { font-size: .85em; color: var(--ink-2); }
+.fn-field input:not([type="radio"]), .fn-field select, .fn-field textarea { display: block; width: 100%; min-height: 48px; padding: 12px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); font: inherit; }
+.fn-field textarea { resize: vertical; }
+.fn-radios { display: flex; flex-wrap: wrap; gap: 24px; }
+.fn-radios label { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; }
+.fn-radios input { width: 22px; height: 22px; accent-color: var(--accent); }
+.fn-error { min-height: 1.5em; font-size: 14px; font-weight: 500; }
+.fn-field [aria-invalid="true"] { border: 2px solid var(--ink); }
+.fn-tool :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.fn-tool .btn { min-height: 44px; cursor: pointer; }
+.fn-tool button:disabled { opacity: .6; cursor: default; }
+.fn-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+.fn-records { margin-top: 56px; }
+.fn-scroll { overflow-x: auto; margin-top: 24px; border: 1px solid var(--line); }
+.fn-table { width: 100%; min-width: 850px; border-collapse: collapse; text-align: left; }
+.fn-table caption { text-align: left; padding: 16px; color: var(--ink-2); }
+.fn-table th, .fn-table td { padding: 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.fn-table td { overflow-wrap: anywhere; max-width: 240px; white-space: pre-wrap; }
+#status { min-height: 2em; margin: 20px 0; font-weight: 500; }
+#confirm-delete { padding: 20px; border: 1px solid var(--line-strong); }
+.fn-tool [hidden] { display: none; }
+@media (min-width: 720px) { .fn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

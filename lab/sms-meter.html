@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SMS Meter, an SMS length and cost prototype | NGMA LTD</title>
+<meta name="description" content="Estimate SMS segments and cost locally with your own contract price. A browser prototype with fictional samples.">
+<meta name="author" content="NGMA LTD">
+<link rel="canonical" href="https://ngma-website-vtrx.onrender.com/lab/sms-meter.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NGMA LTD">
+<meta property="og:title" content="SMS Meter, an SMS length and cost prototype | NGMA LTD">
+<meta property="og:description" content="Estimate SMS segments and cost locally with your own contract price. A browser prototype with fictional samples.">
+<meta property="og:url" content="https://ngma-website-vtrx.onrender.com/lab/sms-meter.html">
+<meta property="og:image" content="https://ngma-website-vtrx.onrender.com/images/icon-512.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SMS Meter, an SMS length and cost prototype | NGMA LTD">
+<meta name="twitter:description" content="Estimate SMS segments and cost locally with your own contract price. A browser prototype with fictional samples.">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F0D" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="sms-meter.css">
+
+<script src="../tema.js"></script>
+</head>
+
+<body class="inner-page price-page">
+
+<a class="skip" href="#content">Skip to content</a>
+
+<!-- ---------- header (identical on every page) ---------- -->
+<header class="top">
+  <div class="top__inner">
+    <a class="brand" href="../index.html" aria-label="NGMA LTD, home">
+      <svg class="brand__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg>
+      <span class="brand__name" aria-hidden="true">NGMA LTD</span>
+    </a>
+    <nav class="nav" aria-label="Main menu" id="meny">
+      <div class="nav__panel">
+        <p class="nav__eyebrow" aria-hidden="true">Explore</p>
+        <ul class="nav__list">
+          <li><a href="../platform.html"><span class="nav__number" aria-hidden="true">01</span>Platform</a></li>
+          <li><a href="../solutions.html"><span class="nav__number" aria-hidden="true">02</span>Solutions</a></li>
+          <li><a href="../services.html"><span class="nav__number" aria-hidden="true">03</span>Services</a></li>
+          <li><a href="../work.html"><span class="nav__number" aria-hidden="true">04</span>Work</a></li>
+          <li><a href="../lab.html" aria-current="true"><span class="nav__number" aria-hidden="true">05</span>Lab</a></li>
+          <li><a href="../coming-up.html"><span class="nav__number" aria-hidden="true">06</span>Coming up</a></li>
+          <li><a href="../about.html"><span class="nav__number" aria-hidden="true">07</span>About</a></li>
+        </ul>
+        <div class="nav__contact">
+          <p class="label">Contact</p>
+          <a href="../contact.html" class="nav__contact-link">Get in touch <span aria-hidden="true">&nearr;</span></a>
+          <!-- PLACEHOLDER contact details: replace before launch -->
+          <a href="mailto:info@ngma.so">info@ngma.so</a>
+          <a href="tel:+252610000000">+252 61 000 0000</a>
+        </div>
+      </div>
+    </nav>
+    <div class="top__actions">
+      <button class="tema" id="tema" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch between light and dark mode">
+      <svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+      </svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/>
+      </svg>
+    </button>
+      <a class="top__contact" href="../contact.html">Contact <span aria-hidden="true">&nearr;</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="meny"><span class="nav__toggle-label">Menu</span><span class="nav__bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+<header class="phead"><div class="wrap"><p class="kicker">Lab (help)</p><h1 class="page-title">NGMA SMS Meter</h1><p class="lede">See how message length and punctuation affect SMS segments. Estimate cost using your own contract price.</p><p class="price-note">Prototype. Demo values only. Nothing leaves your browser.</p></div></header>
+<section class="section"><div class="wrap sms-tool"><div class="sec-head"><h2 class="sec-head__title">Try a message</h2></div><noscript>This calculator needs JavaScript enabled.</noscript>
+<label for="message">Message</label><textarea id="message" rows="6" aria-describedby="message-help"></textarea><p id="message-help">Characters counts Unicode code points. Capacity and remaining space use encoding units: septets for GSM-7, UTF-16 code units for UCS-2.</p>
+<div class="sms-actions"><label for="sample">Fictional sample</label><select id="sample"><option value="0">Somali status</option><option value="1">Long English message, 3 segments</option><option value="2">Curly apostrophe trap</option></select><button class="btn" type="button" id="load-sample">Load a sample message</button></div>
+<div id="trap" hidden><p>Smart punctuation forces UCS-2 and can increase the segment count. Curly quotes, curly apostrophes, long dashes and ellipsis can be replaced.</p><button class="btn" type="button" id="plainify">Replace with plain characters</button></div>
+<div class="sms-inputs"><div><label for="recipients">Number of recipients</label><input id="recipients" type="number" min="0" step="1" value="100" inputmode="numeric"></div><div><label for="price">Price per segment</label><input id="price" type="text" inputmode="decimal" placeholder="e.g. 0.02" aria-describedby="price-help"></div><div><label for="currency">Currency label</label><input id="currency" type="text" maxlength="24"></div></div><p id="price-help">Enter your contract price. Decimal point or comma accepted. No operator tariff is supplied.</p>
+<div id="results" aria-live="polite" aria-atomic="true"><table class="spec"><caption>Message estimate</caption><tbody><tr><th scope="row">Characters</th><td id="characters">0</td></tr><tr><th scope="row">Encoding</th><td id="encoding">GSM-7</td></tr><tr><th scope="row">Encoding units used</th><td id="units">0</td></tr><tr><th scope="row">Characters per segment (unit capacity)</th><td id="capacity">160</td></tr><tr><th scope="row">Segments per message</th><td id="segments">0</td></tr><tr><th scope="row">Units left in current segment</th><td id="remaining">160</td></tr><tr><th scope="row">Total segments sent</th><td id="total-segments">0</td></tr><tr><th scope="row">Estimated cost</th><td id="cost">Enter a price per segment.</td></tr></tbody></table><p class="price-note">Characters forcing UCS-2: <span id="forcing">None.</span></p><p id="input-error"></p></div></div></section>
+<section class="section"><div class="wrap"><div class="sec-head"><h2 class="sec-head__title">Why short messages matter</h2><p class="lede">One message can become several billable segments for every recipient.</p></div><ul class="need-list"><li><h3>GSM-7</h3><p>160 septets for a single SMS. Longer messages use 153 per segment. Extension characters ^ { } &#92; [ ] ~ | and the euro sign each use two septets.</p></li><li><h3>UCS-2</h3><p>70 UTF-16 code units for one SMS, or 67 per segment for longer messages. Emoji outside the BMP use two code units. A character outside GSM-7 switches the whole message to this encoding.</p></li><li><h3>Watch punctuation</h3><p>Curly quotes, curly apostrophes, long dashes and ellipsis can change the encoding of an otherwise plain Somali or English message.</p></li></ul><p class="price-note">These are the common GSM standard rules. Extension characters and emoji can consume more than one unit. Empty messages count as zero segments.</p></div></section>
+<section class="section"><div class="wrap"><div class="sec-head"><h2 class="sec-head__title">What this is not</h2></div><ul class="need-list"><li><h3>No built-in tariff</h3><p>No real operator tariff is built in. Enter the price per segment from your own contract. Currency is a label, with no conversion.</p></li><li><h3>An estimate</h3><p>Rules differ per operator and per route, so treat the result as an estimate. Taxes, discounts and provider-specific handling are not included.</p></li><li><h3>No sending</h3><p>This tool does not send any SMS. Message text and prices stay in your browser and are not saved by this tool.</p></li></ul><p class="price-note">Explore the <a href="../coming-up.html#featured">planned eService Kit with SMS status updates</a> or the <a href="../platform.html">NGMA platform</a>.</p></div></section></main>
+<!-- ---------- footer (identical on every page) ---------- -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__identity">
+      <a class="foot__brand" href="../index.html" aria-label="NGMA LTD, home"><svg class="foot__mark" viewBox="8 13 48 39" width="38" height="31" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
+          <polyline points="13,45.5 13,18.5 30,45.5 30,18.5" stroke="currentColor"/>
+          <polyline points="40,18.5 51,32 40,45.5" stroke="var(--accent-bright)"/>
+        </g>
+      </svg></a>
+      <p class="foot__name">NGMA LTD</p>
+      <p class="foot__role">Digital platforms and e-services, Somalia</p>
+      <a class="foot__invite" href="../contact.html">Get in touch <span aria-hidden="true">&nearr;</span></a>
+    </div>
+    <nav class="foot__col" aria-label="Footer">
+      <p class="label">Pages</p>
+      <ul>
+        <li><a href="../platform.html">Platform</a></li>
+        <li><a href="../solutions.html">Solutions</a></li>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../lab.html" aria-current="true">Lab</a></li>
+        <li><a href="../websites.html">Websites</a></li>
+        <li><a href="../coming-up.html">Coming up</a></li>
+        <li><a href="../trust.html">Trust and security</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="foot__col">
+      <p class="label">Contact</p>
+      <!-- PLACEHOLDER contact details: replace before launch -->
+      <ul>
+        <li><a href="mailto:info@ngma.so">info@ngma.so</a></li>
+        <li><a href="tel:+252610000000">+252 61 000 0000</a></li>
+        <li class="foot__plain">Mogadishu, Somalia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <p>&copy; 2026 NGMA LTD</p>
+    <p><a href="../about.html#privacy">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="../script.js" defer></script>
+<script src="sms-meter.js" defer></script>
+</body>
+</html>
