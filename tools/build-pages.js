@@ -1,7 +1,8 @@
 // Assembles services/about/contact from index.html chrome + tools/pages/*.main.html.
 // Run from project root: node tools/build-pages.js
 const fs = require("fs");
-const tpl = fs.readFileSync("index.html", "utf8");
+const lf = (t) => t.replace(/\r\n?/g, "\n");
+const tpl = lf(fs.readFileSync("index.html", "utf8"));
 const head = tpl.slice(0, tpl.indexOf("<main id=\"content\">"));
 const foot = tpl.slice(tpl.indexOf("</main>"));
 const pages = [
@@ -14,7 +15,7 @@ const pages = [
   ["contact", "Contact", "Contact | NGMA LTD", "Contact NGMA LTD in Mogadishu about a digital platform, e-service or website for your organization.", "price-page"],
 ];
 for (const [slug, nav, title, desc, cls] of pages) {
-  const main = fs.readFileSync(`tools/pages/${slug}.main.html`, "utf8");
+  const main = lf(fs.readFileSync(`tools/pages/${slug}.main.html`, "utf8"));
   let h = head
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, `$1${desc}`)
@@ -22,10 +23,9 @@ for (const [slug, nav, title, desc, cls] of pages) {
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${desc}`)
     .replace(/https:\/\/ngma-website-vtrx\.onrender\.com\/"/g, `https://ngma-website-vtrx.onrender.com/${slug}.html"`)
     .replace(/\n<link rel="preload"[^\n]*/, "")
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n\n/, "")
     .replace('<body class="home">', `<body class="inner-page ${cls}">`);
   let f = foot;
-  const cur = (s) => s.replace(new RegExp(`(<a href="${slug}\\.html")(>)`, "g"), `$1 aria-current="page"$2`);
+  const cur = (s) => s.replace(new RegExp(`(<a [^>]*href="${slug}\\.html")([^>]*>)`, "g"), `$1 aria-current="page"$2`);
   h = cur(h); f = cur(f);
   fs.writeFileSync(`${slug}.html`, h + `<main id="content">\n\n` + main + `\n</main>\n` + f.slice("</main>".length));
   console.log("wrote", slug + ".html");
